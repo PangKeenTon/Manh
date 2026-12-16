@@ -10,6 +10,8 @@ Mỗi thuật ngữ có **một trang riêng**, và các trang **liên kết** v
 
 👉 Muốn xem bức tranh lớn trước: **[DeepSeek-V4.1 tổng quan](deepseek-v41.md)**
 
+🗺️ Muốn một lộ trình đầy đủ qua cả ba bài báo (V3.2, Engram, V4.1), có lịch học và câu hỏi tự kiểm tra: **[LO_TRINH_DOC.md](../LO_TRINH_DOC.md)**
+
 ---
 
 ## Lộ trình đọc gợi ý (cho người chưa biết gì)

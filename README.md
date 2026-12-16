@@ -4,6 +4,7 @@ Kho này giải thích bài báo **DeepSeek-V4.1-Flash** và code đi kèm bằn
 
 | Bắt đầu từ đây | Nội dung |
 |---|---|
+| 🗺️ [**LO_TRINH_DOC.md**](LO_TRINH_DOC.md) | **Lộ trình đọc** 13 chặng qua cả ba repo: thứ tự đọc, thời gian, lịch 3 tuần hoặc 1 ngày, câu hỏi tự kiểm tra |
 | 📚 [**kien-thuc/**](kien-thuc/README.md) | Kho kiến thức: mỗi thuật ngữ một trang, liên kết chéo với nhau, có lộ trình đọc từ con số 0 |
 | 🧭 [kien-thuc/deepseek-v41.md](kien-thuc/deepseek-v41.md) | Trang tổng quan mô hình |
 | 📝 [GIAI_THICH_DeepSeek_V4.1_Flash.md](GIAI_THICH_DeepSeek_V4.1_Flash.md) | Bài giải thích liền mạch + bảng công thức ↔ dòng code |
