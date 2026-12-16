@@ -1,5 +1,10 @@
 # Học tăng cường (RL, reinforcement learning) cho LLM
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 74/81** · Chặng 12: Huấn luyện mô hình lớn · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [SFT](sft.md) · Bài tiếp: [Chưng cất](chung-cat.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** Cho mô hình tự làm bài nhiều lần, **chấm điểm** kết quả (đúng/sai, test có qua không…), rồi tăng xác suất của những lời giải được điểm cao hơn mức trung bình. Mô hình học từ **kết quả** của chính nó thay vì bắt chước lời giải mẫu.
 
 **Cần biết trước:** [SFT](sft.md) · [Lấy mẫu](lay-mau.md) · [Gradient descent](gradient-descent.md)
@@ -80,3 +85,11 @@ Vấn đề: vài rollout rất dài làm cả lô phải chờ (**đuôi dài**
 - DeepSeek-AI (2025), *DeepSeek-R1*: https://arxiv.org/abs/2501.12948
 - Schulman và cộng sự (2017), *PPO*: https://arxiv.org/abs/1707.06347
 - DeepSeek-AI (2026), *DeepSeek-V4.1-Flash*, mục 5.1, 5.2.
+
+<!-- lo-trinh:bottom:start -->
+---
+
+### ➡️ Bài tiếp theo (75/81): [Chưng cất](chung-cat.md)
+
+⬅️ Bài trước: [SFT](sft.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

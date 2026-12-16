@@ -1,5 +1,10 @@
 # Sliding Window Attention (SWA, attention cửa sổ trượt)
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 34/81** · Chặng 7: Attention thưa và bài báo DeepSeek-V3.2 · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [Cân bằng tải](can-bang-tai.md) · Bài tiếp: [Sparse attention](sparse-attention.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** Mỗi token chỉ nhìn một số cố định token gần nhất (ở DeepSeek-V4.1 là 128), nên bộ nhớ và tính toán không tăng theo độ dài ngữ cảnh; đổi lại nó không trực tiếp thấy được thông tin xa.
 
 **Cần biết trước:** [Attention](attention.md) · [KV cache](kv-cache.md)
@@ -63,3 +68,11 @@ Một lần attention xử lý cả hai nguồn.
 - Beltagy và cộng sự (2020), *Longformer*: https://arxiv.org/abs/2004.05150
 - Jiang và cộng sự (2023), *Mistral 7B* (SWA với bộ đệm vòng): https://arxiv.org/abs/2310.06825
 - DeepSeek-AI (2026), *DeepSeek-V4.1-Flash*, mục 1, 2.2, 3.2.2.
+
+<!-- lo-trinh:bottom:start -->
+---
+
+### ➡️ Bài tiếp theo (35/81): [Sparse attention](sparse-attention.md)
+
+⬅️ Bài trước: [Cân bằng tải](can-bang-tai.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

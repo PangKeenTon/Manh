@@ -1,5 +1,10 @@
 # Phần cứng: GPU, HBM, băng thông, SSD
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 25/81** · Chặng 5: Chạy mô hình trên phần cứng · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [Prefix caching](prefix-caching.md) · Bài tiếp: [Kernel GPU](kernel-gpu.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** GPU tính toán cực nhanh nhưng bộ nhớ của nó nhỏ và việc chuyển dữ liệu thì chậm hơn tính toán nhiều; vì vậy với mô hình lớn, câu hỏi thường không phải "tính được không" mà là "dữ liệu có kịp tới không".
 
 **Cần biết trước:** [KV cache](kv-cache.md) · [Prefill và decode](prefill-decode.md)
@@ -55,3 +60,11 @@ GPU đời mới có lõi tính chuyên dụng cho FP8 và FP4: nhân ma trận 
 - Horace He, *Making Deep Learning Go Brrrr From First Principles*: https://horace.io/brrr_intro.html
 - NVIDIA H100 datasheet: https://www.nvidia.com/en-us/data-center/h100/
 - DeepSeek 3FS: https://github.com/deepseek-ai/3FS
+
+<!-- lo-trinh:bottom:start -->
+---
+
+### ➡️ Bài tiếp theo (26/81): [Kernel GPU](kernel-gpu.md)
+
+⬅️ Bài trước: [Prefix caching](prefix-caching.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

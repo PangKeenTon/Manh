@@ -1,5 +1,10 @@
 # Embedding
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 11/81** · Chặng 3: Mô hình ngôn ngữ · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [Token](token.md) · Bài tiếp: [Mô hình ngôn ngữ](mo-hinh-ngon-ngu.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** Embedding là một bảng tra khổng lồ, mỗi token ứng với một hàng là một vector; đó là bước đầu tiên đổi chữ thành số trước khi vào mô hình.
 
 **Cần biết trước:** [Token](token.md) · [Vector](vector.md)
@@ -43,3 +48,11 @@ Mỗi lô dữ liệu chỉ chứa một phần nhỏ từ vựng, nên phần l
 
 - Mikolov và cộng sự (2013), *word2vec*: https://arxiv.org/abs/1301.3781
 - Jay Alammar, *The Illustrated Word2vec*: https://jalammar.github.io/illustrated-word2vec/
+
+<!-- lo-trinh:bottom:start -->
+---
+
+### ➡️ Bài tiếp theo (12/81): [Mô hình ngôn ngữ](mo-hinh-ngon-ngu.md)
+
+⬅️ Bài trước: [Token](token.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

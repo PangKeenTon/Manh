@@ -1,5 +1,10 @@
 # Prefill và decode
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 23/81** · Chặng 5: Chạy mô hình trên phần cứng · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [KV cache](kv-cache.md) · Bài tiếp: [Prefix caching](prefix-caching.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** Chạy một mô hình ngôn ngữ gồm hai giai đoạn: prefill đọc toàn bộ đầu vào một lượt (nặng về tính toán), và decode sinh từng token đầu ra (nặng về đọc bộ nhớ). Hai giai đoạn có điểm nghẽn khác nhau nên được tối ưu khác nhau.
 
 **Cần biết trước:** [KV cache](kv-cache.md) · [Mô hình ngôn ngữ](mo-hinh-ngon-ngu.md)
@@ -53,3 +58,11 @@ DeepSeek dùng mô hình **EPD** (Encoder–Prefill–Decode disaggregation): m�
 - Patel và cộng sự (2023), *Splitwise: Efficient generative LLM inference using phase splitting*: https://arxiv.org/abs/2311.18677
 - Zhong và cộng sự (2024), *DistServe: Disaggregating Prefill and Decoding*: https://arxiv.org/abs/2401.09670
 - DeepSeek-AI (2026), *DeepSeek-V4.1-Flash*, mục 1, 2.2, 3.2 và Hình 2.
+
+<!-- lo-trinh:bottom:start -->
+---
+
+### ➡️ Bài tiếp theo (24/81): [Prefix caching](prefix-caching.md)
+
+⬅️ Bài trước: [KV cache](kv-cache.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

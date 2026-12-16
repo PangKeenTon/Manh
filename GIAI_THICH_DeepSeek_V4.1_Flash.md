@@ -1,5 +1,10 @@
 # Giải thích DeepSeek-V4.1-Flash cho người mới học AI
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 80/81** · Chặng 13: Tổng hợp DeepSeek-V4.1 · [🗺️ Mục lục](LO_TRINH_DOC.md)  
+⬅️ Bài trước: [DeepSeek-V4.1 tổng quan](kien-thuc/deepseek-v41.md) · Bài tiếp: [Lịch sử DeepSeek](kien-thuc/lich-su-deepseek.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Bài báo:** *DeepSeek-V4.1-Flash: Pushing the Limits of KV Cache Compression* (DeepSeek-AI, 51 trang)
 > **Nguồn:** https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash
 > **Đã tải về thư mục:** [`DeepSeek-V4.1-Flash/`](DeepSeek-V4.1-Flash/)
@@ -606,3 +611,11 @@ Với người mới, nên đọc theo thứ tự sau (mỗi bước đều đ�
 ### Tóm tắt một câu
 
 > DeepSeek-V4.1-Flash là mô hình MoE đa phương thức 552B tham số, thu nhỏ KV cache xuống **890 byte/token** bằng cách: cho **nửa trên mô hình dùng KV của nửa dưới** (CED), cho **nhiều lớp dùng chung KV và lựa chọn top-k** (CSA2: Full/Reindex/Reuse + indexer phân cấp), **lưu KV bằng 4 bit** (FP4), và **không lưu KV cửa sổ trượt** mà tính lại khi cần (SWA Bounded Replay) — trong khi vẫn mạnh hơn bản V4-Flash trước đó.
+
+<!-- lo-trinh:bottom:start -->
+---
+
+### ➡️ Bài tiếp theo (81/81): [Lịch sử DeepSeek](kien-thuc/lich-su-deepseek.md)
+
+⬅️ Bài trước: [DeepSeek-V4.1 tổng quan](kien-thuc/deepseek-v41.md) · 🗺️ [Mục lục lộ trình](LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

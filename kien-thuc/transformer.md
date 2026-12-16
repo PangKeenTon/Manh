@@ -1,5 +1,10 @@
 # Transformer
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 14/81** · Chặng 4: Transformer · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [Lấy mẫu](lay-mau.md) · Bài tiếp: [Attention](attention.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** Transformer là kiến trúc mạng nơ-ron gồm nhiều lớp giống nhau xếp chồng; mỗi lớp có một khối Attention (trộn thông tin giữa các token) và một khối FFN (xử lý riêng từng token), nối với nhau bằng đường residual.
 
 **Cần biết trước:** [Mạng nơ-ron](mang-no-ron.md) · [Embedding](embedding.md)
@@ -78,3 +83,11 @@ Code: lớp [`Block`](../DeepSeek-V4.1-Flash/inference/model.py#L909) (một l�
 - Jay Alammar, *The Illustrated Transformer*: https://jalammar.github.io/illustrated-transformer/
 - Karpathy, video "Let's build GPT: from scratch, in code, spelled out": https://www.youtube.com/watch?v=kCc8FmEb1nY
 - 3Blue1Brown, *Transformers, the tech behind LLMs*: https://www.3blue1brown.com/lessons/gpt
+
+<!-- lo-trinh:bottom:start -->
+---
+
+### ➡️ Bài tiếp theo (15/81): [Attention](attention.md)
+
+⬅️ Bài trước: [Lấy mẫu](lay-mau.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

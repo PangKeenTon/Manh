@@ -1,5 +1,10 @@
 # CSA2 (Compressed Sparse Attention 2)
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 49/81** · Chặng 8: Attention nén của V4.1 · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [Nén KV](nen-kv.md) · Bài tiếp: [Chia sẻ KV giữa các tầng](chia-se-kv-giua-lop.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** CSA2 là cơ chế attention toàn cục của DeepSeek-V4.1: KV được nén, mỗi query chỉ nhìn top-512 mục do indexer chọn, và quan trọng nhất là **nhiều lớp dùng chung một KV cache** theo ba chế độ Full, Reindex, Reuse. Nhờ vậy 40 lớp chỉ cần lưu KV toàn cục ở 4 lớp.
 
 **Cần biết trước:** [Nén KV](nen-kv.md) · [Sparse attention](sparse-attention.md) · [Indexer](indexer.md) · [Sliding window](sliding-window-attention.md)
@@ -105,3 +110,11 @@ Khó ở chỗ lớp nguồn và lớp dùng lại có thể nằm trên hai GPU
 - Bai và cộng sự (2026), *IndexCache: Accelerating sparse attention via cross-layer index reuse*, arXiv:2603.12201.
 - Sun và cộng sự (2026), *You Only Index Once: Cross-layer sparse attention with shared routing*, arXiv:2606.06467.
 - Gao và cộng sự (2026), *HySparse*, arXiv:2602.03560.
+
+<!-- lo-trinh:bottom:start -->
+---
+
+### ➡️ Bài tiếp theo (50/81): [Chia sẻ KV giữa các tầng](chia-se-kv-giua-lop.md)
+
+⬅️ Bài trước: [Nén KV](nen-kv.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

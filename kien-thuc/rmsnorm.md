@@ -1,5 +1,10 @@
 # RMSNorm (chuẩn hoá)
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 17/81** · Chặng 4: Transformer · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [Residual](residual.md) · Bài tiếp: [FFN và SwiGLU](ffn-swiglu.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** RMSNorm chia một vector cho "độ lớn trung bình" (căn trung bình bình phương) của nó rồi nhân với các hệ số học được, để vector luôn có độ lớn ổn định trước khi vào mỗi khối.
 
 **Cần biết trước:** [Vector](vector.md)
@@ -70,3 +75,11 @@ Kết quả về toán học giống hệt, nhưng cho phép đọc dữ liệu 
 - Zhang & Sennrich (2019), *Root Mean Square Layer Normalization*: https://arxiv.org/abs/1910.07467
 - Ba và cộng sự (2016), *Layer Normalization*: https://arxiv.org/abs/1607.06450
 - DeepSeek-AI (2026), *DeepSeek-V4.1-Flash*, mục 2.4.1 và 2.4.4.
+
+<!-- lo-trinh:bottom:start -->
+---
+
+### ➡️ Bài tiếp theo (18/81): [FFN và SwiGLU](ffn-swiglu.md)
+
+⬅️ Bài trước: [Residual](residual.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

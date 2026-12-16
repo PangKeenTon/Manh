@@ -1,5 +1,10 @@
 # Mô hình ngôn ngữ (language model)
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 12/81** · Chặng 3: Mô hình ngôn ngữ · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [Embedding](embedding.md) · Bài tiếp: [Lấy mẫu](lay-mau.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** Mô hình ngôn ngữ là một hàm nhận một đoạn token và trả về xác suất cho token tiếp theo; lặp lại việc đoán và nối thêm từ là cách mọi chatbot sinh ra câu trả lời.
 
 **Cần biết trước:** [Token](token.md) · [Softmax](softmax.md)
@@ -54,3 +59,11 @@ DeepSeek-V4.1 nhận **cả ảnh lẫn chữ** làm đầu vào nhưng chỉ si
 - Radford và cộng sự (2019), *Language Models are Unsupervised Multitask Learners* (GPT-2).
 - Kaplan và cộng sự (2020), *Scaling Laws for Neural Language Models*: https://arxiv.org/abs/2001.08361
 - Karpathy, video "Intro to Large Language Models": https://www.youtube.com/watch?v=zjkBMFhNj_g
+
+<!-- lo-trinh:bottom:start -->
+---
+
+### ➡️ Bài tiếp theo (13/81): [Lấy mẫu](lay-mau.md)
+
+⬅️ Bài trước: [Embedding](embedding.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

@@ -1,5 +1,10 @@
 # KV cache
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 22/81** · Chặng 5: Chạy mô hình trên phần cứng · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [Attention sink](attention-sink.md) · Bài tiếp: [Prefill và decode](prefill-decode.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** Khi sinh văn bản từng token một, mô hình lưu lại Key và Value của mọi token đã thấy để khỏi tính lại; kho lưu đó là KV cache. Nó lớn dần theo độ dài ngữ cảnh và là điểm nghẽn chính khi phục vụ ngữ cảnh dài. **Đây là thứ cả bài báo DeepSeek-V4.1 muốn thu nhỏ.**
 
 **Cần biết trước:** [Attention](attention.md) · [Prefill và decode](prefill-decode.md)
@@ -90,3 +95,11 @@ Xem [`Attention.__init__`](../DeepSeek-V4.1-Flash/inference/model.py#L664).
 - Pope và cộng sự (2022), *Efficiently Scaling Transformer Inference*: https://arxiv.org/abs/2211.05102
 - Kwon và cộng sự (2023), *Efficient Memory Management for LLM Serving with PagedAttention* (vLLM): https://arxiv.org/abs/2309.06180
 - DeepSeek-AI (2026), *DeepSeek-V4.1-Flash*, phần tóm tắt, Hình 1(b), mục 2.3, 3.2.1.
+
+<!-- lo-trinh:bottom:start -->
+---
+
+### ➡️ Bài tiếp theo (23/81): [Prefill và decode](prefill-decode.md)
+
+⬅️ Bài trước: [Attention sink](attention-sink.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

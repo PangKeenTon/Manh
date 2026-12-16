@@ -1,5 +1,10 @@
 # Speculative decoding (giải mã suy đoán) và MTP
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 31/81** · Chặng 5: Chạy mô hình trên phần cứng · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [Song song hóa](song-song-hoa.md) · Bài tiếp: [MoE](moe.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** Một bộ đoán nhỏ và nhanh viết nháp vài token tiếp theo; mô hình lớn kiểm tra cả bản nháp trong **một** lần chạy và giữ phần đúng. Kết quả giống hệt như để mô hình lớn tự sinh, nhưng nhanh hơn.
 
 **Cần biết trước:** [Mô hình ngôn ngữ](mo-hinh-ngon-ngu.md) · [Prefill và decode](prefill-decode.md) · [Lấy mẫu](lay-mau.md)
@@ -56,3 +61,13 @@ Kiểm tra càng nhiều token nháp thì càng tốn, mà token càng xa càng 
 - Gloeckle và cộng sự (2024), *Better & Faster Large Language Models via Multi-token Prediction*: https://arxiv.org/abs/2404.19737
 - DeepSeek-AI (2024), *DeepSeek-V3 Technical Report*, mục MTP: https://arxiv.org/abs/2412.19437
 - Cheng và cộng sự (2026), *DSpark: Confidence-scheduled speculative decoding with semi-autoregressive generation*, arXiv:2607.05147.
+
+<!-- lo-trinh:bottom:start -->
+---
+
+📝 Bạn vừa đọc xong **Chặng 5: Chạy mô hình trên phần cứng**. Trước khi đi tiếp, hãy thử [câu hỏi tự kiểm tra của chặng này](../LO_TRINH_DOC.md#chặng-5--chạy-mô-hình-trên-phần-cứng).
+
+### ➡️ Bài tiếp theo (32/81): [MoE](moe.md)
+
+⬅️ Bài trước: [Song song hóa](song-song-hoa.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

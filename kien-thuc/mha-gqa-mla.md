@@ -1,5 +1,10 @@
 # MHA, MQA, GQA và MLA: các cách tổ chức head để KV nhỏ hơn
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 20/81** · Chặng 4: Transformer · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [RoPE](rope.md) · Bài tiếp: [Attention sink](attention-sink.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** Multi-head attention bình thường lưu K, V riêng cho từng head; các biến thể MQA, GQA, MLA cho nhiều head dùng chung K, V (hoặc một vector nén) để KV cache nhỏ hơn nhiều lần.
 
 **Cần biết trước:** [Attention](attention.md) · [KV cache](kv-cache.md)
@@ -66,3 +71,11 @@ q  = self.wq_b(qr).unflatten(-1, (64, 512))         # 64 head Query, mỗi head 
 - Ainslie và cộng sự (2023), *GQA*: https://arxiv.org/abs/2305.13245
 - DeepSeek-AI (2024), *DeepSeek-V2*, mục 2.1 (MLA): https://arxiv.org/abs/2405.04434
 - DeepSeek-AI (2023), *DeepSeek LLM: Scaling Open-Source Language Models with Longtermism*: https://arxiv.org/abs/2401.02954
+
+<!-- lo-trinh:bottom:start -->
+---
+
+### ➡️ Bài tiếp theo (21/81): [Attention sink](attention-sink.md)
+
+⬅️ Bài trước: [RoPE](rope.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

@@ -1,5 +1,10 @@
 # Reasoning effort (mức nỗ lực suy luận)
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 76/81** · Chặng 12: Huấn luyện mô hình lớn · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [Chưng cất](chung-cat.md) · Bài tiếp: [Agent](agent.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** Một con số $b$ từ 1 đến 100 đặt ở đầu prompt cho mô hình biết nên suy nghĩ kỹ đến đâu. Khi RL, câu trả lời dài bị **phạt nặng ở $b$ thấp** và **phạt nhẹ ở $b$ cao**, nên mô hình học cách điều chỉnh độ dài suy nghĩ theo $b$.
 
 **Cần biết trước:** [Học tăng cường](hoc-tang-cuong.md) · [SFT](sft.md)
@@ -74,3 +79,11 @@ Giá trị trung gian (ví dụ 60) vẫn dùng được: mô hình **nội suy*
 ## Nguồn
 
 - DeepSeek-AI (2026), *DeepSeek-V4.1-Flash*, mục 5.1.4, 5.3.3 và Phụ lục C.
+
+<!-- lo-trinh:bottom:start -->
+---
+
+### ➡️ Bài tiếp theo (77/81): [Agent](agent.md)
+
+⬅️ Bài trước: [Chưng cất](chung-cat.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

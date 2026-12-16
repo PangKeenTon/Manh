@@ -1,5 +1,10 @@
 # Attention sink ("chỗ trống" để không chú ý)
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 21/81** · Chặng 4: Transformer · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [MHA, GQA, MLA](mha-gqa-mla.md) · Bài tiếp: [KV cache](kv-cache.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** Softmax buộc các trọng số attention cộng lại bằng 1, nên head nào cũng phải chú ý vào đâu đó; attention sink thêm một "chỗ trống" học được ở mẫu số để head có thể chú ý ít đi hoặc không chú ý gì.
 
 **Cần biết trước:** [Attention](attention.md) · [Softmax](softmax.md)
@@ -38,3 +43,13 @@ Sink đặc biệt hữu ích ở V4.1, vì mỗi query chỉ nhìn **128 token 
 
 - Xiao và cộng sự (2023), *Efficient Streaming Language Models with Attention Sinks*: https://arxiv.org/abs/2309.17453
 - Miller (2023), *Attention Is Off By One* (ý tưởng "softmax + 1"): https://www.evanmiller.org/attention-is-off-by-one.html
+
+<!-- lo-trinh:bottom:start -->
+---
+
+📝 Bạn vừa đọc xong **Chặng 4: Transformer**. Trước khi đi tiếp, hãy thử [câu hỏi tự kiểm tra của chặng này](../LO_TRINH_DOC.md#chặng-4--transformer).
+
+### ➡️ Bài tiếp theo (22/81): [KV cache](kv-cache.md)
+
+⬅️ Bài trước: [MHA, GQA, MLA](mha-gqa-mla.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

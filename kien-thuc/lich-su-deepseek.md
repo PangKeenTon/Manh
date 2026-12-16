@@ -1,5 +1,10 @@
 # Lịch sử các mô hình DeepSeek
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 81/81** · Chặng 13: Tổng hợp DeepSeek-V4.1 · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [Bài giải thích V4.1](../GIAI_THICH_DeepSeek_V4.1_Flash.md) · 🎉 Đây là bài cuối cùng
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** Từ 2023 đến 2026, DeepSeek liên tục cải tiến theo một hướng: **giữ chất lượng cao nhưng giảm chi phí**, qua MoE, MLA, huấn luyện FP8, RL cho suy luận, attention thưa và cuối cùng là chia sẻ KV giữa các lớp. Mỗi đời mượn ý tưởng của đời trước.
 
 **Liên quan:** [DeepSeek-V4.1 tổng quan](deepseek-v41.md)
@@ -53,3 +58,13 @@ Tức là khoảng **437 lần** nhỏ hơn so với DeepSeek LLM 67B. Cách tí
 - DeepSeek-R1: https://arxiv.org/abs/2501.12948
 - DeepSeek-V3.2: https://arxiv.org/abs/2512.02556
 - mHC: https://arxiv.org/abs/2512.24880 · Engram: arXiv:2601.07372 · DeepSeek-V4: arXiv:2606.19348 · DSpark: arXiv:2607.05147
+
+<!-- lo-trinh:bottom:start -->
+---
+
+### 🎉 Bạn đã đọc hết lộ trình!
+
+Hãy làm [bài tập tổng kết](../LO_TRINH_DOC.md#chặng-13--tổng-hợp-deepseek-v41) rồi thử đọc bài báo gốc.
+
+⬅️ Bài trước: [Bài giải thích V4.1](../GIAI_THICH_DeepSeek_V4.1_Flash.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

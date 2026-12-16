@@ -1,5 +1,10 @@
 # Thuật toán Sinkhorn (Sinkhorn–Knopp)
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 54/81** · Chặng 9: mHC: nhiều luồng residual · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [SWA bounded replay](swa-bounded-replay.md) · Bài tiếp: [mHC](mhc.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** Sinkhorn là cách "cân bằng" một ma trận bằng việc lặp đi lặp lại hai bước: chuẩn hoá mọi hàng, rồi chuẩn hoá mọi cột. DeepSeek-V4.1 dùng nó ở hai chỗ rất khác nhau: trong kiến trúc (ma trận trộn của mHC) và trong optimizer (cập nhật bảng Engram và embedding).
 
 **Cần biết trước:** [Ma trận](ma-tran.md)
@@ -80,3 +85,11 @@ Adam lưu thêm 2 số cho mỗi tham số. Với 196 tỷ tham số Engram, ch�
 - Xie và cộng sự (2026), *mHC: Manifold-constrained Hyper-Connections*: https://arxiv.org/abs/2512.24880
 - Scetbon và cộng sự (2025), SinkGD (Sinkhorn cho ma trận trọng số tuyến tính), được dẫn trong bài V4.1.
 - DeepSeek-AI (2026), *DeepSeek-V4.1-Flash*, mục 2.5, Thuật toán 1 và mục 3.1.3.
+
+<!-- lo-trinh:bottom:start -->
+---
+
+### ➡️ Bài tiếp theo (55/81): [mHC](mhc.md)
+
+⬅️ Bài trước: [SWA bounded replay](swa-bounded-replay.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

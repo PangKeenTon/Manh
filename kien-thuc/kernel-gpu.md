@@ -1,5 +1,10 @@
 # Kernel GPU, gộp kernel và TileLang
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 26/81** · Chặng 5: Chạy mô hình trên phần cứng · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [Phần cứng GPU](phan-cung-gpu.md) · Bài tiếp: [Flash attention](flash-attention.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** Kernel là một chương trình nhỏ chạy trên GPU; mỗi lần khởi chạy kernel và mỗi lần đọc ghi bộ nhớ đều tốn thời gian, nên các đội như DeepSeek "gộp" nhiều bước vào ít kernel nhất có thể.
 
 **Cần biết trước:** [Phần cứng GPU](phan-cung-gpu.md)
@@ -62,3 +67,11 @@ Các file kernel: [`kernel.py`](../DeepSeek-V4.1-Flash/inference/kernel.py), g�
 - TileLang: https://github.com/tile-ai/tilelang
 - DeepGEMM: https://github.com/deepseek-ai/DeepGEMM · FlashMLA: https://github.com/deepseek-ai/FlashMLA · TileKernels: https://github.com/deepseek-ai/TileKernels · DeepSelect: https://github.com/deepseek-ai/DeepSelect
 - DeepSeek-AI (2026), *DeepSeek-V4.1-Flash*, mục 2.4.1 và 3.2.
+
+<!-- lo-trinh:bottom:start -->
+---
+
+### ➡️ Bài tiếp theo (27/81): [Flash attention](flash-attention.md)
+
+⬅️ Bài trước: [Phần cứng GPU](phan-cung-gpu.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

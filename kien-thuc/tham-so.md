@@ -1,5 +1,10 @@
 # Tham số, trọng số và tham số kích hoạt
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 6/81** · Chặng 2: Mạng nơ-ron và huấn luyện · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [Mạng nơ-ron](mang-no-ron.md) · Bài tiếp: [Hàm mất mát](ham-mat-mat.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** Tham số là những con số mà mô hình học được trong lúc huấn luyện; "mô hình 552 tỷ tham số" nghĩa là có 552 tỷ con số như thế, nhưng mỗi token chỉ dùng một phần nhỏ, gọi là tham số kích hoạt.
 
 **Cần biết trước:** [Ma trận](ma-tran.md)
@@ -64,3 +69,11 @@ Do kiến trúc [CED](ced.md): khi đọc đầu vào ([prefill](prefill-decode.
 
 - DeepSeek-AI (2026), *DeepSeek-V4.1-Flash*, Bảng 1 và mục 4.2.1 (file [PDF](../DeepSeek-V4.1-Flash/DeepSeek_V41_Tech_Report.pdf) trong repo).
 - DeepSeek-AI (2024), *DeepSeek-V3 Technical Report*: https://arxiv.org/abs/2412.19437
+
+<!-- lo-trinh:bottom:start -->
+---
+
+### ➡️ Bài tiếp theo (7/81): [Hàm mất mát](ham-mat-mat.md)
+
+⬅️ Bài trước: [Mạng nơ-ron](mang-no-ron.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

@@ -1,5 +1,10 @@
 # mHC (Manifold-Constrained Hyper-Connections) và Single-Pass mHC
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 55/81** · Chặng 9: mHC: nhiều luồng residual · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [Sinkhorn](sinkhorn.md) · Bài tiếp: [Muon](muon.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** Thay vì một "dòng chảy" residual duy nhất, mô hình giữ **4 dòng song song** và học cách trộn chúng ở mỗi lớp. Ma trận trộn bị ép thành "ngẫu nhiên kép" bằng thuật toán [Sinkhorn](sinkhorn.md) để tín hiệu không nổ hoặc tắt qua nhiều lớp. V4.1 cải tiến thành **Single-Pass mHC** để giảm một nửa lưu lượng bộ nhớ.
 
 **Cần biết trước:** [Residual](residual.md) · [Ma trận](ma-tran.md) · [Sinkhorn](sinkhorn.md) · [RMSNorm](rmsnorm.md)
@@ -102,3 +107,11 @@ Tổng các dòng trước là 4,0; sau phần $B$ vẫn là 4,0 (bảo toàn); 
 - Zhu và cộng sự (2024), *Hyper-Connections*: https://arxiv.org/abs/2409.19606
 - Xie và cộng sự (2025), *mHC: Manifold-Constrained Hyper-Connections*: https://arxiv.org/abs/2512.24880
 - DeepSeek-AI (2026), *DeepSeek-V4.1-Flash*, mục 2.4.1 (công thức 2–6).
+
+<!-- lo-trinh:bottom:start -->
+---
+
+### ➡️ Bài tiếp theo (56/81): [Muon](muon.md)
+
+⬅️ Bài trước: [Sinkhorn](sinkhorn.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

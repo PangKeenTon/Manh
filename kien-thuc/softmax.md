@@ -1,5 +1,10 @@
 # Softmax
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 3/81** · Chặng 1: Toán nền · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [Ma trận](ma-tran.md) · Bài tiếp: [Hàm kích hoạt](ham-kich-hoat.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** Softmax biến một dãy điểm số bất kỳ (âm, dương, to, nhỏ) thành các tỉ lệ dương cộng lại bằng 1, tức một phân phối xác suất, trong đó điểm cao được khuếch đại.
 
 **Cần biết trước:** [Vector](vector.md)
@@ -64,3 +69,11 @@ Khi đó tổng trọng số **nhỏ hơn 1**, cho phép một head "không chú
 ## Nguồn
 
 - Goodfellow, Bengio, Courville (2016), *Deep Learning*, mục 6.2.2.3 (softmax units): https://www.deeplearningbook.org/
+
+<!-- lo-trinh:bottom:start -->
+---
+
+### ➡️ Bài tiếp theo (4/81): [Hàm kích hoạt](ham-kich-hoat.md)
+
+⬅️ Bài trước: [Ma trận](ma-tran.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

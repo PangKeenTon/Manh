@@ -1,5 +1,10 @@
 # SWA Bounded Replay (tái tạo SWA có giới hạn)
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 53/81** · Chặng 8: Attention nén của V4.1 · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [CED](ced.md) · Bài tiếp: [Sinkhorn](sinkhorn.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** Khi thiếu SWA KV (KV cửa sổ trượt), thay vì chạy lại 40 × 128 token để tái tạo chính xác, chỉ chạy lại **128 token cuối** và chấp nhận kết quả gần đúng; thực nghiệm cho thấy chất lượng gần như không đổi. Nhờ đó không cần lưu SWA KV xuống SSD nữa.
 
 **Cần biết trước:** [Sliding window](sliding-window-attention.md) · [Prefix caching](prefix-caching.md) · [CED](ced.md)
@@ -64,3 +69,13 @@ Không có trong code mẫu công khai: đây là tối ưu của hệ thống p
 
 - DeepSeek-AI (2026), *DeepSeek-V4.1-Flash*, mục 2.2, 3.2.1, 3.2.2.
 - Chen và cộng sự (2025), *PowerAttention* (tầm nhìn thực tế của SWA nhỏ hơn lý thuyết): https://arxiv.org/abs/2503.03588
+
+<!-- lo-trinh:bottom:start -->
+---
+
+📝 Bạn vừa đọc xong **Chặng 8: Attention nén của V4.1**. Trước khi đi tiếp, hãy thử [câu hỏi tự kiểm tra của chặng này](../LO_TRINH_DOC.md#chặng-8--attention-nén-của-v41).
+
+### ➡️ Bài tiếp theo (54/81): [Sinkhorn](sinkhorn.md)
+
+⬅️ Bài trước: [CED](ced.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

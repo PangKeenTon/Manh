@@ -1,5 +1,10 @@
 # Gradient descent và lan truyền ngược
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 8/81** · Chặng 2: Mạng nơ-ron và huấn luyện · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [Hàm mất mát](ham-mat-mat.md) · Bài tiếp: [Optimizer](optimizer.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** Gradient cho biết nếu nhích mỗi tham số lên một chút thì loss tăng hay giảm bao nhiêu; gradient descent nhích mọi tham số ngược chiều gradient để loss giảm, và lặp lại hàng triệu lần.
 
 **Cần biết trước:** [Hàm mất mát](ham-mat-mat.md) · [Tham số](tham-so.md)
@@ -76,3 +81,11 @@ Tốc độ học thường thay đổi theo thời gian. Lịch của DeepSeek-
 - 3Blue1Brown, *Neural networks*, tập 2 "Gradient descent" và tập 4 "Backpropagation calculus": https://www.3blue1brown.com/topics/neural-networks
 - Karpathy, *micrograd* (tự viết autograd trong ~100 dòng): https://github.com/karpathy/micrograd
 - DeepSeek-AI (2026), *DeepSeek-V4.1-Flash*, mục 4.2.2.
+
+<!-- lo-trinh:bottom:start -->
+---
+
+### ➡️ Bài tiếp theo (9/81): [Optimizer](optimizer.md)
+
+⬅️ Bài trước: [Hàm mất mát](ham-mat-mat.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

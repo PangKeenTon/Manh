@@ -1,5 +1,10 @@
 # Cân bằng tải chuyên gia (load balancing)
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 33/81** · Chặng 6: Mixture of Experts · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [MoE](moe.md) · Bài tiếp: [Sliding window attention](sliding-window-attention.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** Nếu bộ định tuyến MoE dồn token vào vài chuyên gia "được ưa thích", những chuyên gia đó quá tải còn số khác bỏ phí. DeepSeek giải quyết bằng một **bias điều chỉnh**: chuyên gia nào bận quá thì bias giảm, rảnh quá thì bias tăng, mà không cần thêm hàm mất mát phụ.
 
 **Cần biết trước:** [MoE](moe.md) · [Hàm mất mát](ham-mat-mat.md)
@@ -71,3 +76,13 @@ Bước cập nhật bias chỉ có khi huấn luyện, không có trong code su
 - Wang và cộng sự (2024), *Auxiliary-Loss-Free Load Balancing Strategy for Mixture-of-Experts*: https://arxiv.org/abs/2408.15664
 - DeepSeek-AI (2024), *DeepSeek-V3 Technical Report*: https://arxiv.org/abs/2412.19437
 - DeepSeek-AI (2026), *DeepSeek-V4.1-Flash*, mục 2.1.1 và 4.2.2.
+
+<!-- lo-trinh:bottom:start -->
+---
+
+📝 Bạn vừa đọc xong **Chặng 6: Mixture of Experts**. Trước khi đi tiếp, hãy thử [câu hỏi tự kiểm tra của chặng này](../LO_TRINH_DOC.md#chặng-6--mixture-of-experts).
+
+### ➡️ Bài tiếp theo (34/81): [Sliding window attention](sliding-window-attention.md)
+
+⬅️ Bài trước: [MoE](moe.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

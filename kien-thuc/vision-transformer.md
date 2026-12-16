@@ -1,5 +1,10 @@
 # Vision Transformer (ViT) và cách mô hình "nhìn" ảnh
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 71/81** · Chặng 11: DSpark và thị giác · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [DSpark](dspark.md) · Bài tiếp: [Tiền huấn luyện](tien-huan-luyen.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** Ảnh được cắt thành các ô vuông 14×14 pixel; mỗi ô thành một vector và một Transformer (DeepSeek-ViT, 32 lớp) xử lý chúng. Sau đó cứ 3×3 ô được gộp lại và chiếu sang không gian của mô hình ngôn ngữ, để ảnh trở thành một chuỗi "token ảnh" đứng xen giữa văn bản.
 
 **Cần biết trước:** [Transformer](transformer.md) · [Attention](attention.md) · [Embedding](embedding.md) · [RoPE](rope.md)
@@ -62,3 +67,13 @@ Attention trong ViT là **hai chiều** (mọi ô nhìn mọi ô), khác với m
 - Dosovitskiy và cộng sự (2020), *An Image is Worth 16x16 Words*: https://arxiv.org/abs/2010.11929
 - Radford và cộng sự (2021), *CLIP*: https://arxiv.org/abs/2103.00020
 - DeepSeek-AI (2026), *DeepSeek-V4.1-Flash*, mục 2.1.1.
+
+<!-- lo-trinh:bottom:start -->
+---
+
+📝 Bạn vừa đọc xong **Chặng 11: DSpark và thị giác**. Trước khi đi tiếp, hãy thử [câu hỏi tự kiểm tra của chặng này](../LO_TRINH_DOC.md#chặng-11--dspark-và-thị-giác).
+
+### ➡️ Bài tiếp theo (72/81): [Tiền huấn luyện](tien-huan-luyen.md)
+
+⬅️ Bài trước: [DSpark](dspark.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

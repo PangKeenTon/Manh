@@ -1,5 +1,10 @@
 # Tiền huấn luyện (pre-training)
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 72/81** · Chặng 12: Huấn luyện mô hình lớn · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [Vision Transformer](vision-transformer.md) · Bài tiếp: [SFT](sft.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** Giai đoạn đầu và tốn kém nhất: cho mô hình đọc hàng chục nghìn tỷ token (văn bản, mã, ảnh) với một nhiệm vụ duy nhất là **đoán token tiếp theo**. Kết quả là một "mô hình nền" (base model) có kiến thức rộng nhưng chưa biết trò chuyện hay làm theo chỉ dẫn.
 
 **Cần biết trước:** [Mô hình ngôn ngữ](mo-hinh-ngon-ngu.md) · [Hàm mất mát](ham-mat-mat.md) · [Gradient descent](gradient-descent.md) · [Optimizer](optimizer.md)
@@ -66,3 +71,11 @@ V4.1-Flash-Base (8B/16B kích hoạt) **ngang V4-Pro-Base** (49B kích hoạt) v
 - Kaplan và cộng sự (2020), *Scaling Laws for Neural Language Models*: https://arxiv.org/abs/2001.08361
 - Hoffmann và cộng sự (2022), *Chinchilla*: https://arxiv.org/abs/2203.15556
 - DeepSeek-AI (2026), *DeepSeek-V4.1-Flash*, mục 4.
+
+<!-- lo-trinh:bottom:start -->
+---
+
+### ➡️ Bài tiếp theo (73/81): [SFT](sft.md)
+
+⬅️ Bài trước: [Vision Transformer](vision-transformer.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

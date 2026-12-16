@@ -1,5 +1,10 @@
 # Engram (bộ nhớ có điều kiện)
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 69/81** · Chặng 10: Engram: bộ nhớ tra bảng · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [Offload và prefetch](https://github.com/PangKeenTon/hoc-engram/blob/main/kien-thuc/offload-prefetch.md) · Bài tiếp: [DSpark](dspark.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** Engram là một "cuốn từ điển khổng lồ" (196B tham số) tra bằng **cụm vài token gần nhất** (n-gram): băm cụm đó ra một số thứ tự, lấy vector ở dòng tương ứng, rồi một cổng quyết định có cộng vector đó vào mô hình hay không. Việc **nhớ** được tách khỏi việc **tính toán**.
 
 **Cần biết trước:** [Embedding](embedding.md) · [Hàm băm](ham-bam.md) · [Token](token.md) · [mHC](mhc.md)
@@ -93,3 +98,13 @@ V4.1 giữ: nén tokenizer, băm đa head, cổng theo ngữ cảnh, tích hợp
 
 - Cheng và cộng sự (2026), *Engram: Conditional Memory via Scalable Lookup*, arXiv:2601.07372.
 - DeepSeek-AI (2026), *DeepSeek-V4.1-Flash*, mục 2.4.2, 2.5 và 3.1.3.
+
+<!-- lo-trinh:bottom:start -->
+---
+
+📝 Bạn vừa đọc xong **Chặng 10: Engram: bộ nhớ tra bảng**. Trước khi đi tiếp, hãy thử [câu hỏi tự kiểm tra của chặng này](../LO_TRINH_DOC.md#chặng-10--engram-bộ-nhớ-tra-bảng).
+
+### ➡️ Bài tiếp theo (70/81): [DSpark](dspark.md)
+
+⬅️ Bài trước: [Offload và prefetch](https://github.com/PangKeenTon/hoc-engram/blob/main/kien-thuc/offload-prefetch.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

@@ -1,5 +1,10 @@
 # Hàm băm (hashing)
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 57/81** · Chặng 10: Engram: bộ nhớ tra bảng · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [Muon](muon.md) · Bài tiếp: [Giới thiệu bài báo Engram](https://github.com/PangKeenTon/hoc-engram/blob/main/README.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** Hàm băm biến một dữ liệu bất kỳ (ở đây là một cụm token) thành một số nguyên trong khoảng cố định, nhanh và luôn cho cùng kết quả với cùng đầu vào. Nhờ đó ta có thể dùng một "bảng tủ đựng đồ" cố định để chứa thông tin về hàng tỷ cụm từ khác nhau.
 
 **Là nền cho:** [Engram](engram.md)
@@ -53,3 +58,11 @@ Hai cụm khác nhau có thể vào **cùng ô**. Engram giảm tác hại bằn
 - Weinberger và cộng sự (2009), *Feature Hashing for Large Scale Multitask Learning*: https://arxiv.org/abs/0902.2206
 - Cheng và cộng sự (2026), *Engram*, arXiv:2601.07372.
 - Code: [`compute_hash_multipliers`](../DeepSeek-V4.1-Flash/inference/engram.py#L64), [`NgramHashState`](../DeepSeek-V4.1-Flash/inference/engram.py#L129).
+
+<!-- lo-trinh:bottom:start -->
+---
+
+### ➡️ Bài tiếp theo (58/81): [Giới thiệu bài báo Engram](https://github.com/PangKeenTon/hoc-engram/blob/main/README.md)
+
+⬅️ Bài trước: [Muon](muon.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

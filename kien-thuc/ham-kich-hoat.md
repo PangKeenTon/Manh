@@ -1,5 +1,10 @@
 # Hàm kích hoạt (activation function)
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 4/81** · Chặng 1: Toán nền · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [Softmax](softmax.md) · Bài tiếp: [Mạng nơ-ron](mang-no-ron.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** Hàm kích hoạt là một phép biến đổi "bẻ cong" (phi tuyến) đặt giữa các phép nhân ma trận; thiếu nó, chồng bao nhiêu lớp thì mạng vẫn chỉ tương đương một phép nhân ma trận duy nhất.
 
 **Cần biết trước:** [Ma trận](ma-tran.md)
@@ -53,3 +58,13 @@ Softmax biến cả một vector thành phân phối xác suất, nên thường
 - Hendrycks & Gimpel (2016), *Gaussian Error Linear Units (GELUs)*: https://arxiv.org/abs/1606.08415
 - Ramachandran và cộng sự (2017), *Searching for Activation Functions* (Swish/SiLU): https://arxiv.org/abs/1710.05941
 - Shazeer (2020), *GLU Variants Improve Transformer*: https://arxiv.org/abs/2002.05202
+
+<!-- lo-trinh:bottom:start -->
+---
+
+📝 Bạn vừa đọc xong **Chặng 1: Toán nền**. Trước khi đi tiếp, hãy thử [câu hỏi tự kiểm tra của chặng này](../LO_TRINH_DOC.md#chặng-1--toán-nền).
+
+### ➡️ Bài tiếp theo (5/81): [Mạng nơ-ron](mang-no-ron.md)
+
+⬅️ Bài trước: [Softmax](softmax.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

@@ -1,5 +1,10 @@
 # Hàm mất mát (loss) và cross-entropy
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 7/81** · Chặng 2: Mạng nơ-ron và huấn luyện · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [Tham số](tham-so.md) · Bài tiếp: [Gradient descent](gradient-descent.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** Hàm mất mát là một con số đo mô hình đoán sai đến mức nào; huấn luyện chính là làm con số này nhỏ dần. Với mô hình ngôn ngữ, hàm mất mát gần như luôn là cross-entropy của token đúng.
 
 **Cần biết trước:** [Softmax](softmax.md) · [Mạng nơ-ron](mang-no-ron.md)
@@ -62,3 +67,11 @@ KL đo hai phân phối khác nhau bao nhiêu. "Full-vocabulary OPD" trong bài 
 
 - Goodfellow, Bengio, Courville (2016), *Deep Learning*, mục 5.5 và 6.2: https://www.deeplearningbook.org/
 - DeepSeek-AI (2026), *DeepSeek-V4.1-Flash*, mục 4.3 và Hình 6.
+
+<!-- lo-trinh:bottom:start -->
+---
+
+### ➡️ Bài tiếp theo (8/81): [Gradient descent](gradient-descent.md)
+
+⬅️ Bài trước: [Tham số](tham-so.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

@@ -1,5 +1,10 @@
 # DeepSeek-V4.1-Flash: trang tổng quan
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 79/81** · Chặng 13: Tổng hợp DeepSeek-V4.1 · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [Đánh giá](danh-gia.md) · Bài tiếp: [Bài giải thích V4.1](../GIAI_THICH_DeepSeek_V4.1_Flash.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** Mô hình MoE đa phương thức gồm 552B tham số thân + 196B Engram, mỗi token chỉ dùng 8B (khi đọc) hoặc 16B (khi viết), ngữ cảnh 1 triệu token, và chỉ tốn **890 byte KV cache cho mỗi token**, được thiết kế để làm agent rẻ và nhanh.
 
 Đây là **trang trung tâm**: mỗi mục dưới đây trỏ tới trang giải thích chi tiết.
@@ -82,3 +87,11 @@ Bảng đối chiếu công thức ↔ dòng code đầy đủ: [GIAI_THICH_Deep
 ## Nguồn
 
 - DeepSeek-AI (2026), *DeepSeek-V4.1-Flash* (PDF trong [thư mục tải về](../DeepSeek-V4.1-Flash/)).
+
+<!-- lo-trinh:bottom:start -->
+---
+
+### ➡️ Bài tiếp theo (80/81): [Bài giải thích V4.1](../GIAI_THICH_DeepSeek_V4.1_Flash.md)
+
+⬅️ Bài trước: [Đánh giá](danh-gia.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

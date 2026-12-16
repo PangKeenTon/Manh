@@ -1,5 +1,10 @@
 # Lấy mẫu (sampling) và nhiệt độ
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 13/81** · Chặng 3: Mô hình ngôn ngữ · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [Mô hình ngôn ngữ](mo-hinh-ngon-ngu.md) · Bài tiếp: [Transformer](transformer.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** Sau khi có xác suất cho mọi token, mô hình phải chọn một token; "lấy mẫu" là bốc thăm theo xác suất, còn "nhiệt độ" điều chỉnh mức liều lĩnh của việc bốc thăm.
 
 **Cần biết trước:** [Softmax](softmax.md) · [Mô hình ngôn ngữ](mo-hinh-ngon-ngu.md)
@@ -55,3 +60,13 @@ Trong [học tăng cường](hoc-tang-cuong.md), mô hình sinh nhiều câu tr�
 
 - Holtzman và cộng sự (2019), *The Curious Case of Neural Text Degeneration* (top-p): https://arxiv.org/abs/1904.09751
 - Gumbel-max trick: Maddison và cộng sự (2014), *A* Sampling*: https://arxiv.org/abs/1411.0030
+
+<!-- lo-trinh:bottom:start -->
+---
+
+📝 Bạn vừa đọc xong **Chặng 3: Mô hình ngôn ngữ**. Trước khi đi tiếp, hãy thử [câu hỏi tự kiểm tra của chặng này](../LO_TRINH_DOC.md#chặng-3--mô-hình-ngôn-ngữ).
+
+### ➡️ Bài tiếp theo (14/81): [Transformer](transformer.md)
+
+⬅️ Bài trước: [Mô hình ngôn ngữ](mo-hinh-ngon-ngu.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

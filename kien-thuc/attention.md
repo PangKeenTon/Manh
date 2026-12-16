@@ -1,5 +1,10 @@
 # Attention (cơ chế chú ý)
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 15/81** · Chặng 4: Transformer · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [Transformer](transformer.md) · Bài tiếp: [Residual](residual.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** Mỗi token tạo một câu hỏi (Query), mọi token khác giơ một nhãn (Key); điểm khớp Q·K qua softmax thành trọng số, rồi token lấy trung bình có trọng số các nội dung (Value). Nhờ vậy mỗi token gom được thông tin cần thiết từ ngữ cảnh.
 
 **Cần biết trước:** [Vector](vector.md) · [Ma trận](ma-tran.md) · [Softmax](softmax.md)
@@ -98,3 +103,11 @@ o = sparse_attn(q, kv, self.attn_sink, topk_idxs, self.softmax_scale)
 - Vaswani và cộng sự (2017), *Attention Is All You Need*: https://arxiv.org/abs/1706.03762
 - 3Blue1Brown, *Attention in transformers, visually explained*: https://www.3blue1brown.com/lessons/attention
 - Jay Alammar, *The Illustrated Transformer*: https://jalammar.github.io/illustrated-transformer/
+
+<!-- lo-trinh:bottom:start -->
+---
+
+### ➡️ Bài tiếp theo (16/81): [Residual](residual.md)
+
+⬅️ Bài trước: [Transformer](transformer.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

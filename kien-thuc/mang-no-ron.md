@@ -1,5 +1,10 @@
 # Mạng nơ-ron (neural network)
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 5/81** · Chặng 2: Mạng nơ-ron và huấn luyện · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [Hàm kích hoạt](ham-kich-hoat.md) · Bài tiếp: [Tham số](tham-so.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** Mạng nơ-ron là một chuỗi các bước "nhân ma trận rồi bẻ cong", xếp chồng lên nhau; với đủ nhiều tham số và đủ dữ liệu, nó học được gần như bất kỳ quy luật nào biến đầu vào thành đầu ra.
 
 **Cần biết trước:** [Ma trận](ma-tran.md) · [Hàm kích hoạt](ham-kich-hoat.md)
@@ -75,3 +80,11 @@ Một mạng chỉ cần một lớp ẩn đủ rộng là đã xấp xỉ đư�
 - 3Blue1Brown, *Neural networks* (loạt video): https://www.3blue1brown.com/topics/neural-networks
 - Michael Nielsen, *Neural Networks and Deep Learning* (sách miễn phí): http://neuralnetworksanddeeplearning.com/
 - Goodfellow, Bengio, Courville (2016), *Deep Learning*, chương 6: https://www.deeplearningbook.org/
+
+<!-- lo-trinh:bottom:start -->
+---
+
+### ➡️ Bài tiếp theo (6/81): [Tham số](tham-so.md)
+
+⬅️ Bài trước: [Hàm kích hoạt](ham-kich-hoat.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->
