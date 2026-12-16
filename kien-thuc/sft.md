@@ -1,5 +1,10 @@
 # SFT (Supervised Fine-Tuning, tinh chỉnh có giám sát)
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 73/81** · Chặng 12: Huấn luyện mô hình lớn · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [Tiền huấn luyện](tien-huan-luyen.md) · Bài tiếp: [Học tăng cường](hoc-tang-cuong.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** Sau tiền huấn luyện, cho mô hình học tiếp trên các **cuộc hội thoại mẫu chất lượng cao** (câu hỏi kèm câu trả lời tốt), để mô hình nền biết đọc định dạng hội thoại, làm theo chỉ dẫn, suy nghĩ trong `<think>` và gọi công cụ.
 
 **Cần biết trước:** [Tiền huấn luyện](tien-huan-luyen.md) · [Hàm mất mát](ham-mat-mat.md)
@@ -46,3 +51,11 @@ Bài báo nói quy trình hậu huấn luyện là **chuẩn**: SFT → RL → O
 
 - Ouyang và cộng sự (2022), *Training language models to follow instructions (InstructGPT)*: https://arxiv.org/abs/2203.02155
 - DeepSeek-AI (2026), *DeepSeek-V4.1-Flash*, mục 5.1; [encoding/README.md](../DeepSeek-V4.1-Flash/encoding/README.md).
+
+<!-- lo-trinh:bottom:start -->
+---
+
+### ➡️ Bài tiếp theo (74/81): [Học tăng cường](hoc-tang-cuong.md)
+
+⬅️ Bài trước: [Tiền huấn luyện](tien-huan-luyen.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

@@ -1,5 +1,10 @@
 # Lượng tử hoá (quantization): FP8, FP4 và các định dạng số
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 28/81** · Chặng 5: Chạy mô hình trên phần cứng · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [Flash attention](flash-attention.md) · Bài tiếp: [QAT](qat.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** Lượng tử hoá là lưu (và tính) các con số bằng ít bit hơn, ví dụ 8 hay 4 bit thay vì 16 hay 32, để tiết kiệm bộ nhớ và tăng tốc, đổi lại một chút sai số do làm tròn.
 
 **Cần biết trước:** [Tham số](tham-so.md) · [KV cache](kv-cache.md)
@@ -106,3 +111,11 @@ Chế độ `inplace=True` lượng tử hoá rồi khôi phục ngay, tức là
 - NVIDIA (2025), *Introducing NVFP4*: https://developer.nvidia.com/blog/introducing-nvfp4-for-efficient-and-accurate-low-precision-inference/
 - Micikevicius và cộng sự (2022), *FP8 Formats for Deep Learning*: https://arxiv.org/abs/2209.05433
 - DeepSeek-AI (2026), *DeepSeek-V4.1-Flash*, mục 2.4.4.
+
+<!-- lo-trinh:bottom:start -->
+---
+
+### ➡️ Bài tiếp theo (29/81): [QAT](qat.md)
+
+⬅️ Bài trước: [Flash attention](flash-attention.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

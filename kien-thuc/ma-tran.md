@@ -1,5 +1,10 @@
 # Ma trận, phép nhân ma trận và lớp tuyến tính
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 2/81** · Chặng 1: Toán nền · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [Vector](vector.md) · Bài tiếp: [Softmax](softmax.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** Ma trận là một bảng số; nhân một vector với ma trận sẽ biến nó thành một vector mới. Đây là phép tính chiếm hơn 90% công sức của mọi mô hình ngôn ngữ.
 
 **Cần biết trước:** [Vector và tích vô hướng](vector.md)
@@ -89,3 +94,11 @@ Xem [`Attention.forward`](../DeepSeek-V4.1-Flash/inference/model.py#L766): `qr =
 - 3Blue1Brown, *Essence of linear algebra*, chương "Matrix multiplication as composition": https://www.3blue1brown.com/topics/linear-algebra
 - Hu và cộng sự (2021), *LoRA: Low-Rank Adaptation of Large Language Models*: https://arxiv.org/abs/2106.09685
 - Tài liệu PyTorch `torch.einsum`: https://pytorch.org/docs/stable/generated/torch.einsum.html
+
+<!-- lo-trinh:bottom:start -->
+---
+
+### ➡️ Bài tiếp theo (3/81): [Softmax](softmax.md)
+
+⬅️ Bài trước: [Vector](vector.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

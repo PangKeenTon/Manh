@@ -1,5 +1,10 @@
 # QAT: huấn luyện có tính đến lượng tử hoá
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 29/81** · Chặng 5: Chạy mô hình trên phần cứng · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [Lượng tử hóa](luong-tu-hoa.md) · Bài tiếp: [Song song hóa](song-song-hoa.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** Thay vì huấn luyện bằng số chính xác rồi mới làm tròn xuống 4 bit (dễ hỏng), QAT cho mô hình "nếm" sai số làm tròn ngay trong lúc huấn luyện, để nó học cách chịu được sai số đó.
 
 **Cần biết trước:** [Lượng tử hoá](luong-tu-hoa.md) · [Gradient descent](gradient-descent.md)
@@ -40,3 +45,11 @@ Code suy luận mô phỏng đúng việc này: `fp4_act_quant(..., inplace=True
 - Jacob và cộng sự (2018), *Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference*: https://arxiv.org/abs/1712.05877
 - Bengio, Léonard, Courville (2013), *Estimating or Propagating Gradients Through Stochastic Neurons* (STE): https://arxiv.org/abs/1308.3432
 - DeepSeek-AI (2026), *DeepSeek-V4.1-Flash*, mục 2.4.4.
+
+<!-- lo-trinh:bottom:start -->
+---
+
+### ➡️ Bài tiếp theo (30/81): [Song song hóa](song-song-hoa.md)
+
+⬅️ Bài trước: [Lượng tử hóa](luong-tu-hoa.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

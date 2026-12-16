@@ -1,5 +1,10 @@
 # Agent (tác tử) và gọi công cụ
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 77/81** · Chặng 12: Huấn luyện mô hình lớn · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [Reasoning effort](reasoning-effort.md) · Bài tiếp: [Đánh giá](danh-gia.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** Agent là mô hình ngôn ngữ chạy trong **vòng lặp**: suy nghĩ → gọi công cụ (chạy lệnh, đọc file, tìm web…) → đọc kết quả → suy nghĩ tiếp, cho đến khi xong việc. DeepSeek-V4.1 được thiết kế xoay quanh trường hợp này.
 
 **Cần biết trước:** [Mô hình ngôn ngữ](mo-hinh-ngon-ngu.md) · [SFT](sft.md) · [KV cache](kv-cache.md)
@@ -63,3 +68,11 @@ Chế độ **Agent Team** của DeepSeek Harness: một agent trưởng tạo c
 - Yao và cộng sự (2022), *ReAct: Synergizing Reasoning and Acting*: https://arxiv.org/abs/2210.03629
 - Yang và cộng sự (2024), *SWE-agent*: https://arxiv.org/abs/2405.15793
 - DeepSeek-AI (2026), *DeepSeek-V4.1-Flash*, mục 1, 5.1, 5.3.4, 5.3.5; [encoding/README.md](../DeepSeek-V4.1-Flash/encoding/README.md).
+
+<!-- lo-trinh:bottom:start -->
+---
+
+### ➡️ Bài tiếp theo (78/81): [Đánh giá](danh-gia.md)
+
+⬅️ Bài trước: [Reasoning effort](reasoning-effort.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

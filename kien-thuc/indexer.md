@@ -1,5 +1,10 @@
 # Indexer (bộ chấm điểm chọn top-k)
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 36/81** · Chặng 7: Attention thưa và bài báo DeepSeek-V3.2 · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [Sparse attention](sparse-attention.md) · Bài tiếp: [Giới thiệu bài báo V3.2](https://github.com/PangKeenTon/hoc-deepseek-v32/blob/main/README.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** Indexer là một "attention mini" rất rẻ: nó chấm điểm nhanh mọi mục KV ở xa cho từng query rồi trả về danh sách 512 vị trí điểm cao nhất, để attention chính chỉ phải nhìn những vị trí đó.
 
 **Cần biết trước:** [Sparse attention](sparse-attention.md) · [Attention](attention.md) · [Hàm kích hoạt](ham-kich-hoat.md)
@@ -69,3 +74,11 @@ index_score.masked_fill_(vị_trí >= compress_lens, -inf)
 
 - DeepSeek-AI (2025), *DeepSeek-V3.2* (lightning indexer): https://arxiv.org/abs/2512.02556
 - DeepSeek-AI (2026), *DeepSeek-V4.1-Flash*, mục 2.3.
+
+<!-- lo-trinh:bottom:start -->
+---
+
+### ➡️ Bài tiếp theo (37/81): [Giới thiệu bài báo V3.2](https://github.com/PangKeenTon/hoc-deepseek-v32/blob/main/README.md)
+
+⬅️ Bài trước: [Sparse attention](sparse-attention.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

@@ -1,5 +1,10 @@
 # RoPE và YaRN (mã hoá vị trí)
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 19/81** · Chặng 4: Transformer · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [FFN và SwiGLU](ffn-swiglu.md) · Bài tiếp: [MHA, GQA, MLA](mha-gqa-mla.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** RoPE cho mô hình biết thứ tự token bằng cách xoay vector Query và Key một góc tỉ lệ với vị trí, để điểm Q·K chỉ phụ thuộc vào khoảng cách giữa hai token; YaRN là mẹo giãn các vòng xoay để dùng được ngữ cảnh dài hơn lúc huấn luyện.
 
 **Cần biết trước:** [Attention](attention.md) · [Vector](vector.md)
@@ -76,3 +81,11 @@ Bộ mã hoá ảnh dùng **2D-RoPE**: một nửa số cặp xoay theo hàng, n
 - Su và cộng sự (2021), *RoFormer: Enhanced Transformer with Rotary Position Embedding*: https://arxiv.org/abs/2104.09864
 - Peng và cộng sự (2023), *YaRN: Efficient Context Window Extension of Large Language Models*: https://arxiv.org/abs/2309.00071
 - EleutherAI blog, *Rotary Embeddings: A Relative Revolution*: https://blog.eleuther.ai/rotary-embeddings/
+
+<!-- lo-trinh:bottom:start -->
+---
+
+### ➡️ Bài tiếp theo (20/81): [MHA, GQA, MLA](mha-gqa-mla.md)
+
+⬅️ Bài trước: [FFN và SwiGLU](ffn-swiglu.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

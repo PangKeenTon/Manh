@@ -1,5 +1,10 @@
 # MoE (Mixture of Experts, hỗn hợp chuyên gia)
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 32/81** · Chặng 6: Mixture of Experts · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [Speculative decoding](speculative-decoding.md) · Bài tiếp: [Cân bằng tải](can-bang-tai.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** Thay một khối FFN lớn bằng **nhiều FFN nhỏ** ("chuyên gia") và một "bộ định tuyến" chọn vài chuyên gia cho mỗi token. Mô hình có rất nhiều tham số (biết nhiều) nhưng mỗi token chỉ dùng một phần nhỏ (chạy nhanh).
 
 **Cần biết trước:** [FFN và SwiGLU](ffn-swiglu.md) · [Softmax](softmax.md) · [Tham số](tham-so.md)
@@ -111,3 +116,11 @@ Mỗi chuyên gia có $3 \times 5120 \times 2304 \approx 35{,}4$ triệu tham s�
 - Dai và cộng sự (2024), *DeepSeekMoE*: https://arxiv.org/abs/2401.06066
 - Fedus và cộng sự (2021), *Switch Transformers*: https://arxiv.org/abs/2101.03961
 - DeepSeek-AI (2026), *DeepSeek-V4.1-Flash*, mục 2.1.1 và 4.2.1.
+
+<!-- lo-trinh:bottom:start -->
+---
+
+### ➡️ Bài tiếp theo (33/81): [Cân bằng tải](can-bang-tai.md)
+
+⬅️ Bài trước: [Speculative decoding](speculative-decoding.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

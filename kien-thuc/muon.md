@@ -1,5 +1,10 @@
 # Muon và Muon theo từng head
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 56/81** · Chặng 9: mHC: nhiều luồng residual · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [mHC](mhc.md) · Bài tiếp: [Hàm băm](ham-bam.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** Muon là optimizer cho các tham số dạng ma trận: nó lấy hướng momentum rồi "trực giao hoá" thành một ma trận mà mọi hướng đều có độ lớn bằng nhau, để bước cập nhật không bị một vài hướng lấn át.
 
 **Cần biết trước:** [Optimizer](optimizer.md) · [Ma trận](ma-tran.md)
@@ -47,3 +52,13 @@ Bài báo mô tả bộ tối ưu Sinkhorn của V4.1 là "cùng quy trình như
 - Keller Jordan và cộng sự (2024), *Muon: An optimizer for hidden layers in neural networks*: https://kellerjordan.github.io/posts/muon/
 - Liu và cộng sự (2025), *Muon is Scalable for LLM Training* (Moonlight): https://arxiv.org/abs/2502.16982
 - DeepSeek-AI (2026), *DeepSeek-V4.1-Flash*, mục 2.5.
+
+<!-- lo-trinh:bottom:start -->
+---
+
+📝 Bạn vừa đọc xong **Chặng 9: mHC: nhiều luồng residual**. Trước khi đi tiếp, hãy thử [câu hỏi tự kiểm tra của chặng này](../LO_TRINH_DOC.md#chặng-9--mhc-nhiều-luồng-residual).
+
+### ➡️ Bài tiếp theo (57/81): [Hàm băm](ham-bam.md)
+
+⬅️ Bài trước: [mHC](mhc.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

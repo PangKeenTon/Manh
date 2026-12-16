@@ -1,5 +1,10 @@
 # FlashAttention và softmax trực tuyến (online softmax)
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 27/81** · Chặng 5: Chạy mô hình trên phần cứng · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [Kernel GPU](kernel-gpu.md) · Bài tiếp: [Lượng tử hóa](luong-tu-hoa.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** FlashAttention tính attention theo từng khối nhỏ nằm gọn trong bộ nhớ nhanh của GPU, dùng mẹo "softmax trực tuyến" để không bao giờ phải ghi ra bảng điểm N×N khổng lồ; kết quả y hệt nhưng nhanh hơn và tốn ít bộ nhớ hơn nhiều.
 
 **Cần biết trước:** [Attention](attention.md) · [Softmax](softmax.md) · [Phần cứng GPU](phan-cung-gpu.md)
@@ -52,3 +57,11 @@ Bản dùng trong sản xuất của DeepSeek là thư viện **FlashMLA**, vớ
 - Dao và cộng sự (2022), *FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness*: https://arxiv.org/abs/2205.14135
 - Milakov & Gimelshein (2018), *Online normalizer calculation for softmax*: https://arxiv.org/abs/1805.02867
 - FlashMLA: https://github.com/deepseek-ai/FlashMLA
+
+<!-- lo-trinh:bottom:start -->
+---
+
+### ➡️ Bài tiếp theo (28/81): [Lượng tử hóa](luong-tu-hoa.md)
+
+⬅️ Bài trước: [Kernel GPU](kernel-gpu.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

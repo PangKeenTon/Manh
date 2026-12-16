@@ -1,5 +1,10 @@
 # FFN và SwiGLU
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 18/81** · Chặng 4: Transformer · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [RMSNorm](rmsnorm.md) · Bài tiếp: [RoPE](rope.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** FFN (feed-forward network) là khối xử lý riêng từng token trong mỗi lớp Transformer: phóng vector lên một không gian rộng hơn, đi qua hàm phi tuyến, rồi thu về. SwiGLU là biến thể có thêm một nhánh "cổng".
 
 **Cần biết trước:** [Ma trận](ma-tran.md) · [Hàm kích hoạt](ham-kich-hoat.md)
@@ -50,3 +55,11 @@ Tính nhanh số tham số một expert: 3 ma trận × 5120 × 2304 ≈ **35,4 
 
 - Shazeer (2020), *GLU Variants Improve Transformer*: https://arxiv.org/abs/2002.05202
 - Geva và cộng sự (2021), *Transformer Feed-Forward Layers Are Key-Value Memories*: https://arxiv.org/abs/2012.14913
+
+<!-- lo-trinh:bottom:start -->
+---
+
+### ➡️ Bài tiếp theo (19/81): [RoPE](rope.md)
+
+⬅️ Bài trước: [RMSNorm](rmsnorm.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

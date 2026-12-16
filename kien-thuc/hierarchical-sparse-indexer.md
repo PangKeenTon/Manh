@@ -1,5 +1,10 @@
 # Hierarchical Sparse Indexer (indexer phân cấp)
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 51/81** · Chặng 8: Attention nén của V4.1 · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [Chia sẻ KV giữa các tầng](chia-se-kv-giua-lop.md) · Bài tiếp: [CED](ced.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** Lớp 20 chấm điểm toàn bộ ngữ cảnh một lần và lập "danh sách ứng viên" 16.384 vị trí; các lớp Reindex sâu hơn chỉ chấm điểm trong danh sách đó, nên chi phí của chúng không còn tăng theo độ dài ngữ cảnh.
 
 **Cần biết trước:** [Indexer](indexer.md) · [CSA2](csa2.md)
@@ -69,3 +74,11 @@ elif self.uses_candidates:        # các lớp sau lớp 20
 
 - DeepSeek-AI (2026), *DeepSeek-V4.1-Flash*, mục 2.3.2 và Hình 5.
 - Xu và cộng sự (2026), về tỉa thưa indexer theo khối (được bài báo dẫn là ý tưởng trước đó).
+
+<!-- lo-trinh:bottom:start -->
+---
+
+### ➡️ Bài tiếp theo (52/81): [CED](ced.md)
+
+⬅️ Bài trước: [Chia sẻ KV giữa các tầng](chia-se-kv-giua-lop.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

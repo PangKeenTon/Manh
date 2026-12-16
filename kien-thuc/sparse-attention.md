@@ -1,5 +1,10 @@
 # Sparse attention (attention thưa)
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 35/81** · Chặng 7: Attention thưa và bài báo DeepSeek-V3.2 · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [Sliding window attention](sliding-window-attention.md) · Bài tiếp: [Indexer](indexer.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** Thay vì để mỗi token so với **mọi** token trước, ta dùng một bộ chấm điểm rẻ ([indexer](indexer.md)) để chọn ra vài trăm vị trí quan trọng nhất (top-k), rồi chỉ tính attention thật trên những vị trí đó.
 
 **Cần biết trước:** [Attention](attention.md) · [KV cache](kv-cache.md)
@@ -57,3 +62,11 @@ Mỗi query attention tới tối đa **128 + 512 = 640** mục, dù ngữ cản
 - Yuan và cộng sự (2025), *Native Sparse Attention (NSA)*: https://arxiv.org/abs/2502.11089
 - Child và cộng sự (2019), *Generating Long Sequences with Sparse Transformers*: https://arxiv.org/abs/1904.10509
 - DeepSeek-AI (2026), *DeepSeek-V4.1-Flash*, mục 2.3.
+
+<!-- lo-trinh:bottom:start -->
+---
+
+### ➡️ Bài tiếp theo (36/81): [Indexer](indexer.md)
+
+⬅️ Bài trước: [Sliding window attention](sliding-window-attention.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

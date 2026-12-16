@@ -1,5 +1,10 @@
 # Song song hoá: chia mô hình lên nhiều GPU
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 30/81** · Chặng 5: Chạy mô hình trên phần cứng · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [QAT](qat.md) · Bài tiếp: [Speculative decoding](speculative-decoding.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** Một mô hình 552 tỷ tham số không vừa một GPU, và huấn luyện trên 45 nghìn tỷ token không thể làm trên một máy; người ta chia dữ liệu, các lớp, các ma trận, các expert và cả chuỗi token ra hàng nghìn GPU theo nhiều cách cùng lúc.
 
 **Cần biết trước:** [Phần cứng GPU](phan-cung-gpu.md) · [MoE](moe.md)
@@ -59,3 +64,11 @@ Với [CSA2](csa2.md), lớp 3 cần KV của lớp 2, nhưng hai lớp có th�
 - DeepSeek DualPipe: https://github.com/deepseek-ai/DualPipe · DeepEP: https://github.com/deepseek-ai/DeepEP
 - Hugging Face, *The Ultra-Scale Playbook*: https://huggingface.co/spaces/nanotron/ultrascale-playbook
 - DeepSeek-AI (2026), *DeepSeek-V4.1-Flash*, mục 3.1.
+
+<!-- lo-trinh:bottom:start -->
+---
+
+### ➡️ Bài tiếp theo (31/81): [Speculative decoding](speculative-decoding.md)
+
+⬅️ Bài trước: [QAT](qat.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

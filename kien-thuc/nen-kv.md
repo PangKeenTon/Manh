@@ -1,5 +1,10 @@
 # Nén KV theo chiều chuỗi (compressor)
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 48/81** · Chặng 8: Attention nén của V4.1 · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [Định tuyến theo nhóm](https://github.com/PangKeenTon/hoc-deepseek-v32/blob/main/kien-thuc/dinh-tuyen-theo-nhom.md) · Bài tiếp: [CSA2](csa2.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** Gộp mỗi nhóm m token liên tiếp thành **một** mục KV bằng trung bình có trọng số học được; KV cache theo chiều dài giảm m lần. Ở DeepSeek-V4.1, encoder dùng m = 2, decoder dùng m = 1 (không nén).
 
 **Cần biết trước:** [KV cache](kv-cache.md) · [Softmax](softmax.md)
@@ -70,3 +75,11 @@ Bài báo không giải thích trực tiếp. Có thể hiểu: encoder có 3 l�
 
 - DeepSeek-AI (2026), *DeepSeek-V4: Towards highly efficient million-token context intelligence*, arXiv:2606.19348 (CSA, HCA).
 - DeepSeek-AI (2026), *DeepSeek-V4.1-Flash*, mục 2.3.
+
+<!-- lo-trinh:bottom:start -->
+---
+
+### ➡️ Bài tiếp theo (49/81): [CSA2](csa2.md)
+
+⬅️ Bài trước: [Định tuyến theo nhóm](https://github.com/PangKeenTon/hoc-deepseek-v32/blob/main/kien-thuc/dinh-tuyen-theo-nhom.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

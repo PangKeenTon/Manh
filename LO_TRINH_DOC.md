@@ -2,6 +2,8 @@
 
 > **Tóm tắt một câu:** Đọc theo 13 chặng, từ vector và ma trận đến kiến trúc DeepSeek-V4.1. Đọc hết mất khoảng **13 giờ** học thật (đọc, ngẫm, làm bài tập), tức chừng **3 tuần, mỗi ngày 1 giờ**. Có cả lộ trình rút gọn nếu bạn vội.
 
+## 👉 [Bắt đầu: Bài 1 · Vector](kien-thuc/vector.md)
+
 Tài liệu nằm ở ba repo:
 
 | Repo | Nội dung | Số chữ |
@@ -40,7 +42,8 @@ flowchart LR
 2. **Đừng cố hiểu 100% công thức ngay lần đầu.** Mỗi trang có phần "Tóm tắt một câu" và một ví dụ bằng số. Hiểu được hai phần đó là đủ để đi tiếp.
 3. **Cuối mỗi chặng có câu hỏi tự kiểm tra.** Hãy tự trả lời trước khi mở "Gợi ý đáp án". Sai quá nửa thì đọc lại các trang tương ứng.
 4. **Phần "Trong code" của mỗi trang có thể bỏ qua ở lần đọc đầu** nếu bạn chưa quen Python. Quay lại sau khi xong chặng 13.
-5. Đánh dấu `[x]` vào ô vuông khi đọc xong (sửa file trên máy bạn, hoặc chép danh sách ra sổ).
+5. **Mỗi bài có nút điều hướng** ở đầu và cuối trang: cứ bấm "Bài tiếp" là đi đúng thứ tự, kể cả khi bài nằm ở repo khác. Các bài được đánh số 1–81.
+6. Đánh dấu `[x]` vào ô vuông khi đọc xong (sửa file trên máy bạn, hoặc chép danh sách ra sổ).
 
 **Ước lượng thời gian** trong file này dựa trên tốc độ ~100 chữ/phút. Đây là tốc độ đọc chậm, có dừng lại ở công thức. Thời gian "tổng" đã cộng thêm khoảng 60% cho việc ngẫm và làm bài tập.
 
@@ -50,7 +53,7 @@ flowchart LR
 
 | # | Chặng | Số trang | Đọc | Tổng | Repo |
 |---|---|---|---|---|---|
-| 0 | [Khởi động](#chặng-0--khởi-động-15-phút) | 2 | 10′ | 15′ | Manh |
+| 0 | [Khởi động](#chặng-0--khởi-động-5-phút) | 0 | | 5′ | |
 | 1 | [Toán nền](#chặng-1--toán-nền) | 4 | 26′ | 45′ | Manh |
 | 2 | [Mạng nơ-ron và huấn luyện](#chặng-2--mạng-nơ-ron-và-huấn-luyện) | 5 | 29′ | 45′ | Manh |
 | 3 | [Mô hình ngôn ngữ](#chặng-3--mô-hình-ngôn-ngữ) | 4 | 18′ | 30′ | Manh |
@@ -63,8 +66,8 @@ flowchart LR
 | 10 | [Engram: bộ nhớ tra bảng](#chặng-10--engram-bộ-nhớ-tra-bảng) | 12 | 65′ | 105′ | hoc-engram + Manh |
 | 11 | [DSpark và thị giác](#chặng-11--dspark-và-thị-giác) | 2 | 12′ | 20′ | Manh |
 | 12 | [Huấn luyện mô hình lớn](#chặng-12--huấn-luyện-mô-hình-lớn) | 7 | 38′ | 60′ | Manh |
-| 13 | [Tổng hợp V4.1](#chặng-13--tổng-hợp-deepseek-v41) | 3 + web | 68′ | 110′ | Manh |
-| | **Cộng** | **~80** | **~8 giờ** | **~13 giờ** | |
+| 13 | [Tổng hợp V4.1](#chặng-13--tổng-hợp-deepseek-v41) | 3 + web | 73′ | 115′ | Manh |
+| | **Cộng** | **81** | **~8 giờ** | **~13 giờ** | |
 
 ---
 
@@ -115,12 +118,15 @@ Gặp thuật ngữ lạ thì bấm vào link của nó, đọc phần "Tóm t�
 
 ---
 
-## Chặng 0 · Khởi động (15 phút)
+## Chặng 0 · Khởi động (5 phút)
 
-Mục tiêu: có bức tranh toàn cảnh trước khi đi vào chi tiết. Đọc lướt, **chưa cần hiểu**.
+Không có bài nào phải đọc. Chỉ cần nhớ ba điều:
 
-- [ ] [Lịch sử DeepSeek](kien-thuc/lich-su-deepseek.md): các mô hình trước V4.1 và mỗi đời thêm gì
-- [ ] [DeepSeek-V4.1 tổng quan](kien-thuc/deepseek-v41.md): chỉ xem sơ đồ và bảng số liệu. Đánh dấu các từ lạ: đó là những thứ bạn sẽ học.
+- Bạn sẽ đi từ toán cấp 3 (vector, ma trận) đến kiến trúc của một mô hình AI thật.
+- Gặp công thức khó thì đọc phần "Tóm tắt một câu" và ví dụ bằng số trước. Hiểu hai phần đó là đủ để đi tiếp.
+- Cứ bấm **"Bài tiếp ➡️"** ở cuối mỗi trang.
+
+Nếu tò mò, có thể liếc qua sơ đồ trong [DeepSeek-V4.1 tổng quan](kien-thuc/deepseek-v41.md). Đừng lo nếu chưa hiểu gì: bạn sẽ đọc kỹ trang này ở chặng 13.
 
 ---
 
@@ -128,10 +134,10 @@ Mục tiêu: có bức tranh toàn cảnh trước khi đi vào chi tiết. Đ�
 
 Mục tiêu: hiểu các phép tính mà mọi mô hình AI đều dùng.
 
-- [ ] [Vector](kien-thuc/vector.md): danh sách số, tích vô hướng, độ giống nhau
-- [ ] [Ma trận](kien-thuc/ma-tran.md): phép nhân ma trận = biến đổi vector
-- [ ] [Softmax](kien-thuc/softmax.md): biến điểm số thành xác suất
-- [ ] [Hàm kích hoạt](kien-thuc/ham-kich-hoat.md): ReLU, SiLU, vì sao cần phi tuyến
+- [ ] **1.** [Vector](kien-thuc/vector.md): danh sách số, tích vô hướng, độ giống nhau
+- [ ] **2.** [Ma trận](kien-thuc/ma-tran.md): phép nhân ma trận = biến đổi vector
+- [ ] **3.** [Softmax](kien-thuc/softmax.md): biến điểm số thành xác suất
+- [ ] **4.** [Hàm kích hoạt](kien-thuc/ham-kich-hoat.md): ReLU, SiLU, vì sao cần phi tuyến
 
 **Tự kiểm tra**
 
@@ -155,11 +161,11 @@ Mục tiêu: hiểu các phép tính mà mọi mô hình AI đều dùng.
 
 Mục tiêu: hiểu mô hình "học" nghĩa là gì.
 
-- [ ] [Mạng nơ-ron](kien-thuc/mang-no-ron.md)
-- [ ] [Tham số](kien-thuc/tham-so.md): "552B tham số" nghĩa là gì
-- [ ] [Hàm mất mát](kien-thuc/ham-mat-mat.md): cross-entropy
-- [ ] [Gradient descent](kien-thuc/gradient-descent.md)
-- [ ] [Optimizer](kien-thuc/optimizer.md): SGD, Adam
+- [ ] **5.** [Mạng nơ-ron](kien-thuc/mang-no-ron.md)
+- [ ] **6.** [Tham số](kien-thuc/tham-so.md): "552B tham số" nghĩa là gì
+- [ ] **7.** [Hàm mất mát](kien-thuc/ham-mat-mat.md): cross-entropy
+- [ ] **8.** [Gradient descent](kien-thuc/gradient-descent.md)
+- [ ] **9.** [Optimizer](kien-thuc/optimizer.md): SGD, Adam
 
 **Tự kiểm tra**
 
@@ -181,10 +187,10 @@ Mục tiêu: hiểu mô hình "học" nghĩa là gì.
 
 Mục tiêu: hiểu chatbot sinh chữ ra sao.
 
-- [ ] [Token](kien-thuc/token.md)
-- [ ] [Embedding](kien-thuc/embedding.md)
-- [ ] [Mô hình ngôn ngữ](kien-thuc/mo-hinh-ngon-ngu.md): đoán token tiếp theo
-- [ ] [Lấy mẫu](kien-thuc/lay-mau.md): temperature, top-p
+- [ ] **10.** [Token](kien-thuc/token.md)
+- [ ] **11.** [Embedding](kien-thuc/embedding.md)
+- [ ] **12.** [Mô hình ngôn ngữ](kien-thuc/mo-hinh-ngon-ngu.md): đoán token tiếp theo
+- [ ] **13.** [Lấy mẫu](kien-thuc/lay-mau.md): temperature, top-p
 
 **Tự kiểm tra**
 
@@ -206,14 +212,14 @@ Mục tiêu: hiểu chatbot sinh chữ ra sao.
 
 Mục tiêu: vẽ lại được một khối Transformer và giải thích từng phần. Đây là chặng **quan trọng nhất** của phần nền.
 
-- [ ] [Transformer](kien-thuc/transformer.md): bức tranh tổng
-- [ ] [Attention](kien-thuc/attention.md): Q, K, V và công thức softmax(QKᵀ/√d)V
-- [ ] [Residual](kien-thuc/residual.md): đường tắt x + F(x)
-- [ ] [RMSNorm](kien-thuc/rmsnorm.md)
-- [ ] [FFN và SwiGLU](kien-thuc/ffn-swiglu.md)
-- [ ] [RoPE](kien-thuc/rope.md): mã hóa vị trí bằng phép quay
-- [ ] [MHA, GQA, MLA](kien-thuc/mha-gqa-mla.md): các cách chia "đầu" attention
-- [ ] [Attention sink](kien-thuc/attention-sink.md)
+- [ ] **14.** [Transformer](kien-thuc/transformer.md): bức tranh tổng
+- [ ] **15.** [Attention](kien-thuc/attention.md): Q, K, V và công thức softmax(QKᵀ/√d)V
+- [ ] **16.** [Residual](kien-thuc/residual.md): đường tắt x + F(x)
+- [ ] **17.** [RMSNorm](kien-thuc/rmsnorm.md)
+- [ ] **18.** [FFN và SwiGLU](kien-thuc/ffn-swiglu.md)
+- [ ] **19.** [RoPE](kien-thuc/rope.md): mã hóa vị trí bằng phép quay
+- [ ] **20.** [MHA, GQA, MLA](kien-thuc/mha-gqa-mla.md): các cách chia "đầu" attention
+- [ ] **21.** [Attention sink](kien-thuc/attention-sink.md)
 
 **Tự kiểm tra**
 
@@ -239,16 +245,16 @@ Mục tiêu: vẽ lại được một khối Transformer và giải thích từ
 
 Mục tiêu: hiểu vì sao "ngữ cảnh 1 triệu token" khó, và các mẹo để chạy nhanh.
 
-- [ ] [KV cache](kien-thuc/kv-cache.md)
-- [ ] [Prefill và decode](kien-thuc/prefill-decode.md)
-- [ ] [Prefix caching](kien-thuc/prefix-caching.md)
-- [ ] [Phần cứng GPU](kien-thuc/phan-cung-gpu.md): băng thông nhớ và tốc độ tính
-- [ ] [Kernel GPU](kien-thuc/kernel-gpu.md)
-- [ ] [Flash attention](kien-thuc/flash-attention.md)
-- [ ] [Lượng tử hóa](kien-thuc/luong-tu-hoa.md): FP8, FP4
-- [ ] [QAT](kien-thuc/qat.md): huấn luyện có tính tới lượng tử hóa
-- [ ] [Song song hóa](kien-thuc/song-song-hoa.md)
-- [ ] [Speculative decoding](kien-thuc/speculative-decoding.md)
+- [ ] **22.** [KV cache](kien-thuc/kv-cache.md)
+- [ ] **23.** [Prefill và decode](kien-thuc/prefill-decode.md)
+- [ ] **24.** [Prefix caching](kien-thuc/prefix-caching.md)
+- [ ] **25.** [Phần cứng GPU](kien-thuc/phan-cung-gpu.md): băng thông nhớ và tốc độ tính
+- [ ] **26.** [Kernel GPU](kien-thuc/kernel-gpu.md)
+- [ ] **27.** [Flash attention](kien-thuc/flash-attention.md)
+- [ ] **28.** [Lượng tử hóa](kien-thuc/luong-tu-hoa.md): FP8, FP4
+- [ ] **29.** [QAT](kien-thuc/qat.md): huấn luyện có tính tới lượng tử hóa
+- [ ] **30.** [Song song hóa](kien-thuc/song-song-hoa.md)
+- [ ] **31.** [Speculative decoding](kien-thuc/speculative-decoding.md)
 
 **Tự kiểm tra**
 
@@ -272,8 +278,8 @@ Mục tiêu: hiểu vì sao "ngữ cảnh 1 triệu token" khó, và các mẹo 
 
 Mục tiêu: hiểu vì sao mô hình 552B tham số mà mỗi token chỉ dùng 16B.
 
-- [ ] [MoE](kien-thuc/moe.md)
-- [ ] [Cân bằng tải](kien-thuc/can-bang-tai.md)
+- [ ] **32.** [MoE](kien-thuc/moe.md)
+- [ ] **33.** [Cân bằng tải](kien-thuc/can-bang-tai.md)
 
 **Tự kiểm tra**
 
@@ -295,23 +301,23 @@ Mục tiêu: hiểu **bài báo thứ nhất**. Đây là "tổ tiên" trực ti
 
 **Phần nền (repo Manh)**
 
-- [ ] [Sliding window attention](kien-thuc/sliding-window-attention.md)
-- [ ] [Sparse attention](kien-thuc/sparse-attention.md)
-- [ ] [Indexer](kien-thuc/indexer.md)
+- [ ] **34.** [Sliding window attention](kien-thuc/sliding-window-attention.md)
+- [ ] **35.** [Sparse attention](kien-thuc/sparse-attention.md)
+- [ ] **36.** [Indexer](kien-thuc/indexer.md)
 
 **Bài báo V3.2 (repo hoc-deepseek-v32)**
 
-- [ ] [README của repo](https://github.com/PangKeenTon/hoc-deepseek-v32/blob/main/README.md)
-- [ ] [Bài giải thích V3.2](https://github.com/PangKeenTon/hoc-deepseek-v32/blob/main/GIAI_THICH_DeepSeek_V3.2.md): đọc liền một mạch
-- [ ] [DSA](https://github.com/PangKeenTon/hoc-deepseek-v32/blob/main/kien-thuc/dsa.md): công thức (1), (2)
-- [ ] [Lightning indexer](https://github.com/PangKeenTon/hoc-deepseek-v32/blob/main/kien-thuc/lightning-indexer.md)
-- [ ] [Hadamard](https://github.com/PangKeenTon/hoc-deepseek-v32/blob/main/kien-thuc/hadamard.md)
-- [ ] [MLA hai chế độ](https://github.com/PangKeenTon/hoc-deepseek-v32/blob/main/kien-thuc/mla-hai-che-do.md)
-- [ ] [KL divergence](https://github.com/PangKeenTon/hoc-deepseek-v32/blob/main/kien-thuc/kl-divergence.md)
-- [ ] [Huấn luyện indexer](https://github.com/PangKeenTon/hoc-deepseek-v32/blob/main/kien-thuc/huan-luyen-indexer.md)
-- [ ] [Hậu huấn luyện V3.2](https://github.com/PangKeenTon/hoc-deepseek-v32/blob/main/kien-thuc/hau-huan-luyen-v32.md)
-- [ ] [Chi phí suy luận](https://github.com/PangKeenTon/hoc-deepseek-v32/blob/main/kien-thuc/chi-phi-suy-luan.md)
-- [ ] [Định tuyến theo nhóm](https://github.com/PangKeenTon/hoc-deepseek-v32/blob/main/kien-thuc/dinh-tuyen-theo-nhom.md)
+- [ ] **37.** [Giới thiệu bài báo V3.2](https://github.com/PangKeenTon/hoc-deepseek-v32/blob/main/README.md)
+- [ ] **38.** [Bài giải thích V3.2](https://github.com/PangKeenTon/hoc-deepseek-v32/blob/main/GIAI_THICH_DeepSeek_V3.2.md): đọc liền một mạch
+- [ ] **39.** [DSA](https://github.com/PangKeenTon/hoc-deepseek-v32/blob/main/kien-thuc/dsa.md): công thức (1), (2)
+- [ ] **40.** [Lightning indexer](https://github.com/PangKeenTon/hoc-deepseek-v32/blob/main/kien-thuc/lightning-indexer.md)
+- [ ] **41.** [Hadamard](https://github.com/PangKeenTon/hoc-deepseek-v32/blob/main/kien-thuc/hadamard.md)
+- [ ] **42.** [MLA hai chế độ](https://github.com/PangKeenTon/hoc-deepseek-v32/blob/main/kien-thuc/mla-hai-che-do.md)
+- [ ] **43.** [KL divergence](https://github.com/PangKeenTon/hoc-deepseek-v32/blob/main/kien-thuc/kl-divergence.md)
+- [ ] **44.** [Huấn luyện indexer](https://github.com/PangKeenTon/hoc-deepseek-v32/blob/main/kien-thuc/huan-luyen-indexer.md)
+- [ ] **45.** [Hậu huấn luyện V3.2](https://github.com/PangKeenTon/hoc-deepseek-v32/blob/main/kien-thuc/hau-huan-luyen-v32.md)
+- [ ] **46.** [Chi phí suy luận](https://github.com/PangKeenTon/hoc-deepseek-v32/blob/main/kien-thuc/chi-phi-suy-luan.md)
+- [ ] **47.** [Định tuyến theo nhóm](https://github.com/PangKeenTon/hoc-deepseek-v32/blob/main/kien-thuc/dinh-tuyen-theo-nhom.md)
 
 **Tự kiểm tra**
 
@@ -335,12 +341,12 @@ Mục tiêu: hiểu **bài báo thứ nhất**. Đây là "tổ tiên" trực ti
 
 Mục tiêu: hiểu V4.1 đi xa hơn V3.2 thế nào: nén KV, chia sẻ KV giữa các tầng, chỉ mục nhiều cấp.
 
-- [ ] [Nén KV](kien-thuc/nen-kv.md)
-- [ ] [CSA2](kien-thuc/csa2.md): ba chế độ Full, Reindex, Reuse
-- [ ] [Chia sẻ KV giữa các tầng](kien-thuc/chia-se-kv-giua-lop.md)
-- [ ] [Hierarchical sparse indexer](kien-thuc/hierarchical-sparse-indexer.md)
-- [ ] [CED](kien-thuc/ced.md): 20 tầng encoder + 20 tầng decoder
-- [ ] [SWA bounded replay](kien-thuc/swa-bounded-replay.md)
+- [ ] **48.** [Nén KV](kien-thuc/nen-kv.md)
+- [ ] **49.** [CSA2](kien-thuc/csa2.md): ba chế độ Full, Reindex, Reuse
+- [ ] **50.** [Chia sẻ KV giữa các tầng](kien-thuc/chia-se-kv-giua-lop.md)
+- [ ] **51.** [Hierarchical sparse indexer](kien-thuc/hierarchical-sparse-indexer.md)
+- [ ] **52.** [CED](kien-thuc/ced.md): 20 tầng encoder + 20 tầng decoder
+- [ ] **53.** [SWA bounded replay](kien-thuc/swa-bounded-replay.md)
 
 **Tự kiểm tra**
 
@@ -362,9 +368,9 @@ Mục tiêu: hiểu V4.1 đi xa hơn V3.2 thế nào: nén KV, chia sẻ KV gi�
 
 Mục tiêu: hiểu biến thể residual mới của DeepSeek. Engram ở chặng sau cũng dùng nó.
 
-- [ ] [Sinkhorn](kien-thuc/sinkhorn.md): biến ma trận thành ma trận "ngẫu nhiên kép"
-- [ ] [mHC](kien-thuc/mhc.md): 4 luồng residual, công thức (6)
-- [ ] [Muon](kien-thuc/muon.md): optimizer dùng cho các ma trận
+- [ ] **54.** [Sinkhorn](kien-thuc/sinkhorn.md): biến ma trận thành ma trận "ngẫu nhiên kép"
+- [ ] **55.** [mHC](kien-thuc/mhc.md): 4 luồng residual, công thức (6)
+- [ ] **56.** [Muon](kien-thuc/muon.md): optimizer dùng cho các ma trận
 
 **Tự kiểm tra**
 
@@ -386,25 +392,25 @@ Mục tiêu: hiểu **bài báo thứ hai**, rồi xem V4.1 dùng Engram ra sao.
 
 **Phần nền (repo Manh)**
 
-- [ ] [Hàm băm](kien-thuc/ham-bam.md)
+- [ ] **57.** [Hàm băm](kien-thuc/ham-bam.md)
 
 **Bài báo Engram (repo hoc-engram)**
 
-- [ ] [README của repo](https://github.com/PangKeenTon/hoc-engram/blob/main/README.md)
-- [ ] [Bài giải thích Engram](https://github.com/PangKeenTon/hoc-engram/blob/main/GIAI_THICH_Engram.md)
-- [ ] [Bộ nhớ có điều kiện](https://github.com/PangKeenTon/hoc-engram/blob/main/kien-thuc/bo-nho-co-dieu-kien.md)
-- [ ] [N-gram](https://github.com/PangKeenTon/hoc-engram/blob/main/kien-thuc/n-gram.md)
-- [ ] [Nén tokenizer](https://github.com/PangKeenTon/hoc-engram/blob/main/kien-thuc/nen-tokenizer.md)
-- [ ] [Băm đa head](https://github.com/PangKeenTon/hoc-engram/blob/main/kien-thuc/bam-da-head.md)
-- [ ] [Cổng ngữ cảnh](https://github.com/PangKeenTon/hoc-engram/blob/main/kien-thuc/cong-ngu-canh.md)
-- [ ] [Tích chập ngắn](https://github.com/PangKeenTon/hoc-engram/blob/main/kien-thuc/tich-chap-ngan.md)
-- [ ] [Phân bổ thưa](https://github.com/PangKeenTon/hoc-engram/blob/main/kien-thuc/phan-bo-thua.md)
-- [ ] [Độ sâu hiệu dụng](https://github.com/PangKeenTon/hoc-engram/blob/main/kien-thuc/do-sau-hieu-dung.md)
-- [ ] [Offload và prefetch](https://github.com/PangKeenTon/hoc-engram/blob/main/kien-thuc/offload-prefetch.md)
+- [ ] **58.** [Giới thiệu bài báo Engram](https://github.com/PangKeenTon/hoc-engram/blob/main/README.md)
+- [ ] **59.** [Bài giải thích Engram](https://github.com/PangKeenTon/hoc-engram/blob/main/GIAI_THICH_Engram.md)
+- [ ] **60.** [Bộ nhớ có điều kiện](https://github.com/PangKeenTon/hoc-engram/blob/main/kien-thuc/bo-nho-co-dieu-kien.md)
+- [ ] **61.** [N-gram](https://github.com/PangKeenTon/hoc-engram/blob/main/kien-thuc/n-gram.md)
+- [ ] **62.** [Nén tokenizer](https://github.com/PangKeenTon/hoc-engram/blob/main/kien-thuc/nen-tokenizer.md)
+- [ ] **63.** [Băm đa head](https://github.com/PangKeenTon/hoc-engram/blob/main/kien-thuc/bam-da-head.md)
+- [ ] **64.** [Cổng ngữ cảnh](https://github.com/PangKeenTon/hoc-engram/blob/main/kien-thuc/cong-ngu-canh.md)
+- [ ] **65.** [Tích chập ngắn](https://github.com/PangKeenTon/hoc-engram/blob/main/kien-thuc/tich-chap-ngan.md)
+- [ ] **66.** [Phân bổ thưa](https://github.com/PangKeenTon/hoc-engram/blob/main/kien-thuc/phan-bo-thua.md)
+- [ ] **67.** [Độ sâu hiệu dụng](https://github.com/PangKeenTon/hoc-engram/blob/main/kien-thuc/do-sau-hieu-dung.md)
+- [ ] **68.** [Offload và prefetch](https://github.com/PangKeenTon/hoc-engram/blob/main/kien-thuc/offload-prefetch.md)
 
 **Quay lại V4.1 (repo Manh)**
 
-- [ ] [Engram trong V4.1](kien-thuc/engram.md): đặt ở tầng 1 và 14
+- [ ] **69.** [Engram trong V4.1](kien-thuc/engram.md): đặt ở tầng 1 và 14
 
 **Tự kiểm tra**
 
@@ -428,8 +434,8 @@ Mục tiêu: hiểu **bài báo thứ hai**, rồi xem V4.1 dùng Engram ra sao.
 
 ## Chặng 11 · DSpark và thị giác
 
-- [ ] [DSpark](kien-thuc/dspark.md): mô hình nháp tích hợp, đoán trước 5 token
-- [ ] [Vision Transformer](kien-thuc/vision-transformer.md): cách V4.1 "nhìn" ảnh
+- [ ] **70.** [DSpark](kien-thuc/dspark.md): mô hình nháp tích hợp, đoán trước 5 token
+- [ ] **71.** [Vision Transformer](kien-thuc/vision-transformer.md): cách V4.1 "nhìn" ảnh
 
 **Tự kiểm tra**
 
@@ -447,13 +453,13 @@ Mục tiêu: hiểu **bài báo thứ hai**, rồi xem V4.1 dùng Engram ra sao.
 
 ## Chặng 12 · Huấn luyện mô hình lớn
 
-- [ ] [Tiền huấn luyện](kien-thuc/tien-huan-luyen.md): 45T token
-- [ ] [SFT](kien-thuc/sft.md)
-- [ ] [Học tăng cường](kien-thuc/hoc-tang-cuong.md): GRPO
-- [ ] [Chưng cất](kien-thuc/chung-cat.md)
-- [ ] [Reasoning effort](kien-thuc/reasoning-effort.md): ba mức low / high / max
-- [ ] [Agent](kien-thuc/agent.md)
-- [ ] [Đánh giá](kien-thuc/danh-gia.md): các bộ benchmark
+- [ ] **72.** [Tiền huấn luyện](kien-thuc/tien-huan-luyen.md): 45T token
+- [ ] **73.** [SFT](kien-thuc/sft.md)
+- [ ] **74.** [Học tăng cường](kien-thuc/hoc-tang-cuong.md): GRPO
+- [ ] **75.** [Chưng cất](kien-thuc/chung-cat.md)
+- [ ] **76.** [Reasoning effort](kien-thuc/reasoning-effort.md): ba mức low / high / max
+- [ ] **77.** [Agent](kien-thuc/agent.md)
+- [ ] **78.** [Đánh giá](kien-thuc/danh-gia.md): các bộ benchmark
 
 **Tự kiểm tra**
 
@@ -475,8 +481,9 @@ Mục tiêu: hiểu **bài báo thứ hai**, rồi xem V4.1 dùng Engram ra sao.
 
 Mục tiêu: hiểu **bài báo thứ ba** trọn vẹn và nối công thức với code.
 
-- [ ] [DeepSeek-V4.1 tổng quan](kien-thuc/deepseek-v41.md): đọc lại, giờ mọi link đều đã quen
-- [ ] [Bài giải thích V4.1](GIAI_THICH_DeepSeek_V4.1_Flash.md): đọc liền, gồm bảng công thức ↔ dòng code
+- [ ] **79.** [DeepSeek-V4.1 tổng quan](kien-thuc/deepseek-v41.md): đọc lại, giờ mọi link đều đã quen
+- [ ] **80.** [Bài giải thích V4.1](GIAI_THICH_DeepSeek_V4.1_Flash.md): đọc liền, gồm bảng công thức ↔ dòng code
+- [ ] **81.** [Lịch sử DeepSeek](kien-thuc/lich-su-deepseek.md): ôn lại cả chặng đường. Giờ bạn đã hiểu mọi thuật ngữ trong bảng dòng thời gian.
 - [ ] [Trang web tương tác](hoc-deepseek-v41.html): tải về rồi mở bằng trình duyệt để ôn lại
 - [ ] (Tùy chọn) Mở [model.py](DeepSeek-V4.1-Flash/inference/model.py), dò theo bảng công thức ↔ code
 - [ ] (Tùy chọn) Đọc [bài báo gốc](DeepSeek-V4.1-Flash/) bằng tiếng Anh. Bạn sẽ thấy nó dễ đọc hơn hẳn.

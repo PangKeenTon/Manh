@@ -1,5 +1,10 @@
 # Optimizer: SGD, momentum, Adam, AdamW
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 9/81** · Chặng 2: Mạng nơ-ron và huấn luyện · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [Gradient descent](gradient-descent.md) · Bài tiếp: [Token](token.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** Optimizer là quy tắc quyết định mỗi bước nhích tham số bao nhiêu từ gradient; các optimizer hiện đại "nhớ" gradient cũ (momentum) và tự điều chỉnh bước cho từng tham số (Adam).
 
 **Cần biết trước:** [Gradient descent](gradient-descent.md)
@@ -62,3 +67,13 @@ Bộ mã hoá ảnh bị **đóng băng** (không cập nhật) cho tới giai �
 - Loshchilov & Hutter (2019), *Decoupled Weight Decay Regularization* (AdamW): https://arxiv.org/abs/1711.05101
 - Sebastian Ruder (2016), *An overview of gradient descent optimization algorithms*: https://arxiv.org/abs/1609.04747
 - DeepSeek-AI (2026), *DeepSeek-V4.1-Flash*, mục 2.5 và 4.2.2.
+
+<!-- lo-trinh:bottom:start -->
+---
+
+📝 Bạn vừa đọc xong **Chặng 2: Mạng nơ-ron và huấn luyện**. Trước khi đi tiếp, hãy thử [câu hỏi tự kiểm tra của chặng này](../LO_TRINH_DOC.md#chặng-2--mạng-nơ-ron-và-huấn-luyện).
+
+### ➡️ Bài tiếp theo (10/81): [Token](token.md)
+
+⬅️ Bài trước: [Gradient descent](gradient-descent.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

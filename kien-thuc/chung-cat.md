@@ -1,5 +1,10 @@
 # Chưng cất (distillation) và On-Policy Distillation (OPD)
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 75/81** · Chặng 12: Huấn luyện mô hình lớn · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [Học tăng cường](hoc-tang-cuong.md) · Bài tiếp: [Reasoning effort](reasoning-effort.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** Cho mô hình "học trò" bắt chước **toàn bộ phân phối xác suất** của các mô hình "thầy". Ở OPD, học trò tự viết câu trả lời, rồi thầy chấm từng token mà học trò đã viết. V4.1 dùng bước này cuối cùng, với **hơn 40 mô hình thầy**.
 
 **Cần biết trước:** [Softmax](softmax.md) · [Hàm mất mát](ham-mat-mat.md) · [Học tăng cường](hoc-tang-cuong.md)
@@ -41,3 +46,11 @@ OPD thường dùng **reverse KL** $\text{KL}(P_{\text{trò}} \| P_{\text{thầy
 - Gu và cộng sự (2024), *MiniLLM*: https://arxiv.org/abs/2306.08543
 - Agarwal và cộng sự (2024), *On-Policy Distillation of Language Models*: https://arxiv.org/abs/2306.13649
 - DeepSeek-AI (2026), *DeepSeek-V4.1-Flash*, mục 5.2.4.
+
+<!-- lo-trinh:bottom:start -->
+---
+
+### ➡️ Bài tiếp theo (76/81): [Reasoning effort](reasoning-effort.md)
+
+⬅️ Bài trước: [Học tăng cường](hoc-tang-cuong.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

@@ -1,5 +1,10 @@
 # CED (Causal Encoder-Decoder)
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 52/81** · Chặng 8: Attention nén của V4.1 · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [Hierarchical sparse indexer](hierarchical-sparse-indexer.md) · Bài tiếp: [SWA bounded replay](swa-bounded-replay.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** Chia 40 lớp thành 20 lớp "encoder" ở dưới và 20 lớp "decoder" ở trên; KV toàn cục của decoder được chiếu thẳng từ đầu ra của encoder, nên khi đọc một prompt dài chỉ cần chạy encoder, và chi phí prefill giảm gần một nửa.
 
 **Cần biết trước:** [Prefill và decode](prefill-decode.md) · [KV cache](kv-cache.md) · [Chia sẻ KV giữa các lớp](chia-se-kv-giua-lop.md)
@@ -81,3 +86,11 @@ Lớp 20 là lớp Full **duy nhất** của decoder. Đầu vào của lớp 20
 
 - Sun và cộng sự (2024), *You Only Cache Once: Decoder-Decoder Architectures for Language Models*: https://arxiv.org/abs/2405.05254
 - DeepSeek-AI (2026), *DeepSeek-V4.1-Flash*, mục 2.2 (công thức 1), 3.2.2.
+
+<!-- lo-trinh:bottom:start -->
+---
+
+### ➡️ Bài tiếp theo (53/81): [SWA bounded replay](swa-bounded-replay.md)
+
+⬅️ Bài trước: [Hierarchical sparse indexer](hierarchical-sparse-indexer.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

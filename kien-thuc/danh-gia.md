@@ -1,5 +1,10 @@
 # Đánh giá mô hình (benchmark)
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 78/81** · Chặng 12: Huấn luyện mô hình lớn · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [Agent](agent.md) · Bài tiếp: [DeepSeek-V4.1 tổng quan](deepseek-v41.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** Benchmark là các bộ đề chuẩn để so sánh mô hình. Cần hiểu mỗi bộ đo cái gì, chỉ số nghĩa là gì và hạn chế ra sao, để đọc đúng bảng kết quả của bài báo.
 
 **Liên quan:** [Tiền huấn luyện](tien-huan-luyen.md) · [Agent](agent.md) · [Reasoning effort](reasoning-effort.md)
@@ -63,3 +68,13 @@ Bài báo cũng so với các mô hình đóng/mở khác cùng thời; V4.1-Fla
 - DeepSeek-AI (2026), *DeepSeek-V4.1-Flash*, mục 4.3, 5.3, Bảng 1, 3, 4.
 - Hendrycks và cộng sự (2020), *MMLU*: https://arxiv.org/abs/2009.03300
 - Jimenez và cộng sự (2023), *SWE-bench*: https://arxiv.org/abs/2310.06770
+
+<!-- lo-trinh:bottom:start -->
+---
+
+📝 Bạn vừa đọc xong **Chặng 12: Huấn luyện mô hình lớn**. Trước khi đi tiếp, hãy thử [câu hỏi tự kiểm tra của chặng này](../LO_TRINH_DOC.md#chặng-12--huấn-luyện-mô-hình-lớn).
+
+### ➡️ Bài tiếp theo (79/81): [DeepSeek-V4.1 tổng quan](deepseek-v41.md)
+
+⬅️ Bài trước: [Agent](agent.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

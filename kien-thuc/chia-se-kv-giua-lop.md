@@ -1,5 +1,10 @@
 # Chia sẻ KV giữa các lớp (cross-layer KV sharing)
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 50/81** · Chặng 8: Attention nén của V4.1 · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [CSA2](csa2.md) · Bài tiếp: [Hierarchical sparse indexer](hierarchical-sparse-indexer.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** Thay vì mỗi lớp attention có một KV cache riêng, để một nhóm lớp dùng chung cache của một lớp; bộ nhớ KV giảm tỉ lệ với kích thước nhóm. Đây là "chiều lớp" trong ba chiều giảm KV.
 
 **Cần biết trước:** [KV cache](kv-cache.md) · [Attention](attention.md)
@@ -39,3 +44,11 @@ Trực giác: các lớp liền nhau thường có KV rất giống nhau, nên n
 - Brandon và cộng sự (2024), *Reducing Transformer Key-Value Cache Size with Cross-Layer Attention*: https://arxiv.org/abs/2405.12981
 - Sun và cộng sự (2024), *You Only Cache Once: Decoder-Decoder Architectures for Language Models*: https://arxiv.org/abs/2405.05254
 - DeepSeek-AI (2026), *DeepSeek-V4.1-Flash*, mục 2.3.
+
+<!-- lo-trinh:bottom:start -->
+---
+
+### ➡️ Bài tiếp theo (51/81): [Hierarchical sparse indexer](hierarchical-sparse-indexer.md)
+
+⬅️ Bài trước: [CSA2](csa2.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

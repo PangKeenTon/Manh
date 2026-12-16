@@ -1,5 +1,10 @@
 # DSpark (bộ nháp cho giải mã suy đoán)
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 70/81** · Chặng 11: DSpark và thị giác · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [Engram trong V4.1](engram.md) · Bài tiếp: [Vision Transformer](vision-transformer.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** DSpark là một mô hình nhỏ 3 lớp gắn trên mô hình chính, đoán trước **5 token** một lúc; mô hình chính chỉ cần một lần chạy để kiểm tra và giữ lại phần đúng. Một "đầu tự tin" và bộ lập lịch quyết định nên đưa bao nhiêu token nháp đi kiểm tra.
 
 **Cần biết trước:** [Speculative decoding](speculative-decoding.md) · [Lấy mẫu](lay-mau.md) · [Prefill và decode](prefill-decode.md)
@@ -66,3 +71,11 @@ Máy rảnh → chọn 5;  máy bận (mỗi token kiểm tra thêm đắt) → 
 - Cheng và cộng sự (2026), *DSpark: Confidence-scheduled speculative decoding*, arXiv:2607.05147.
 - Leviathan và cộng sự (2023), *Fast Inference from Transformers via Speculative Decoding*: https://arxiv.org/abs/2211.17192
 - DeepSeek-AI (2026), *DeepSeek-V4.1-Flash*, mục 2.4.3.
+
+<!-- lo-trinh:bottom:start -->
+---
+
+### ➡️ Bài tiếp theo (71/81): [Vision Transformer](vision-transformer.md)
+
+⬅️ Bài trước: [Engram trong V4.1](engram.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

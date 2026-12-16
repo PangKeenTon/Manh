@@ -1,5 +1,10 @@
 # Vector và tích vô hướng
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 1/81** · Chặng 1: Toán nền · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Đây là bài đầu tiên · Bài tiếp: [Ma trận](ma-tran.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** Vector là một dãy số có thứ tự; trong AI, mọi thứ (từ, ảnh, ý nghĩa) đều được biểu diễn bằng vector, và tích vô hướng là cách đo hai vector "giống nhau" đến đâu.
 
 **Cần biết trước:** không cần gì, chỉ cần biết cộng và nhân.
@@ -103,3 +108,11 @@ Phép tích vô hướng xuất hiện ở mọi lần tính điểm attention: 
 
 - 3Blue1Brown, *Essence of linear algebra* (loạt video), chương về vector và tích vô hướng: https://www.3blue1brown.com/topics/linear-algebra
 - Mikolov và cộng sự (2013), *Efficient Estimation of Word Representations in Vector Space* (word2vec): https://arxiv.org/abs/1301.3781
+
+<!-- lo-trinh:bottom:start -->
+---
+
+### ➡️ Bài tiếp theo (2/81): [Ma trận](ma-tran.md)
+
+🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

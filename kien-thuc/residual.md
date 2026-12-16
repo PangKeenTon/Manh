@@ -1,5 +1,10 @@
 # Kết nối residual (đường tắt)
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 16/81** · Chặng 4: Transformer · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [Attention](attention.md) · Bài tiếp: [RMSNorm](rmsnorm.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** Thay vì để mỗi khối thay thế hoàn toàn dữ liệu, ta cộng đầu ra của khối vào đầu vào của nó (`x = x + F(x)`); nhờ "đường tắt" này thông tin và gradient chảy xuyên qua hàng trăm lớp mà không bị mất.
 
 **Cần biết trước:** [Mạng nơ-ron](mang-no-ron.md) · [Gradient descent](gradient-descent.md)
@@ -54,3 +59,11 @@ logits = self.head(self.norm(h))
 - He và cộng sự (2015), *Deep Residual Learning for Image Recognition* (ResNet): https://arxiv.org/abs/1512.03385
 - Elhage và cộng sự (2021), *A Mathematical Framework for Transformer Circuits* (khái niệm residual stream): https://transformer-circuits.pub/2021/framework/index.html
 - Zhu và cộng sự (2024), *Hyper-Connections*: https://arxiv.org/abs/2409.19606
+
+<!-- lo-trinh:bottom:start -->
+---
+
+### ➡️ Bài tiếp theo (17/81): [RMSNorm](rmsnorm.md)
+
+⬅️ Bài trước: [Attention](attention.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

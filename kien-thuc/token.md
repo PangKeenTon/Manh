@@ -1,5 +1,10 @@
 # Token và tokenizer
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 10/81** · Chặng 3: Mô hình ngôn ngữ · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [Optimizer](optimizer.md) · Bài tiếp: [Embedding](embedding.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** Mô hình không đọc chữ cái hay từ mà đọc các mảnh gọi là token, mỗi token có một số hiệu (id); bộ cắt văn bản thành token gọi là tokenizer.
 
 **Cần biết trước:** không.
@@ -60,3 +65,11 @@ Lưu ý: vì bỏ dấu nên với tiếng Việt, "mà", "má", "mả" có th�
 - Sennrich, Haddow, Birch (2016), *Neural Machine Translation of Rare Words with Subword Units* (BPE): https://arxiv.org/abs/1508.07909
 - Karpathy, video "Let's build the GPT Tokenizer": https://www.youtube.com/watch?v=zduSFxRajkE
 - File [`tokenizer_config.json`](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash) của DeepSeek-V4.1-Flash.
+
+<!-- lo-trinh:bottom:start -->
+---
+
+### ➡️ Bài tiếp theo (11/81): [Embedding](embedding.md)
+
+⬅️ Bài trước: [Optimizer](optimizer.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->

@@ -1,5 +1,10 @@
 # Prefix caching và KV cache lưu bền
 
+<!-- lo-trinh:top:start -->
+🧭 **Lộ trình: Bài 24/81** · Chặng 5: Chạy mô hình trên phần cứng · [🗺️ Mục lục](../LO_TRINH_DOC.md)  
+⬅️ Bài trước: [Prefill và decode](prefill-decode.md) · Bài tiếp: [Phần cứng GPU](phan-cung-gpu.md) ➡️
+<!-- lo-trinh:top:end -->
+
 > **Tóm tắt một câu:** Nhiều yêu cầu có phần đầu giống hệt nhau (cùng lời nhắc hệ thống, cùng lịch sử hội thoại, cùng tài liệu); lưu lại KV của phần đầu đó để yêu cầu sau dùng lại, khỏi phải prefill lại từ đầu.
 
 **Cần biết trước:** [KV cache](kv-cache.md) · [Prefill và decode](prefill-decode.md)
@@ -41,3 +46,11 @@ Kết quả: cache lưu bền của V4.1 chỉ còn **≈ 1/8** của V4, vì b�
 
 - Zheng và cộng sự (2023), *SGLang: Efficient Execution of Structured Language Model Programs* (RadixAttention, tái sử dụng prefix): https://arxiv.org/abs/2312.07104
 - DeepSeek-AI (2026), *DeepSeek-V4.1-Flash*, mục 3.2.1.
+
+<!-- lo-trinh:bottom:start -->
+---
+
+### ➡️ Bài tiếp theo (25/81): [Phần cứng GPU](phan-cung-gpu.md)
+
+⬅️ Bài trước: [Prefill và decode](prefill-decode.md) · 🗺️ [Mục lục lộ trình](../LO_TRINH_DOC.md)
+<!-- lo-trinh:bottom:end -->
