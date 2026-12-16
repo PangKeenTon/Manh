@@ -38,6 +38,7 @@ Thời gian: khoảng **13 giờ** tổng cộng, tức chừng **3 tuần × 1 
 
 | | Nội dung |
 |---|---|
+| 🔍 [THAM_DINH.md](THAM_DINH.md) | Ghi chép thẩm định: đã kiểm tra gì, sửa gì, còn giới hạn gì |
 | 📚 [kien-thuc/](kien-thuc/README.md) | Mục lục 59 trang kiến thức theo chủ đề (tra cứu khi cần) |
 | 📝 [GIAI_THICH_DeepSeek_V4.1_Flash.md](GIAI_THICH_DeepSeek_V4.1_Flash.md) | Bài giải thích liền mạch V4.1 + bảng công thức ↔ dòng code (Bài 80) |
 | 📄 [DeepSeek-V4.1-Flash/](DeepSeek-V4.1-Flash/) | Bài báo PDF và code gốc |

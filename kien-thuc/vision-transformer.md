@@ -26,7 +26,16 @@ flowchart LR
 
 ### Ví dụ đếm token
 
-Ảnh 1344 × 1344: 96 × 96 = 9216 ô. Gộp 3×3 còn 32 × 32 = 1024 token ảnh. Thêm 1 token "xuống dòng" mỗi hàng và token mở/đóng: $32 \times 33 + 2 = 1058$ token.
+Số token của một ảnh có lưới $h \times w$ (sau khi gộp 3×3) là $h \times (w + 1) + 2$. Mỗi hàng có thêm 1 token "xuống dòng", cộng 2 token mở và đóng ảnh ([`num_image_tokens`](../DeepSeek-V4.1-Flash/inference/image_processor.py#L35)). Tổng không được vượt `vision_max_n_token = 1024`.
+
+**Ảnh 896 × 896:** 64 × 64 = 4096 ô, gộp 3×3 thành lưới 22 × 22 (làm tròn lên, ô cuối mỗi hàng được đệm thêm). Số token: $22 \times 23 + 2 = 508$.
+
+**Ảnh 1344 × 1344** (mức "khoảng 1344 × 1344" mà bài báo nêu):
+- 96 × 96 = 9216 ô, gộp 3×3 thành lưới 32 × 32. Số token: $32 \times 33 + 2 = 1058$, **vượt 1024**.
+- Vì vậy [`safe_resize`](../DeepSeek-V4.1-Flash/inference/image_processor.py#L60) thu ảnh về **1302 × 1302**: 93 × 93 ô, lưới 31 × 31.
+- Số token cuối cùng: $31 \times 32 + 2 = 994$.
+
+Như vậy ảnh vuông lớn nhất được giữ nguyên kích thước là khoảng 1300 pixel mỗi cạnh.
 
 ## 2. DeepSeek-ViT khác ViT gốc ở đâu
 

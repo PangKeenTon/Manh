@@ -53,7 +53,9 @@ CED lấy cảm hứng từ **YOCO** (You Only Cache Once): nửa trên dùng ch
 
 - Mỗi lớp decoder có **phép chiếu riêng** $W_l$ (tăng dung lượng KV).
 - Giữ **SWA theo từng lớp** trong decoder (tăng độ sâu tính toán).
-- Kết hợp với [CSA2](csa2.md): thực tế chỉ lớp 20 (lớp Full của decoder) tạo KV từ $H^{L/2}$; các lớp decoder khác ở chế độ Reindex hoặc Reuse dùng lại KV đó.
+- Kết hợp với [CSA2](csa2.md): trong cấu hình thật, chỉ lớp 20 (lớp Full **duy nhất** của decoder) tạo KV từ $H^{L/2}$. Các lớp decoder khác ở chế độ Reindex hoặc Reuse dùng lại KV đó.
+
+> ⚠️ **Lưu ý khi đọc bài báo:** Công thức (1) viết cho **mọi** lớp $l > L/2$, mỗi lớp một $W_l$ riêng. Nhưng khi ghép với CSA2, chỉ lớp Full mới thật sự tính $C^l$. Vì vậy ở V4.1-Flash, "phép chiếu riêng cho từng lớp" thực tế chỉ còn một phép chiếu ở lớp 20. Đây là cách mình đọc cấu hình và code ([`_compress_kv`](../DeepSeek-V4.1-Flash/inference/model.py#L740)); bài báo không nói thẳng điều này.
 
 Theo bài báo, CED giảm gần một nửa tính toán prefill mà chất lượng tương đương mô hình gốc.
 
@@ -74,7 +76,7 @@ Không có lớp nào tên `CED`. Nó thể hiện qua cấu hình:
 "kv_source_layers": [2, 8, 14, 20]
 ```
 
-Lớp 20 là lớp Full **duy nhất** của decoder. Đầu vào của lớp 20 chính là $H^{L/2}$, nên `self.compressor(x, start_pos)` trong [`_compress_kv`](../DeepSeek-V4.1-Flash/inference/model.py#L740) tính đúng $C^{20} = H^{L/2} W^{KV}_{20}$. Lớp 21 đến 39 đọc KV này qua `shared_attn.compress_kv`.
+Lớp 20 là lớp Full **duy nhất** của decoder. Đầu vào của lớp 20 chính là $H^{L/2}$ (chính xác hơn: 4 luồng [mHC](mhc.md) sau lớp 19, được trộn thành một vector rồi chuẩn hóa), nên `self.compressor(x, start_pos)` trong [`_compress_kv`](../DeepSeek-V4.1-Flash/inference/model.py#L740) tính đúng $C^{20} = H^{L/2} W^{KV}_{20}$. Lớp 21 đến 39 đọc KV này qua `shared_attn.compress_kv`.
 
 ⚠️ Code mẫu **vẫn chạy cả 40 lớp trên toàn bộ prompt** cho đơn giản. Việc chỉ chạy encoder khi prefill và Bounded Replay là tối ưu của hệ thống phục vụ thật, không có trong code công khai.
 
