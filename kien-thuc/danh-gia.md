@@ -72,7 +72,7 @@ Bài báo cũng so với các mô hình đóng/mở khác cùng thời; V4.1-Fla
 <!-- lo-trinh:bottom:start -->
 ---
 
-📝 Bạn vừa đọc xong **Chặng 12: Huấn luyện mô hình lớn**. Trước khi đi tiếp, hãy thử [câu hỏi tự kiểm tra của chặng này](../LO_TRINH_DOC.md#chặng-12--huấn-luyện-mô-hình-lớn).
+📝 Bạn vừa đọc xong **Chặng 12: Huấn luyện mô hình lớn**. Trước khi đi tiếp, hãy thử [câu hỏi tự kiểm tra và bài tập code của chặng này](../LO_TRINH_DOC.md#chặng-12--huấn-luyện-mô-hình-lớn).
 
 ### ➡️ Bài tiếp theo (79/81): [DeepSeek-V4.1 tổng quan](deepseek-v41.md)
 

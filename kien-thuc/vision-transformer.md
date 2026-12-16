@@ -80,7 +80,7 @@ Attention trong ViT là **hai chiều** (mọi ô nhìn mọi ô), khác với m
 <!-- lo-trinh:bottom:start -->
 ---
 
-📝 Bạn vừa đọc xong **Chặng 11: DSpark và thị giác**. Trước khi đi tiếp, hãy thử [câu hỏi tự kiểm tra của chặng này](../LO_TRINH_DOC.md#chặng-11--dspark-và-thị-giác).
+📝 Bạn vừa đọc xong **Chặng 11: DSpark và thị giác**. Trước khi đi tiếp, hãy thử [câu hỏi tự kiểm tra và bài tập code của chặng này](../LO_TRINH_DOC.md#chặng-11--dspark-và-thị-giác).
 
 ### ➡️ Bài tiếp theo (72/81): [Tiền huấn luyện](tien-huan-luyen.md)
 

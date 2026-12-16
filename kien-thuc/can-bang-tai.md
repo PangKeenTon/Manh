@@ -80,7 +80,7 @@ Bước cập nhật bias chỉ có khi huấn luyện, không có trong code su
 <!-- lo-trinh:bottom:start -->
 ---
 
-📝 Bạn vừa đọc xong **Chặng 6: Mixture of Experts**. Trước khi đi tiếp, hãy thử [câu hỏi tự kiểm tra của chặng này](../LO_TRINH_DOC.md#chặng-6--mixture-of-experts).
+📝 Bạn vừa đọc xong **Chặng 6: Mixture of Experts**. Trước khi đi tiếp, hãy thử [câu hỏi tự kiểm tra và bài tập code của chặng này](../LO_TRINH_DOC.md#chặng-6--mixture-of-experts).
 
 ### ➡️ Bài tiếp theo (34/81): [Sliding window attention](sliding-window-attention.md)
 

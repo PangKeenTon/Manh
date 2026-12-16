@@ -40,7 +40,7 @@ flowchart LR
 
 1. **Đọc theo đúng thứ tự trong mỗi chặng.** Trang sau thường dùng khái niệm của trang trước.
 2. **Đừng cố hiểu 100% công thức ngay lần đầu.** Mỗi trang có phần "Tóm tắt một câu" và một ví dụ bằng số. Hiểu được hai phần đó là đủ để đi tiếp.
-3. **Cuối mỗi chặng có câu hỏi tự kiểm tra.** Hãy tự trả lời trước khi mở "Gợi ý đáp án". Sai quá nửa thì đọc lại các trang tương ứng.
+3. **Cuối mỗi chặng có câu hỏi tự kiểm tra và bài tập code** ([bai-tap/](bai-tap/README.md), chỉ cần Python + NumPy). Hãy tự trả lời trước khi mở "Gợi ý đáp án". Sai quá nửa thì đọc lại các trang tương ứng.
 4. **Phần "Trong code" của mỗi trang có thể bỏ qua ở lần đọc đầu** nếu bạn chưa quen Python. Quay lại sau khi xong chặng 13.
 5. **Mỗi bài có nút điều hướng** ở đầu và cuối trang: cứ bấm "Bài tiếp" là đi đúng thứ tự, kể cả khi bài nằm ở repo khác. Các bài được đánh số 1–81.
 6. Đánh dấu `[x]` vào ô vuông khi đọc xong (sửa file trên máy bạn, hoặc chép danh sách ra sổ).
@@ -139,6 +139,8 @@ Mục tiêu: hiểu các phép tính mà mọi mô hình AI đều dùng.
 - [ ] **3.** [Softmax](kien-thuc/softmax.md): biến điểm số thành xác suất
 - [ ] **4.** [Hàm kích hoạt](kien-thuc/ham-kich-hoat.md): ReLU, SiLU, vì sao cần phi tuyến
 
+💻 **Bài tập code:** [bai-tap/chang_01_toan_nen.py](bai-tap/chang_01_toan_nen.py) (cách chạy xem [bai-tap/README.md](bai-tap/README.md))
+
 **Tự kiểm tra**
 
 1. Tích vô hướng của [1, 2, 3] và [4, 0, −1] là bao nhiêu?
@@ -167,6 +169,8 @@ Mục tiêu: hiểu mô hình "học" nghĩa là gì.
 - [ ] **8.** [Gradient descent](kien-thuc/gradient-descent.md)
 - [ ] **9.** [Optimizer](kien-thuc/optimizer.md): SGD, Adam
 
+💻 **Bài tập code:** [bai-tap/chang_02_mang_no_ron.py](bai-tap/chang_02_mang_no_ron.py) (cách chạy xem [bai-tap/README.md](bai-tap/README.md))
+
 **Tự kiểm tra**
 
 1. Mô hình đoán đúng chữ với xác suất 0,5. Cross-entropy (dùng log tự nhiên) là bao nhiêu? Với xác suất 0,9 thì sao?
@@ -191,6 +195,8 @@ Mục tiêu: hiểu chatbot sinh chữ ra sao.
 - [ ] **11.** [Embedding](kien-thuc/embedding.md)
 - [ ] **12.** [Mô hình ngôn ngữ](kien-thuc/mo-hinh-ngon-ngu.md): đoán token tiếp theo
 - [ ] **13.** [Lấy mẫu](kien-thuc/lay-mau.md): temperature, top-p
+
+💻 **Bài tập code:** [bai-tap/chang_03_mo_hinh_ngon_ngu.py](bai-tap/chang_03_mo_hinh_ngon_ngu.py) (cách chạy xem [bai-tap/README.md](bai-tap/README.md))
 
 **Tự kiểm tra**
 
@@ -220,6 +226,8 @@ Mục tiêu: vẽ lại được một khối Transformer và giải thích từ
 - [ ] **19.** [RoPE](kien-thuc/rope.md): mã hóa vị trí bằng phép quay
 - [ ] **20.** [MHA, GQA, MLA](kien-thuc/mha-gqa-mla.md): các cách chia "đầu" attention
 - [ ] **21.** [Attention sink](kien-thuc/attention-sink.md)
+
+💻 **Bài tập code:** [bai-tap/chang_04_transformer.py](bai-tap/chang_04_transformer.py) (cách chạy xem [bai-tap/README.md](bai-tap/README.md))
 
 **Tự kiểm tra**
 
@@ -256,6 +264,8 @@ Mục tiêu: hiểu vì sao "ngữ cảnh 1 triệu token" khó, và các mẹo 
 - [ ] **30.** [Song song hóa](kien-thuc/song-song-hoa.md)
 - [ ] **31.** [Speculative decoding](kien-thuc/speculative-decoding.md)
 
+💻 **Bài tập code:** [bai-tap/chang_05_chay_mo_hinh.py](bai-tap/chang_05_chay_mo_hinh.py) (cách chạy xem [bai-tap/README.md](bai-tap/README.md))
+
 **Tự kiểm tra**
 
 1. Vì sao decode thường bị giới hạn bởi **băng thông bộ nhớ** chứ không phải sức tính?
@@ -280,6 +290,8 @@ Mục tiêu: hiểu vì sao mô hình 552B tham số mà mỗi token chỉ dùng
 
 - [ ] **32.** [MoE](kien-thuc/moe.md)
 - [ ] **33.** [Cân bằng tải](kien-thuc/can-bang-tai.md)
+
+💻 **Bài tập code:** [bai-tap/chang_06_moe.py](bai-tap/chang_06_moe.py) (cách chạy xem [bai-tap/README.md](bai-tap/README.md))
 
 **Tự kiểm tra**
 
@@ -319,6 +331,8 @@ Mục tiêu: hiểu **bài báo thứ nhất**. Đây là "tổ tiên" trực ti
 - [ ] **46.** [Chi phí suy luận](https://github.com/PangKeenTon/hoc-deepseek-v32/blob/main/kien-thuc/chi-phi-suy-luan.md)
 - [ ] **47.** [Định tuyến theo nhóm](https://github.com/PangKeenTon/hoc-deepseek-v32/blob/main/kien-thuc/dinh-tuyen-theo-nhom.md)
 
+💻 **Bài tập code:** [bai-tap/chang_07_dsa_v32.py](bai-tap/chang_07_dsa_v32.py) (cách chạy xem [bai-tap/README.md](bai-tap/README.md))
+
 **Tự kiểm tra**
 
 1. DSA chọn bao nhiêu token cho mỗi truy vấn? Chi phí attention chính đổi từ O(L²) thành gì?
@@ -348,6 +362,8 @@ Mục tiêu: hiểu V4.1 đi xa hơn V3.2 thế nào: nén KV, chia sẻ KV gi�
 - [ ] **52.** [CED](kien-thuc/ced.md): 20 tầng encoder + 20 tầng decoder
 - [ ] **53.** [SWA bounded replay](kien-thuc/swa-bounded-replay.md)
 
+💻 **Bài tập code:** [bai-tap/chang_08_attention_v41.py](bai-tap/chang_08_attention_v41.py) (cách chạy xem [bai-tap/README.md](bai-tap/README.md))
+
 **Tự kiểm tra**
 
 1. So với V3.2, indexer của V4.1 thêm "cấp" nào?
@@ -371,6 +387,8 @@ Mục tiêu: hiểu biến thể residual mới của DeepSeek. Engram ở chặ
 - [ ] **54.** [Sinkhorn](kien-thuc/sinkhorn.md): biến ma trận thành ma trận "ngẫu nhiên kép"
 - [ ] **55.** [mHC](kien-thuc/mhc.md): 4 luồng residual, công thức (6)
 - [ ] **56.** [Muon](kien-thuc/muon.md): optimizer dùng cho các ma trận
+
+💻 **Bài tập code:** [bai-tap/chang_09_mhc.py](bai-tap/chang_09_mhc.py) (cách chạy xem [bai-tap/README.md](bai-tap/README.md))
 
 **Tự kiểm tra**
 
@@ -412,6 +430,8 @@ Mục tiêu: hiểu **bài báo thứ hai**, rồi xem V4.1 dùng Engram ra sao.
 
 - [ ] **69.** [Engram trong V4.1](kien-thuc/engram.md): đặt ở tầng 1 và 14
 
+💻 **Bài tập code:** [bai-tap/chang_10_engram.py](bai-tap/chang_10_engram.py) (cách chạy xem [bai-tap/README.md](bai-tap/README.md))
+
 **Tự kiểm tra**
 
 1. MoE là "tính toán có điều kiện". Engram là gì có điều kiện? Hai thứ bổ sung cho nhau thế nào?
@@ -437,6 +457,8 @@ Mục tiêu: hiểu **bài báo thứ hai**, rồi xem V4.1 dùng Engram ra sao.
 - [ ] **70.** [DSpark](kien-thuc/dspark.md): mô hình nháp tích hợp, đoán trước 5 token
 - [ ] **71.** [Vision Transformer](kien-thuc/vision-transformer.md): cách V4.1 "nhìn" ảnh
 
+💻 **Bài tập code:** [bai-tap/chang_11_dspark_vit.py](bai-tap/chang_11_dspark_vit.py) (cách chạy xem [bai-tap/README.md](bai-tap/README.md))
+
 **Tự kiểm tra**
 
 1. DSpark là trường hợp riêng của kỹ thuật nào ở chặng 5?
@@ -460,6 +482,8 @@ Mục tiêu: hiểu **bài báo thứ hai**, rồi xem V4.1 dùng Engram ra sao.
 - [ ] **76.** [Reasoning effort](kien-thuc/reasoning-effort.md): ba mức low / high / max
 - [ ] **77.** [Agent](kien-thuc/agent.md)
 - [ ] **78.** [Đánh giá](kien-thuc/danh-gia.md): các bộ benchmark
+
+💻 **Bài tập code:** [bai-tap/chang_12_huan_luyen.py](bai-tap/chang_12_huan_luyen.py) (cách chạy xem [bai-tap/README.md](bai-tap/README.md))
 
 **Tự kiểm tra**
 
@@ -487,6 +511,8 @@ Mục tiêu: hiểu **bài báo thứ ba** trọn vẹn và nối công thức v
 - [ ] [Trang web tương tác](hoc-deepseek-v41.html): tải về rồi mở bằng trình duyệt để ôn lại
 - [ ] (Tùy chọn) Mở [model.py](DeepSeek-V4.1-Flash/inference/model.py), dò theo bảng công thức ↔ code
 - [ ] (Tùy chọn) Đọc [bài báo gốc](DeepSeek-V4.1-Flash/) bằng tiếng Anh. Bạn sẽ thấy nó dễ đọc hơn hẳn.
+
+💻 **Bài tập code:** [bai-tap/chang_13_tong_hop.py](bai-tap/chang_13_tong_hop.py) (cách chạy xem [bai-tap/README.md](bai-tap/README.md))
 
 **Bài tập tổng kết**
 

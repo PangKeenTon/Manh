@@ -65,7 +65,7 @@ Kiểm tra càng nhiều token nháp thì càng tốn, mà token càng xa càng 
 <!-- lo-trinh:bottom:start -->
 ---
 
-📝 Bạn vừa đọc xong **Chặng 5: Chạy mô hình trên phần cứng**. Trước khi đi tiếp, hãy thử [câu hỏi tự kiểm tra của chặng này](../LO_TRINH_DOC.md#chặng-5--chạy-mô-hình-trên-phần-cứng).
+📝 Bạn vừa đọc xong **Chặng 5: Chạy mô hình trên phần cứng**. Trước khi đi tiếp, hãy thử [câu hỏi tự kiểm tra và bài tập code của chặng này](../LO_TRINH_DOC.md#chặng-5--chạy-mô-hình-trên-phần-cứng).
 
 ### ➡️ Bài tiếp theo (32/81): [MoE](moe.md)
 

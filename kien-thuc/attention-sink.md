@@ -47,7 +47,7 @@ Sink đặc biệt hữu ích ở V4.1, vì mỗi query chỉ nhìn **128 token 
 <!-- lo-trinh:bottom:start -->
 ---
 
-📝 Bạn vừa đọc xong **Chặng 4: Transformer**. Trước khi đi tiếp, hãy thử [câu hỏi tự kiểm tra của chặng này](../LO_TRINH_DOC.md#chặng-4--transformer).
+📝 Bạn vừa đọc xong **Chặng 4: Transformer**. Trước khi đi tiếp, hãy thử [câu hỏi tự kiểm tra và bài tập code của chặng này](../LO_TRINH_DOC.md#chặng-4--transformer).
 
 ### ➡️ Bài tiếp theo (22/81): [KV cache](kv-cache.md)
 

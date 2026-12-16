@@ -56,7 +56,7 @@ Bài báo mô tả bộ tối ưu Sinkhorn của V4.1 là "cùng quy trình như
 <!-- lo-trinh:bottom:start -->
 ---
 
-📝 Bạn vừa đọc xong **Chặng 9: mHC: nhiều luồng residual**. Trước khi đi tiếp, hãy thử [câu hỏi tự kiểm tra của chặng này](../LO_TRINH_DOC.md#chặng-9--mhc-nhiều-luồng-residual).
+📝 Bạn vừa đọc xong **Chặng 9: mHC: nhiều luồng residual**. Trước khi đi tiếp, hãy thử [câu hỏi tự kiểm tra và bài tập code của chặng này](../LO_TRINH_DOC.md#chặng-9--mhc-nhiều-luồng-residual).
 
 ### ➡️ Bài tiếp theo (57/81): [Hàm băm](ham-bam.md)
 

@@ -1,6 +1,6 @@
 # Ghi chép thẩm định nội dung
 
-> **Tóm tắt một câu:** Nội dung của ba repo đã được đối chiếu với văn bản gốc của ba bài báo, code gốc và tài liệu tham khảo. Các con số, công thức và trích dẫn quan trọng đều khớp. Lần rà soát tháng 12/2026 sửa 1 lỗi tính toán và bổ sung 2 lưu ý.
+> **Tóm tắt một câu:** Nội dung của ba repo đã được đối chiếu với văn bản gốc của ba bài báo, code gốc và tài liệu tham khảo. Các con số, công thức và trích dẫn quan trọng đều khớp. Lần rà soát tháng 12/2026 sửa 2 lỗi trong ví dụ và bổ sung 2 lưu ý.
 
 Người thẩm định là chính AI đã viết nội dung (Claude). Đây là **tự kiểm tra có hệ thống**, chưa phải thẩm định độc lập của chuyên gia. Xem phần "Giới hạn" ở cuối.
 
@@ -24,9 +24,12 @@ Người thẩm định là chính AI đã viết nội dung (Claude). Đây là
 |---|---|---|
 | [vision-transformer.md](kien-thuc/vision-transformer.md) | Ghi ảnh 1344×1344 tạo 1058 token. Thực tế 1058 vượt giới hạn `vision_max_n_token = 1024`, nên code thu ảnh về 1302×1302, còn **994 token**. | Viết lại ví dụ theo đúng `image_processor.py` |
 | [ced.md](kien-thuc/ced.md) | Công thức (1) của bài viết cho mọi lớp decoder, nhưng khi ghép với CSA2 chỉ lớp 20 thật sự tạo KV | Thêm lưu ý, nói rõ đây là cách đọc từ code |
+| [bam-da-head.md](https://github.com/PangKeenTon/hoc-engram/blob/main/kien-thuc/bam-da-head.md) (repo hoc-engram) | Ví dụ băm nhân m₀ với token **đầu** của cụm, trái với công thức của chính trang và với code gốc (m₀ đi với token **hiện tại**). Phát hiện khi viết bài tập chặng 10. | Tính lại: mix = 93, chỉ số [2, 8, 17] |
 | [hoc-tang-cuong.md](kien-thuc/hoc-tang-cuong.md) | Công thức GRPO lược bỏ số hạng phạt KL mà không nói | Thêm ghi chú |
 
 Các lần sửa trước đó, trong quá trình viết: số dòng code của `kernel.py`, indexer (L536 → L544), `compute_hash_multipliers` (L63 → L64); ví dụ số ở trang Sinkhorn, Lấy mẫu, Hadamard.
+
+Ngoài ra, mọi **lời giải mẫu** trong [bai-tap/](bai-tap/README.md) đều đã được chạy và đạt 100% bộ chấm. Nhiều bài chấm bằng chính các ví dụ số trong trang kiến thức, nên đây cũng là một lớp kiểm tra nữa cho các ví dụ đó.
 
 ## 3. Giới hạn
 

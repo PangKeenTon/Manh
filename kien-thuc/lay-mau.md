@@ -64,7 +64,7 @@ Trong [học tăng cường](hoc-tang-cuong.md), mô hình sinh nhiều câu tr�
 <!-- lo-trinh:bottom:start -->
 ---
 
-📝 Bạn vừa đọc xong **Chặng 3: Mô hình ngôn ngữ**. Trước khi đi tiếp, hãy thử [câu hỏi tự kiểm tra của chặng này](../LO_TRINH_DOC.md#chặng-3--mô-hình-ngôn-ngữ).
+📝 Bạn vừa đọc xong **Chặng 3: Mô hình ngôn ngữ**. Trước khi đi tiếp, hãy thử [câu hỏi tự kiểm tra và bài tập code của chặng này](../LO_TRINH_DOC.md#chặng-3--mô-hình-ngôn-ngữ).
 
 ### ➡️ Bài tiếp theo (14/81): [Transformer](transformer.md)
 

@@ -102,7 +102,7 @@ V4.1 giữ: nén tokenizer, băm đa head, cổng theo ngữ cảnh, tích hợp
 <!-- lo-trinh:bottom:start -->
 ---
 
-📝 Bạn vừa đọc xong **Chặng 10: Engram: bộ nhớ tra bảng**. Trước khi đi tiếp, hãy thử [câu hỏi tự kiểm tra của chặng này](../LO_TRINH_DOC.md#chặng-10--engram-bộ-nhớ-tra-bảng).
+📝 Bạn vừa đọc xong **Chặng 10: Engram: bộ nhớ tra bảng**. Trước khi đi tiếp, hãy thử [câu hỏi tự kiểm tra và bài tập code của chặng này](../LO_TRINH_DOC.md#chặng-10--engram-bộ-nhớ-tra-bảng).
 
 ### ➡️ Bài tiếp theo (70/81): [DSpark](dspark.md)
 

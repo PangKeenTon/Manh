@@ -62,7 +62,7 @@ Softmax biến cả một vector thành phân phối xác suất, nên thường
 <!-- lo-trinh:bottom:start -->
 ---
 
-📝 Bạn vừa đọc xong **Chặng 1: Toán nền**. Trước khi đi tiếp, hãy thử [câu hỏi tự kiểm tra của chặng này](../LO_TRINH_DOC.md#chặng-1--toán-nền).
+📝 Bạn vừa đọc xong **Chặng 1: Toán nền**. Trước khi đi tiếp, hãy thử [câu hỏi tự kiểm tra và bài tập code của chặng này](../LO_TRINH_DOC.md#chặng-1--toán-nền).
 
 ### ➡️ Bài tiếp theo (5/81): [Mạng nơ-ron](mang-no-ron.md)
 

@@ -73,7 +73,7 @@ Không có trong code mẫu công khai: đây là tối ưu của hệ thống p
 <!-- lo-trinh:bottom:start -->
 ---
 
-📝 Bạn vừa đọc xong **Chặng 8: Attention nén của V4.1**. Trước khi đi tiếp, hãy thử [câu hỏi tự kiểm tra của chặng này](../LO_TRINH_DOC.md#chặng-8--attention-nén-của-v41).
+📝 Bạn vừa đọc xong **Chặng 8: Attention nén của V4.1**. Trước khi đi tiếp, hãy thử [câu hỏi tự kiểm tra và bài tập code của chặng này](../LO_TRINH_DOC.md#chặng-8--attention-nén-của-v41).
 
 ### ➡️ Bài tiếp theo (54/81): [Sinkhorn](sinkhorn.md)
 

@@ -24,6 +24,7 @@ Hầu hết cụm có thể có không bao giờ xuất hiện. Chỉ những c�
 
 $$h = \big((t_0 \cdot m_0) \oplus (t_1 \cdot m_1) \oplus \dots\big) \bmod p$$
 
+- $t_0$ là token **hiện tại**, $t_1$ là token ngay trước nó, v.v.
 - Nhân với hệ số **lẻ** lớn $m_k$ để "trộn" các bit; mỗi vị trí trong cụm có $m_k$ riêng, nên "A B" và "B A" cho kết quả khác.
 - XOR (⊕) kết hợp nhanh, không tràn số.
 - Lấy dư cho **số nguyên tố** $p$: số nguyên tố giúp phân bố đều hơn, vì không có ước chung với các mẫu lặp trong dữ liệu.

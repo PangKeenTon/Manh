@@ -30,7 +30,7 @@ Mọi thứ được xếp thành **81 bài đọc, từ dễ đến khó**. Đ�
 | 🔴 | **12** | [Huấn luyện mô hình lớn](kien-thuc/tien-huan-luyen.md) | SFT, RL, chưng cất | 72–78 |
 | 🔴 | **13** | [Tổng hợp DeepSeek-V4.1](kien-thuc/deepseek-v41.md) | 📄 Bài báo 3: DeepSeek-V4.1 | 79–81 |
 
-Thời gian: khoảng **13 giờ** tổng cộng, tức chừng **3 tuần × 1 giờ/ngày**. Lịch học chi tiết, lộ trình nhanh 1 ngày và **câu hỏi tự kiểm tra** cuối mỗi chặng nằm trong [🗺️ LO_TRINH_DOC.md](LO_TRINH_DOC.md).
+Thời gian: khoảng **13 giờ** tổng cộng, tức chừng **3 tuần × 1 giờ/ngày**. Lịch học chi tiết, lộ trình nhanh 1 ngày, **câu hỏi tự kiểm tra** và **bài tập code** cuối mỗi chặng nằm trong [🗺️ LO_TRINH_DOC.md](LO_TRINH_DOC.md).
 
 ---
 
@@ -38,6 +38,7 @@ Thời gian: khoảng **13 giờ** tổng cộng, tức chừng **3 tuần × 1 
 
 | | Nội dung |
 |---|---|
+| 💻 [bai-tap/](bai-tap/README.md) | 71 bài tập code theo 13 chặng (Python + NumPy), có chấm tự động và lời giải |
 | 🔍 [THAM_DINH.md](THAM_DINH.md) | Ghi chép thẩm định: đã kiểm tra gì, sửa gì, còn giới hạn gì |
 | 📚 [kien-thuc/](kien-thuc/README.md) | Mục lục 59 trang kiến thức theo chủ đề (tra cứu khi cần) |
 | 📝 [GIAI_THICH_DeepSeek_V4.1_Flash.md](GIAI_THICH_DeepSeek_V4.1_Flash.md) | Bài giải thích liền mạch V4.1 + bảng công thức ↔ dòng code (Bài 80) |

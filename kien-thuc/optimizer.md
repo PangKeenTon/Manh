@@ -71,7 +71,7 @@ Bộ mã hoá ảnh bị **đóng băng** (không cập nhật) cho tới giai �
 <!-- lo-trinh:bottom:start -->
 ---
 
-📝 Bạn vừa đọc xong **Chặng 2: Mạng nơ-ron và huấn luyện**. Trước khi đi tiếp, hãy thử [câu hỏi tự kiểm tra của chặng này](../LO_TRINH_DOC.md#chặng-2--mạng-nơ-ron-và-huấn-luyện).
+📝 Bạn vừa đọc xong **Chặng 2: Mạng nơ-ron và huấn luyện**. Trước khi đi tiếp, hãy thử [câu hỏi tự kiểm tra và bài tập code của chặng này](../LO_TRINH_DOC.md#chặng-2--mạng-nơ-ron-và-huấn-luyện).
 
 ### ➡️ Bài tiếp theo (10/81): [Token](token.md)
 
