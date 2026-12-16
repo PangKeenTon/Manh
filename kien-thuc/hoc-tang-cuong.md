@@ -32,6 +32,8 @@ Cập nhật để tăng xác suất câu trả lời có $A_j > 0$ và giảm n
 
 $$\mathcal{L} = -\frac{1}{G}\sum_j \frac{1}{|z_j|}\sum_t \min\!\Big(\rho_{j,t} A_j,\ \text{clip}(\rho_{j,t}, 1\!\pm\!\epsilon) A_j\Big), \quad \rho = \frac{\pi_\theta}{\pi_{\text{cũ}}}$$
 
+(Công thức gốc trong DeepSeekMath còn một số hạng $-\beta\, D_{\text{KL}}(\pi_\theta \| \pi_{\text{ref}})$ để giữ mô hình không đi quá xa mô hình tham chiếu. Ở đây lược bỏ cho gọn.)
+
 **Ưu điểm:** không cần mạng "critic" riêng để ước lượng giá trị (như PPO), vì nhóm tự làm mốc so sánh.
 
 ### Ví dụ
