@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Học DeepSeek-V4.1 từ số 0</title>
+<meta name="claude:search" content="Trang tự học bằng tiếng Việt giải thích mô hình ngôn ngữ DeepSeek-V4.1-Flash cho người chưa biết gì về AI. Đi từ khái niệm cơ bản (token, vector, attention, KV cache, MoE, lượng tử hoá) tới các kỹ thuật của bài báo, có ví dụ bấm thử, bản đồ 40 lớp, từ điển tra cứu và hướng dẫn đọc code. Giống một giáo trình hoặc khoá học nhập môn có minh hoạ tương tác.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap&subset=vietnamese">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#000000);--ink:light-dark(#0b0b0b,#f2f2f2);--mute:light-dark(#555,#a8a8a8);--line:light-dark(#e4e4e4,#262626);--mint:#b8f5d0;--mintInk:light-dark(#0b0b0b,#b8f5d0);--panel:light-dark(#f5f5f5,#0f0f0f);--field:light-dark(#b8f5d0,#0d1f16);--fieldInk:light-dark(#0b0b0b,#b8f5d0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.62 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(34px,5.4vw,52px);font-weight:700}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:700}
+h3{font-size:22px;font-weight:700;margin-top:1.4em}
+p{margin:0 0 1em;max-width:68ch}
+a{color:inherit;text-underline-offset:3px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:var(--panel);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--panel);padding:14px 16px;border-radius:8px;font-size:14px;line-height:1.5;margin:0 0 1em}
+pre code{background:none;padding:0}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);min-height:min(88vh,760px)}
+.hero>div{padding:clamp(28px,5vw,72px) max(5vw,16px)}
+.hero .l{background:var(--field);color:var(--fieldInk);display:flex;flex-direction:column;justify-content:center}
+.hero .l p{font-size:18px}
+.big{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:clamp(64px,10vw,128px);line-height:.95;margin:.25em 0 .1em}
+.hero .r{display:flex;flex-direction:column;justify-content:center}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+nav.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.top .in{display:flex;gap:6px;align-items:center;overflow-x:auto;padding:8px max(5vw,16px);white-space:nowrap}
+nav.top a{flex:none;text-decoration:none;padding:9px 12px;border-radius:999px;font-size:15px}
+nav.top a:hover,nav.top a:focus-visible{background:var(--panel)}
+#prog{flex:none;margin-left:auto;font-size:14px;color:var(--mute);padding-left:12px}
+.part{background:var(--ink);color:var(--bg)}
+.part p{color:inherit;opacity:.85;font-size:18px}
+.part .num{font-family:"Space Grotesk",sans-serif;font-size:15px;opacity:.7}
+section.ch{border-top:1px solid var(--line)}
+.ch .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:900px){.ch .grid{grid-template-columns:minmax(0,1fr)}}
+.one{font-size:19px;font-weight:500;border-left:4px solid var(--mint);padding-left:14px;margin:0 0 1.2em;max-width:62ch}
+.ana{background:var(--panel);border-radius:10px;padding:14px 16px;margin:0 0 1em}
+.ana b{display:block;margin-bottom:2px}
+.v41{background:var(--field);color:var(--fieldInk);border-radius:10px;padding:14px 16px;margin:0 0 1em}
+.v41 b{display:block;margin-bottom:2px}
+.demo{background:var(--panel);border-radius:12px;padding:18px}
+.demo h4{margin:0 0 .6em;font:600 15px Inter,sans-serif;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin:.6em 0 0}
+button,select,input[type=text]{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 14px}
+button{cursor:pointer}
+button:hover{border-color:var(--ink)}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid #3bbf74;outline-offset:2px}
+input[type=range]{width:100%;min-height:44px;accent-color:#2fae66}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:15px}
+.bar .t{height:22px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar .f{height:100%;background:var(--ink);border-radius:4px;min-width:2px;transition:width .25s}
+.bar .f.m{background:#2fae66}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums}
+.done{margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);min-height:44px}
+.layers{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px}
+.layers button{min-height:44px;padding:0;font-size:12px;border-radius:5px;border:0;color:#0b0b0b}
+.layers button.sel{outline:3px solid var(--ink);outline-offset:1px}
+@media(max-width:600px){.layers{grid-template-columns:repeat(10,minmax(0,1fr))}}
+.key{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;margin:10px 0}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.dots{display:grid;grid-template-columns:repeat(32,minmax(0,1fr));gap:2px}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--line)}
+.dots i.a{background:#2fae66}
+.dots i.s{background:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+.steps{display:grid;gap:10px;counter-reset:s;margin:0 0 1em;padding:0;list-style:none}
+.steps li{display:grid;grid-template-columns:2em minmax(0,1fr);gap:10px}
+.steps li::before{counter-increment:s;content:counter(s);font:700 18px "Space Grotesk",sans-serif;background:var(--mint);color:#0b0b0b;border-radius:50%;width:1.8em;height:1.8em;display:grid;place-items:center}
+.tok{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:2px 6px;margin:2px;background:var(--bg)}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.gl div{background:var(--panel);border-radius:10px;padding:12px 14px}
+.gl b{display:block}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}.bar{grid-template-columns:6em minmax(0,1fr) 4.8em}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="hero">
+  <div class="l">
+    <h1>Học DeepSeek-V4.1 từ số 0</h1>
+    <p>Bộ nhớ mà mô hình phải giữ cho mỗi chữ nó đã đọc, ở DeepSeek-V4.1-Flash chỉ còn</p>
+    <div class="big">890 byte</div>
+    <p>khoảng 1/4 so với bản V4-Flash trước đó và 1/437 so với DeepSeek đời đầu. Trang này giải thích con số đó từ đầu: bạn không cần biết gì về AI, chỉ cần biết cộng, nhân và đọc chậm.</p>
+  </div>
+  <div class="r">
+    <div class="demo" aria-live="polite">
+      <h4>Thử ngay: kéo để đổi độ dài ngữ cảnh</h4>
+      <div class="row"><label for="ctx" style="flex:1">Mô hình đã đọc <b id="ctxv">1.000.000</b> token</label></div>
+      <input id="ctx" type="range" min="0" max="6" step="1" value="6" aria-label="Độ dài ngữ cảnh">
+      <div class="bars" id="kvbars" style="margin-top:14px"></div>
+      <p class="note">Bộ nhớ KV cache toàn cục cho một cuộc hội thoại, tính bằng byte/token × số token. Số byte/token lấy từ bài báo (V4-Flash ≈ 4 lần, V1 ≈ 437 lần V4.1). Để so sánh: một GPU H100 có 80 GB bộ nhớ.</p>
+    </div>
+  </div>
+</header>
+
+<nav class="top" aria-label="Mục lục">
+  <div class="in">
+    <a href="#bat-dau">Cách đọc</a>
+    <a href="#phan-1">1 · Nền tảng</a>
+    <a href="#phan-2">2 · DeepSeek-V4.1</a>
+    <a href="#phan-3">3 · Đọc code</a>
+    <a href="#lo-trinh">Học tiếp</a>
+    <a href="#tu-dien">Từ điển</a>
+    <span id="prog">Đã hiểu 0/23</span>
+  </div>
+</nav>
+
+<section class="band" id="bat-dau">
+  <div class="wrap">
+    <h2>Đọc trang này thế nào</h2>
+    <div class="ch"><div class="grid" style="border:0">
+      <div>
+        <p>Trang có 3 phần. <b>Phần 1</b> dạy 10 khái niệm nền tảng mà mọi mô hình ngôn ngữ đều dùng. <b>Phần 2</b> dùng các khái niệm đó để giải thích từng sáng kiến của DeepSeek-V4.1. <b>Phần 3</b> chỉ cách đọc code thật đi kèm bài báo.</p>
+        <p>Mỗi bài có cùng một khuôn: <b>một câu tóm tắt</b>, phần giải thích, một <b>ví dụ đời thường</b>, và thường có một <b>ô bấm thử</b>. Khung màu xanh nói ý đó xuất hiện ở đâu trong DeepSeek-V4.1.</p>
+        <p>Cuối mỗi bài có nút <b>"Tôi đã hiểu bài này"</b>. Trình duyệt của bạn nhớ các nút đã bấm, và thanh trên cùng cho biết bạn đã đi được bao xa.</p>
+      </div>
+      <div class="ana"><b>Nếu bạn chỉ có 10 phút</b>Đọc theo thứ tự: <a href="#mo-hinh-ngon-ngu">Mô hình ngôn ngữ</a> → <a href="#attention">Attention</a> → <a href="#kv-cache">KV cache</a> → <a href="#van-de">Vấn đề của V4.1</a> → <a href="#csa2">CSA2</a> → <a href="#ced">CED</a>. Sáu bài đó đủ để hiểu ý chính của cả bài báo.</div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ================= PHẦN 1 ================= -->
+<section class="band part" id="phan-1">
+  <div class="wrap">
+    <div class="num">Phần 1 · 10 bài</div>
+    <h2>Nền tảng: mô hình ngôn ngữ hoạt động thế nào</h2>
+    <p>Mọi chatbot hiện nay (ChatGPT, Claude, DeepSeek…) đều xây trên cùng một khung gọi là Transformer. Học xong phần này bạn sẽ hiểu khung đó và biết vì sao "bộ nhớ" lại là vấn đề lớn.</p>
+  </div>
+</section>
+
+<section class="band ch" id="mo-hinh-ngon-ngu"><div class="wrap">
+  <h2>1. Mô hình ngôn ngữ chỉ làm một việc: đoán từ tiếp theo</h2>
+  <div class="grid">
+    <div>
+      <p class="one">Cho một đoạn văn, mô hình tính xác suất cho từng từ có thể đứng tiếp theo, chọn một từ, ghép vào, rồi lặp lại.</p>
+      <p>Câu trả lời dài của chatbot thực chất là hàng trăm lần đoán liên tiếp. Mỗi lần đoán xong, từ mới được nối vào đoạn văn và mô hình đoán tiếp. Cách sinh từng bước như vậy gọi là <b>tự hồi quy</b> (autoregressive).</p>
+      <p>Mô hình không chọn từ có xác suất cao nhất mọi lúc mà <b>bốc thăm</b> theo xác suất. Tham số <b>nhiệt độ</b> (temperature) điều chỉnh độ "liều": nhiệt độ thấp thì gần như luôn chọn từ phổ biến nhất, nhiệt độ cao thì các từ hiếm có cơ hội hơn.</p>
+      <div class="ana"><b>Ví dụ đời thường</b>Giống tính năng gợi ý từ trên bàn phím điện thoại, nhưng được huấn luyện trên hàng chục nghìn tỷ từ nên đoán giỏi đến mức trông như đang suy nghĩ.</div>
+      <div class="v41"><b>Trong DeepSeek-V4.1</b>Hàm <code>sample()</code> trong <code>model.py</code> làm đúng việc bốc thăm này. Bài báo gọi giai đoạn sinh từng từ là <b>decode</b>.</div>
+    </div>
+    <div class="demo">
+      <h4>Bấm thử: mô hình đoán từ sau "Hôm nay trời rất …"</h4>
+      <div class="bars" id="nt"></div>
+      <label for="temp" style="display:block;margin-top:14px">Nhiệt độ: <b id="tempv">1.0</b></label>
+      <input id="temp" type="range" min="0.2" max="2" step="0.1" value="1">
+      <div class="row" style="margin-top:8px"><button id="ntgo">Bốc thăm một từ</button><span id="ntout" aria-live="polite"></span></div>
+      <p class="note">Xác suất ở đây là ví dụ minh hoạ, không lấy từ mô hình thật.</p>
+    </div>
+  </div>
+  <button class="done" data-k="mo-hinh-ngon-ngu">Tôi đã hiểu bài này</button>
+</div></section>
+
+<section class="band ch" id="con-so"><div class="wrap">
+  <h2>2. Với máy tính, mọi thứ đều là danh sách con số</h2>
+  <div class="grid">
+    <div>
+      <p class="one">Mỗi từ được đổi thành một <b>vector</b>: một dãy vài nghìn con số. Những từ có nghĩa gần nhau có vector gần nhau.</p>
+      <p>Máy tính không hiểu chữ, nó chỉ cộng và nhân số. Vì vậy bước đầu tiên luôn là tra một bảng lớn gọi là <b>embedding</b>: mỗi từ ứng với một hàng số. Ở DeepSeek-V4.1, mỗi hàng dài <b>5120</b> số; con số này gọi là <b>chiều ẩn</b> (hidden dimension, ký hiệu <code>d</code> hay <code>dim</code>).</p>
+      <p>Hai phép toán gặp ở khắp nơi:</p>
+      <p><b>Tích vô hướng</b> (dot product): nhân từng cặp số rồi cộng lại. Kết quả lớn nghĩa là hai vector "cùng hướng", tức là giống nhau.</p>
+      <p><b>Nhân ma trận</b>: biến một vector thành vector khác. Ma trận là một bảng số; các số trong bảng gọi là <b>trọng số</b> hay <b>tham số</b>. "Mô hình 552 tỷ tham số" nghĩa là có 552 tỷ con số như vậy.</p>
+      <div class="ana"><b>Ví dụ đời thường</b>Mô tả một người bằng 3 số: chiều cao, cân nặng, tuổi. Hai người có 3 số gần nhau thì "giống nhau". Embedding làm điều tương tự với từ, chỉ là dùng 5120 số thay vì 3.</div>
+    </div>
+    <div class="demo">
+      <h4>Ví dụ tích vô hướng với vector 3 số</h4>
+      <pre><code>vua   = [0.9, 0.8, 0.1]
+hoàng = [0.9, 0.7, 0.2]
+táo   = [0.1, 0.0, 0.9]
+
+vua·hoàng = 0.9×0.9 + 0.8×0.7 + 0.1×0.2 = 1.39  (giống)
+vua·táo   = 0.9×0.1 + 0.8×0.0 + 0.1×0.9 = 0.18  (khác)</code></pre>
+      <p class="note">Số ở đây là minh hoạ. Trong mô hình thật, các con số được học tự động chứ không do người đặt.</p>
+    </div>
+  </div>
+  <button class="done" data-k="con-so">Tôi đã hiểu bài này</button>
+</div></section>
+
+<section class="band ch" id="mang-no-ron"><div class="wrap">
+  <h2>3. Huấn luyện là chỉnh hàng tỷ con số cho đoán đúng hơn</h2>
+  <div class="grid">
+    <div>
+      <p class="one">Mô hình đoán, so với đáp án thật, tính độ sai (<b>loss</b>), rồi nhích mọi trọng số một chút theo hướng làm sai ít đi. Lặp lại hàng tỷ lần.</p>
+      <p>Cách "nhích" gọi là <b>gradient descent</b> (đi xuống dốc): đạo hàm cho biết mỗi trọng số nên tăng hay giảm. Công cụ quyết định nhích bao nhiêu gọi là <b>bộ tối ưu</b> (optimizer); phổ biến nhất là <b>Adam/AdamW</b>, DeepSeek còn dùng <b>Muon</b>.</p>
+      <p>Một mô hình chat thường qua 3 giai đoạn:</p>
+      <ol class="steps">
+        <li><span><b>Tiền huấn luyện</b> (pre-training): đọc kho văn bản khổng lồ, học đoán từ tiếp theo. V4.1 đọc 45 nghìn tỷ token.</span></li>
+        <li><span><b>SFT</b> (supervised fine-tuning): học theo các đoạn hội thoại mẫu do người hoặc máy soạn.</span></li>
+        <li><span><b>RL</b> (học tăng cường): tự làm bài, được chấm điểm, câu trả lời tốt được khuyến khích. Có thể thêm <b>distillation</b> (chưng cất): mô hình học bắt chước một mô hình "thầy".</span></li>
+      </ol>
+      <div class="ana"><b>Ví dụ đời thường</b>Giống chỉnh hàng triệu núm vặn của một dàn âm thanh: mỗi lần nghe thử, vặn mỗi núm một chút về phía nghe hay hơn.</div>
+    </div>
+    <div class="demo">
+      <h4>Vì sao có khái niệm "tham số kích hoạt"</h4>
+      <p>V4.1 có <b>552 tỷ</b> tham số, nhưng mỗi token chỉ dùng <b>8 tỷ</b> (khi đọc đầu vào) hoặc <b>16 tỷ</b> (khi sinh đầu ra). Phần còn lại nằm im. Bài <a href="#moe">MoE</a> và bài <a href="#ced">CED</a> giải thích vì sao.</p>
+      <div class="bars">
+        <div class="bar"><span>Tổng</span><div class="t"><div class="f" style="width:100%"></div></div><span class="v">552 tỷ</span></div>
+        <div class="bar"><span>Khi sinh</span><div class="t"><div class="f m" style="width:2.9%"></div></div><span class="v">16 tỷ</span></div>
+        <div class="bar"><span>Khi đọc</span><div class="t"><div class="f m" style="width:1.45%"></div></div><span class="v">8 tỷ</span></div>
+      </div>
+      <p class="note">Chưa tính 196 tỷ tham số của bảng tra Engram.</p>
+    </div>
+  </div>
+  <button class="done" data-k="mang-no-ron">Tôi đã hiểu bài này</button>
+</div></section>
+
+<section class="band ch" id="token"><div class="wrap">
+  <h2>4. Token: đơn vị chữ mà mô hình nhìn thấy</h2>
+  <div class="grid">
+    <div>
+      <p class="one">Văn bản được cắt thành các mảnh gọi là <b>token</b>; mỗi token có một số hiệu (id). Một từ tiếng Việt thường là 1 đến 3 token.</p>
+      <p>Bộ cắt gọi là <b>tokenizer</b>. Từ phổ biến thường là một token nguyên; từ hiếm bị cắt thành nhiều mảnh. DeepSeek-V4.1 có <b>129.280</b> token khác nhau (vocab size). Ảnh cũng được cắt thành các ô và mỗi ô thành một "token ảnh".</p>
+      <p>"Ngữ cảnh 1 triệu token" nghĩa là mô hình đọc được một lúc khoảng 1 triệu mảnh như vậy, cỡ vài cuốn tiểu thuyết.</p>
+      <div class="v41"><b>Trong DeepSeek-V4.1</b>Ảnh qua bộ mã hoá ảnh <b>DeepSeek-ViT</b>, cắt thành ô 14×14 điểm ảnh, rồi cứ 3×3 ô gộp làm một token (giảm 9 lần). Code: <code>vision.py</code>, lớp <code>Aligner</code>.</div>
+    </div>
+    <div class="demo">
+      <h4>Bấm thử: cắt câu thành "token" (mô phỏng)</h4>
+      <label for="tokin" class="note" style="margin:0">Gõ một câu</label>
+      <input id="tokin" type="text" value="Mô hình ngôn ngữ đoán token tiếp theo" style="width:100%;margin:6px 0 10px">
+      <div id="tokout"></div>
+      <p class="note">Mô phỏng đơn giản: cắt theo khoảng trắng, từ dài hơn 6 ký tự bị chia đôi. Tokenizer thật học cách cắt từ dữ liệu.</p>
+    </div>
+  </div>
+  <button class="done" data-k="token">Tôi đã hiểu bài này</button>
+</div></section>
+
+<section class="band ch" id="attention"><div class="wrap">
+  <h2>5. Attention: mỗi từ tự chọn nên "nhìn" vào từ nào</h2>
+  <div class="grid">
+    <div>
+      <p class="one">Mỗi token hỏi một câu (<b>Query</b>), mọi token khác giơ một nhãn (<b>Key</b>); nhãn nào khớp câu hỏi thì nội dung (<b>Value</b>) của token đó được lấy nhiều hơn.</p>
+      <p>Cụ thể, với mỗi token:</p>
+      <ol class="steps">
+        <li><span>Tạo 3 vector Q, K, V bằng cách nhân vector của nó với 3 ma trận.</span></li>
+        <li><span>Điểm khớp với từng token cũ = tích vô hướng Q·K.</span></li>
+        <li><span>Đưa điểm qua <b>softmax</b>: đổi thành các tỉ lệ dương cộng lại bằng 1.</span></li>
+        <li><span>Kết quả = trung bình các V, có trọng số theo tỉ lệ đó.</span></li>
+      </ol>
+      <p>Token chỉ được nhìn về phía <b>trước</b> nó (không nhìn trộm tương lai); gọi là attention <b>nhân quả</b> (causal). Thường có nhiều "đầu" (<b>head</b>) chạy song song, mỗi đầu để ý một kiểu quan hệ khác nhau.</p>
+      <pre><code>softmax(x_i) = e^(x_i) / Σ_j e^(x_j)
+Attention(Q,K,V) = softmax(Q·Kᵀ / √d) · V</code></pre>
+      <div class="ana"><b>Ví dụ đời thường</b>Trong câu "Con mèo ngồi trên tấm thảm vì nó mệt", để hiểu "nó" là ai, bạn liếc lại "mèo". Attention làm đúng việc liếc lại đó.</div>
+      <div class="v41"><b>Trong DeepSeek-V4.1</b>Hai nút bên cạnh là hai mẹo chính: <b>chỉ nhìn vài từ gần nhất</b> (SWA) và <b>chỉ giữ vài từ điểm cao nhất</b> (attention thưa, top-k). V4.1 dùng cả hai cùng lúc.</div>
+    </div>
+    <div class="demo">
+      <h4>Bấm vào một từ để xem nó chú ý vào đâu</h4>
+      <div class="chips" id="atw" role="group" aria-label="Chọn từ"></div>
+      <div class="row" style="margin-top:12px">
+        <button id="atwin" aria-pressed="false">Chỉ nhìn 3 từ gần nhất (SWA)</button>
+        <button id="attop" aria-pressed="false">Chỉ giữ 2 từ điểm cao nhất (top-k)</button>
+      </div>
+      <div class="bars" id="atbars" aria-live="polite"></div>
+      <p class="note">Điểm số do người đặt để minh hoạ; trong mô hình thật chúng được tính từ Q·K.</p>
+    </div>
+  </div>
+  <button class="done" data-k="attention">Tôi đã hiểu bài này</button>
+</div></section>
+
+<section class="band ch" id="transformer"><div class="wrap">
+  <h2>6. Transformer: xếp chồng nhiều lớp giống nhau</h2>
+  <div class="grid">
+    <div>
+      <p class="one">Một lớp = <b>Attention</b> (trộn thông tin giữa các token) + <b>FFN</b> (xử lý riêng từng token). Xếp chồng hàng chục lớp; V4.1 có 40 lớp.</p>
+      <p>Hai chi tiết nhỏ nhưng có mặt khắp nơi:</p>
+      <p><b>Residual</b> (đường tắt): đầu ra của mỗi khối được <b>cộng</b> vào đầu vào chứ không thay thế nó: <code>x = x + Attention(x)</code>. Nhờ vậy thông tin chảy xuyên qua nhiều lớp mà không bị mất. Dòng vector chảy qua các lớp gọi là <b>luồng residual</b>.</p>
+      <p><b>Norm</b> (chuẩn hoá, ở đây là RMSNorm): co vector về độ lớn ổn định trước mỗi khối để con số không phình to hay teo nhỏ.</p>
+      <p><b>FFN</b> (feed-forward network): hai phép nhân ma trận, giữa là một hàm phi tuyến. V4.1 dùng loại <b>SwiGLU</b>: <code>SiLU(x·W1) ⊙ (x·W3) · W2</code>.</p>
+      <div class="v41"><b>Trong DeepSeek-V4.1</b>Thay vì 1 luồng residual, V4.1 giữ <b>4 luồng song song</b> và học cách trộn chúng (mHC, xem <a href="#mhc">bài 17</a>). FFN được thay bằng MoE (bài 8).</div>
+    </div>
+    <div class="demo">
+      <h4>Một lớp Transformer</h4>
+      <svg viewBox="0 0 300 330" width="100%" style="max-width:340px;display:block;margin:auto" role="img" aria-label="Sơ đồ một lớp Transformer">
+        <g font-family="Inter,sans-serif" font-size="13" fill="currentColor">
+          <line x1="150" y1="320" x2="150" y2="10" stroke="currentColor" stroke-width="2"/>
+          <polygon points="150,4 144,16 156,16" fill="currentColor"/>
+          <rect x="40" y="215" width="150" height="44" rx="8" fill="#b8f5d0"/><text x="115" y="242" text-anchor="middle" fill="#0b0b0b">Norm → Attention</text>
+          <rect x="40" y="85" width="150" height="44" rx="8" fill="#b8f5d0"/><text x="115" y="112" text-anchor="middle" fill="#0b0b0b">Norm → FFN / MoE</text>
+          <circle cx="150" cy="180" r="13" fill="var(--bg)" stroke="currentColor" stroke-width="2"/><text x="150" y="185" text-anchor="middle" font-size="16">+</text>
+          <circle cx="150" cy="50" r="13" fill="var(--bg)" stroke="currentColor" stroke-width="2"/><text x="150" y="55" text-anchor="middle" font-size="16">+</text>
+          <text x="214" y="300">vào</text><text x="214" y="26">ra</text>
+          <text x="214" y="182">cộng residual</text><text x="214" y="52">cộng residual</text>
+        </g>
+      </svg>
+      <p class="note">Đường thẳng đứng là luồng residual; hai khối xanh đọc từ nó rồi cộng kết quả trở lại.</p>
+    </div>
+  </div>
+  <button class="done" data-k="transformer">Tôi đã hiểu bài này</button>
+</div></section>
+
+<section class="band ch" id="kv-cache"><div class="wrap">
+  <h2>7. KV cache: thứ cả bài báo muốn thu nhỏ</h2>
+  <div class="grid">
+    <div>
+      <p class="one">Khi sinh từng từ, mô hình <b>lưu lại K và V</b> của mọi token cũ để khỏi tính lại. Kho lưu này là KV cache, và nó lớn dần theo độ dài hội thoại.</p>
+      <p>Mỗi lần đoán một từ mới, Query của từ mới cần so với Key và Value của <b>tất cả</b> token trước. Tính lại từ đầu mỗi lần thì quá chậm, nên mọi hệ thống đều giữ K, V cũ trong bộ nhớ GPU.</p>
+      <p>Hai giai đoạn khi chạy mô hình:</p>
+      <p><b>Prefill</b> (đọc đầu vào): xử lý cả prompt một lượt và tạo KV cache. Tốn <b>tính toán</b>.</p>
+      <p><b>Decode</b> (sinh đầu ra): mỗi bước sinh một token và phải đọc lại toàn bộ KV cache. Tốn <b>bộ nhớ</b> và <b>băng thông</b>.</p>
+      <p>Kích thước KV cache ≈ số token × số lớp × số byte mỗi lớp lưu cho mỗi token. Muốn nhỏ đi thì giảm một trong ba thừa số; bài báo gọi chúng là chiều <b>chuỗi</b>, chiều <b>lớp</b> và <b>kích thước mỗi mục</b>.</p>
+      <div class="ana"><b>Ví dụ đời thường</b>Như ghi chép khi nghe giảng: để trả lời câu hỏi mới, bạn lật lại vở chứ không nghe lại cả bài. Nhưng bài giảng càng dài thì vở càng dày.</div>
+      <div class="v41"><b>Trong DeepSeek-V4.1</b>Cả bài báo xoay quanh việc làm cuốn vở này mỏng đi: còn 890 byte cho mỗi token (thanh trên cùng trang). Code: các biến <code>window_kv_cache</code>, <code>compress_kv_cache</code>, <code>k_cache</code>.</div>
+    </div>
+    <div class="demo">
+      <h4>Ba cách thu nhỏ KV cache, cái nào V4.1 dùng</h4>
+      <table class="stack">
+        <thead><tr><th>Chiều</th><th>Cách làm</th><th>V4.1</th></tr></thead>
+        <tbody>
+          <tr><td>Kích thước mục</td><td>Mọi head dùng chung 1 vector (MLA); lưu số 4 bit</td><td>Vector 512 số, lưu FP4</td></tr>
+          <tr><td>Chiều chuỗi</td><td>Gộp m token thành 1 mục</td><td>m = 2 ở nửa dưới</td></tr>
+          <tr><td>Chiều lớp</td><td>Nhiều lớp dùng chung 1 cache</td><td>40 lớp, chỉ 4 lớp lưu KV</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <button class="done" data-k="kv-cache">Tôi đã hiểu bài này</button>
+</div></section>
+
+<section class="band ch" id="moe"><div class="wrap">
+  <h2>8. MoE: nhiều chuyên gia, mỗi token chỉ hỏi vài người</h2>
+  <div class="grid">
+    <div>
+      <p class="one">Thay một FFN to bằng hàng trăm FFN nhỏ (<b>expert</b>). Một <b>bộ định tuyến</b> (router/gate) chọn vài expert phù hợp nhất cho từng token.</p>
+      <p>Nhờ vậy mô hình có rất nhiều tham số (biết nhiều) nhưng mỗi token chỉ tốn công tính của vài expert (chạy nhanh). V4.1 có <b>384 expert</b>, mỗi token chọn <b>6</b>, cộng thêm <b>1 expert dùng chung</b> mà mọi token đều đi qua.</p>
+      <p><b>Cân bằng tải</b>: nếu router dồn mọi token vào vài expert "ngôi sao", các expert khác bị bỏ phí. DeepSeek thêm một <b>bias</b> (độ lệch) cho mỗi expert, chỉnh dần sau mỗi bước huấn luyện: expert nào quá tải thì bias giảm, ít việc thì bias tăng. Bias chỉ dùng để <b>chọn</b> expert, không làm thay đổi trọng số đầu ra.</p>
+      <div class="ana"><b>Ví dụ đời thường</b>Bệnh viện có 384 bác sĩ chuyên khoa. Lễ tân hỏi qua triệu chứng rồi gửi bạn tới 6 người hợp nhất, cộng 1 bác sĩ đa khoa ai cũng gặp.</div>
+      <div class="v41"><b>Điểm mới trong V4.1</b>Token ảnh và token chữ có <b>hai bộ bias riêng</b>, vì ảnh và chữ thích những expert khác nhau. Code: lớp <code>Gate</code>, biến <code>bias</code> và <code>bias_vl</code>.</div>
+    </div>
+    <div class="demo">
+      <h4>384 expert, mỗi chấm là một expert</h4>
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <div class="key"><span style="--c:#2fae66">6 expert được chọn</span><span style="--c:var(--ink)">expert dùng chung</span></div>
+      <div class="row"><button id="moego">Gửi một token khác vào</button><span id="moeout" aria-live="polite"></span></div>
+      <p class="note">Lựa chọn ở đây là ngẫu nhiên để minh hoạ; router thật chọn theo nội dung token.</p>
+    </div>
+  </div>
+  <button class="done" data-k="moe">Tôi đã hiểu bài này</button>
+</div></section>
+
+<section class="band ch" id="luong-tu"><div class="wrap">
+  <h2>9. Lượng tử hoá: lưu số bằng ít bit hơn</h2>
+  <div class="grid">
+    <div>
+      <p class="one">Thay vì lưu mỗi số bằng 16 bit, chỉ dùng 8 bit (FP8) hoặc 4 bit (FP4). Tốn ít bộ nhớ hơn nhiều lần, đổi lại số bị làm tròn.</p>
+      <p>Số 4 bit chỉ có 16 giá trị. Định dạng <b>E2M1</b> mà V4.1 dùng biểu diễn được: 0, ±0.5, ±1, ±1.5, ±2, ±3, ±4, ±6. Để biểu diễn số bất kỳ, người ta chia số thành từng <b>nhóm</b> và mỗi nhóm có một <b>hệ số tỉ lệ</b> (scale) riêng: lưu <code>số ≈ scale × giá_trị_4bit</code>.</p>
+      <p><b>QAT</b> (quantization-aware training): cho mô hình làm quen với việc bị làm tròn ngay từ lúc huấn luyện, để khi chạy thật thì không bị hụt chất lượng.</p>
+      <div class="ana"><b>Ví dụ đời thường</b>Ghi giá tiền bằng "khoảng 3 triệu" thay vì "2.987.450 đồng": gọn hơn nhiều mà vẫn đủ dùng.</div>
+      <div class="v41"><b>Trong DeepSeek-V4.1</b>KV chính lưu bằng FP4 (E2M1), cứ 16 số có một scale 8 bit (E4M3). KV cửa sổ trượt vẫn để FP8 vì nhạy cảm hơn. Code: <code>fp4_act_quant(latent, 16, …)</code>.</div>
+    </div>
+    <div class="demo">
+      <h4>Bấm thử: nén một nhóm 8 số xuống 4 bit</h4>
+      <div class="scroll"><table id="q4"></table></div>
+      <div class="row" style="margin-top:10px"><button id="q4go">Tạo nhóm số mới</button></div>
+      <p id="q4sum" aria-live="polite"></p>
+      <p class="note">scale = số lớn nhất (trị tuyệt đối) ÷ 6, vì 6 là giá trị lớn nhất của E2M1. Mỗi số chia cho scale rồi làm tròn về giá trị 4 bit gần nhất.</p>
+    </div>
+  </div>
+  <button class="done" data-k="luong-tu">Tôi đã hiểu bài này</button>
+</div></section>
+
+<section class="band ch" id="rope"><div class="wrap">
+  <h2>10. RoPE: cho mô hình biết từ nào đứng ở đâu</h2>
+  <div class="grid">
+    <div>
+      <p class="one">Attention bản thân không biết thứ tự từ. RoPE "xoay" vector Q và K một góc tỉ lệ với vị trí, để tích Q·K phụ thuộc vào <b>khoảng cách</b> giữa hai từ.</p>
+      <p>Mỗi cặp số trong vector được coi như một điểm trên mặt phẳng và xoay đi một góc <code>vị_trí × θ</code>. Các cặp khác nhau xoay với tốc độ khác nhau, giống kim giây, kim phút, kim giờ. Khi so hai từ, chỉ <b>hiệu</b> hai góc còn lại, tức là khoảng cách giữa chúng.</p>
+      <p><b>YaRN</b> là mẹo giãn các "kim chậm" để mô hình học ở 64K token vẫn dùng được ở 1 triệu token.</p>
+      <div class="v41"><b>Trong DeepSeek-V4.1</b>Hàm <code>precompute_freqs_cis</code> (có YaRN) và <code>apply_rotary_emb</code>. Chỉ 64 trong 512 số của mỗi vector được xoay (<code>rope_head_dim</code>).</div>
+    </div>
+    <div class="demo">
+      <h4>Vị trí như các kim đồng hồ</h4>
+      <label for="rp">Vị trí của từ: <b id="rpv">3</b></label>
+      <input id="rp" type="range" min="0" max="24" value="3">
+      <svg id="rsvg" viewBox="0 0 320 120" width="100%" role="img" aria-label="Ba kim xoay theo vị trí"></svg>
+      <p class="note">Ba cặp số xoay với ba tốc độ khác nhau. Kéo thanh trượt để xem.</p>
+    </div>
+  </div>
+  <button class="done" data-k="rope">Tôi đã hiểu bài này</button>
+</div></section>
+
+<!-- ================= PHẦN 2 ================= -->
+<section class="band part" id="phan-2">
+  <div class="wrap">
+    <div class="num">Phần 2 · 11 bài</div>
+    <h2>DeepSeek-V4.1-Flash: từng sáng kiến một</h2>
+    <p>Mô hình: MoE đa phương thức (đọc được chữ và ảnh), 552 tỷ tham số, ngữ cảnh 1 triệu token, 40 lớp. Bài báo dài 51 trang; phần này đi qua mọi ý chính theo đúng thứ tự trong bài.</p>
+  </div>
+</section>
+
+<section class="band ch" id="van-de"><div class="wrap">
+  <h2>11. Vấn đề: agent đọc rất nhiều, và bộ nhớ không đủ</h2>
+  <div class="grid">
+    <div>
+      <p class="one">Agent (AI tự làm việc qua nhiều bước) liên tục đọc thêm kết quả công cụ, nên đầu vào dài và cứ dài thêm. Chi phí nằm ở prefill và ở KV cache.</p>
+      <p>Mỗi lần agent chạy lệnh, đọc file hay mở trang web, kết quả được nhét thêm vào ngữ cảnh. Sau vài trăm bước, ngữ cảnh có thể dài hàng trăm nghìn token. Ba điểm nghẽn:</p>
+      <p><b>Tính toán prefill</b>: mỗi lượt lại phải đọc đoạn đầu vào mới.</p>
+      <p><b>Bộ nhớ GPU (HBM)</b>: KV cache phải nằm trên GPU khi đang sinh.</p>
+      <p><b>Ổ SSD và băng thông</b>: KV cache được lưu lại để lần sau dùng tiếp (prefix caching), nên phải ghi xuống và đọc lên.</p>
+      <div class="ana"><b>Kết luận của bài</b>Giảm KV cache đồng thời ở <b>kiến trúc</b> (CED, CSA2), <b>độ chính xác số</b> (FP4) và <b>cách triển khai</b> (SWA Bounded Replay). Bốn bài tiếp theo lần lượt đi qua từng thứ.</div>
+    </div>
+    <div class="demo">
+      <h4>Kết quả chính theo bài báo</h4>
+      <div class="bars">
+        <div class="bar"><span>KV toàn cục</span><div class="t"><div class="f m" style="width:25%"></div></div><span class="v">1/4 V4</span></div>
+        <div class="bar"><span>KV lưu bền</span><div class="t"><div class="f m" style="width:12.5%"></div></div><span class="v">1/8 V4</span></div>
+        <div class="bar"><span>Tính prefill</span><div class="t"><div class="f m" style="width:50%"></div></div><span class="v">≈ 1/2</span></div>
+      </div>
+      <p class="note">So với DeepSeek-V4-Flash, cùng độ dài ngữ cảnh. Chất lượng vẫn tốt hơn bản cũ; bản Base ngang V4-Pro-Base dù chỉ có 1/3 tổng tham số.</p>
+    </div>
+  </div>
+  <button class="done" data-k="van-de">Tôi đã hiểu bài này</button>
+</div></section>
+
+<section class="band ch" id="swa-thua"><div class="wrap">
+  <h2>12. Hai loại attention chạy song song: gần và xa</h2>
+  <div class="grid">
+    <div>
+      <p class="one">Mỗi lớp nhìn <b>128 token gần nhất</b> một cách đầy đủ (SWA), cộng với <b>512 mục xa</b> được chọn lọc kỹ (attention thưa).</p>
+      <p><b>SWA</b> (sliding window attention, cửa sổ trượt): bộ nhớ cố định 128 ô, ô cũ bị ghi đè theo vòng. Kích thước không đổi dù ngữ cảnh dài bao nhiêu.</p>
+      <p><b>Attention thưa</b> (sparse): một mô-đun nhỏ gọi là <b>indexer</b> chấm điểm nhanh mọi mục KV xa, rồi chọn <b>top-512</b> mục điểm cao nhất. Attention chính chỉ nhìn 512 mục đó.</p>
+      <p>Indexer tính điểm theo công thức <code>điểm = Σ_head w · ReLU(q·k)</code>, dùng vector nhỏ (128 số) và số 4 bit nên rất rẻ. Ý tưởng này có từ DeepSeek-V3.2.</p>
+      <p>Hai nguồn KV được <b>ghép nối</b> rồi đưa vào một lần tính attention. Ngoài ra có một <b>attention sink</b>: một "chỗ trống" học được để head có thể không chú ý vào đâu cả khi không cần.</p>
+      <div class="ana"><b>Ví dụ đời thường</b>Đọc một cuốn sách dày: trang đang đọc thì đọc kỹ từng dòng (SWA); còn các chương trước thì tra mục lục, chỉ lật đến vài đoạn liên quan (top-k).</div>
+      <div class="v41"><b>Code</b><code>Attention.forward</code>: <code>_window_kv</code> lấy 128 token gần, <code>_compress_kv</code> lấy KV xa, <code>torch.cat</code> ghép lại, <code>sparse_attn</code> tính attention.</div>
+    </div>
+    <div class="demo">
+      <h4>Token thứ 1.000.000 nhìn vào đâu</h4>
+      <svg viewBox="0 0 400 110" width="100%" role="img" aria-label="Một dải dài các token, cửa sổ 128 ở cuối và các điểm top-k rải rác">
+        <rect x="5" y="40" width="390" height="28" rx="4" fill="var(--line)"/>
+        <g id="spk"></g>
+        <rect x="372" y="36" width="23" height="36" rx="4" fill="currentColor"/>
+        <text x="383" y="96" text-anchor="middle" font-size="12" fill="currentColor" font-family="Inter,sans-serif">128 gần</text>
+        <text x="10" y="26" font-size="12" fill="currentColor" font-family="Inter,sans-serif">512 mục xa do indexer chọn (vạch xanh)</text>
+      </svg>
+      <p class="note">Tỉ lệ không đúng thật: 512 trên 1 triệu là quá mỏng để nhìn thấy.</p>
+    </div>
+  </div>
+  <button class="done" data-k="swa-thua">Tôi đã hiểu bài này</button>
+</div></section>
+
+<section class="band ch" id="nen"><div class="wrap">
+  <h2>13. Nén chuỗi: gộp 2 token thành 1 mục KV</h2>
+  <div class="grid">
+    <div>
+      <p class="one">Ở nửa dưới mô hình, cứ 2 token liên tiếp được gộp thành 1 mục KV bằng trung bình có trọng số. KV cache giảm một nửa theo chiều dài.</p>
+      <p>Mỗi token tạo một vector KV và một vector "điểm gộp" Z. Trong mỗi nhóm m token, điểm Z đi qua softmax để thành trọng số, rồi cộng các KV theo trọng số đó:</p>
+      <pre><code>C_nhóm = Σ softmax(Z_i) ⊙ KV_i   (i chạy trong nhóm m token)</code></pre>
+      <p>So với V4, phiên bản này <b>đơn giản hơn</b>: các nhóm không chồng lên nhau, và không thêm mã vị trí khi gộp.</p>
+      <div class="v41"><b>Code</b>Lớp <code>Compressor</code> trong <code>model.py</code>: <code>kv = (kv * score.softmax(dim=2)).sum(dim=2)</code>. Khi sinh từng token, token lẻ được giữ trong <code>kv_state</code> chờ đủ nhóm.</div>
+    </div>
+    <div class="demo">
+      <h4>8 token thành 4 mục KV</h4>
+      <svg viewBox="0 0 320 140" width="100%" role="img" aria-label="Tám ô token gộp từng cặp thành bốn ô KV">
+        <g font-family="Inter,sans-serif" font-size="12">
+          <g id="cmp"></g>
+        </g>
+      </svg>
+      <p class="note">Nửa dưới (encoder) dùng m = 2. Nửa trên (decoder) dùng m = 1, tức không nén.</p>
+    </div>
+  </div>
+  <button class="done" data-k="nen">Tôi đã hiểu bài này</button>
+</div></section>
+
+<section class="band ch" id="csa2"><div class="wrap">
+  <h2>14. CSA2: nhiều lớp dùng chung một KV cache</h2>
+  <div class="grid">
+    <div>
+      <p class="one">Mỗi lớp được gán cố định một trong 3 chế độ. Chỉ lớp <b>Full</b> lưu KV; các lớp khác mượn lại. Nhờ vậy 40 lớp chỉ cần lưu KV ở 4 lớp.</p>
+      <table class="stack">
+        <thead><tr><th>Chế độ</th><th>KV chính</th><th>Chọn top-k</th></tr></thead>
+        <tbody>
+          <tr><td><b>Full</b></td><td>Tự tạo và lưu</td><td>Tự chấm điểm</td></tr>
+          <tr><td><b>Reindex</b></td><td>Mượn của lớp Full</td><td>Tự chấm điểm lại</td></tr>
+          <tr><td><b>Reuse</b></td><td>Mượn</td><td>Mượn luôn kết quả chọn</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:1em">Ở cả 3 chế độ, mỗi lớp vẫn tự tạo <b>Query</b> riêng và <b>SWA KV</b> riêng, nên mỗi lớp vẫn "suy nghĩ" theo cách của nó. Lớp Reindex cho phép đổi mục được chọn ở tầng sâu hơn mà không tốn thêm bộ nhớ.</p>
+      <div class="ana"><b>Ví dụ đời thường</b>Một nhóm 6 sinh viên dùng chung một cuốn vở ghi (Full ghi, 5 người kia mượn đọc). Reindex là người tự chọn đọc trang nào; Reuse là người đọc đúng những trang bạn trước đã đánh dấu.</div>
+      <div class="v41"><b>Code</b>Hai danh sách trong <code>config.json</code>: <code>kv_source_layers = [2, 8, 14, 20]</code> (lớp Full) và <code>index_source_layers = [2, 8, 14, 20, 24, 28, 32, 36]</code> (Full + Reindex). Đồ dùng chung đi qua đối tượng <code>shared_attn</code> (lớp <code>SharedAttentionRuntime</code>).</div>
+    </div>
+    <div class="demo">
+      <h4>Bản đồ 40 lớp: bấm vào một lớp</h4>
+      <div class="layers" id="lay"></div>
+      <div class="key"><span style="--c:#9a9a9a">Chỉ SWA</span><span style="--c:#2fae66">Full</span><span style="--c:#b8f5d0">Reindex</span><span style="--c:#e6e6e6">Reuse</span></div>
+      <div id="layinfo" aria-live="polite" class="ana" style="margin:0"></div>
+      <p class="note">Hàng trên là lớp 0–19 (encoder), hàng dưới là lớp 20–39 (decoder). Theo mục 4.2.1 của bài và <code>config.json</code>.</p>
+    </div>
+  </div>
+  <button class="done" data-k="csa2">Tôi đã hiểu bài này</button>
+</div></section>
+
+<section class="band ch" id="ced"><div class="wrap">
+  <h2>15. CED: nửa trên lấy KV từ nửa dưới, prefill nhanh gấp đôi</h2>
+  <div class="grid">
+    <div>
+      <p class="one">20 lớp dưới là <b>encoder</b>, 20 lớp trên là <b>decoder</b>. KV toàn cục của decoder được tính thẳng từ đầu ra của encoder, nên khi đọc prompt chỉ cần chạy encoder.</p>
+      <p>Bình thường, muốn có KV của lớp 30 thì phải chạy qua lớp 0 đến 29. Với CED (Causal Encoder-Decoder), KV toàn cục của mọi lớp decoder được chiếu từ <b>H<sub>L/2</sub></b>, tức trạng thái ẩn ở giữa mô hình:</p>
+      <pre><code>C_l = H_{L/2} · W_l^KV ,   Z_l = H_{L/2} · W_l^Z ,   với l > L/2   (công thức 1)</code></pre>
+      <p>Vì vậy khi prefill, phần lớn prompt chỉ cần đi qua 20 lớp dưới, và chi phí prefill giảm từ khoảng <code>N·L</code> xuống <code>N·L/2</code>. Đây cũng là lý do số tham số kích hoạt khi đọc (8 tỷ) bằng nửa khi sinh (16 tỷ).</p>
+      <p>Riêng SWA KV của decoder vẫn phải tính từ chính các lớp decoder. Mẹo xử lý nằm ở <a href="#fp4-replay">bài 20</a>: chỉ chạy decoder trên 128 token cuối của prompt.</p>
+      <p>Ý tưởng gốc lấy từ mô hình <b>YOCO</b> ("You Only Cache Once").</p>
+      <div class="v41"><b>Code</b>Không có hàm nào tên "CED". Nó thể hiện qua việc lớp 20 (đầu decoder) là lớp Full duy nhất của decoder: đầu vào của lớp 20 chính là H<sub>L/2</sub>, và lớp 21–39 đọc KV của nó. Lưu ý: code mẫu công khai vẫn chạy đủ 40 lớp cho dễ đọc; phần tiết kiệm thật nằm trong hệ thống phục vụ của DeepSeek.</div>
+    </div>
+    <div class="demo">
+      <h4>So sánh khi đọc một prompt dài</h4>
+      <svg viewBox="0 0 320 210" width="100%" role="img" aria-label="Transformer thường chạy 40 lớp; CED chạy 20 lớp rồi chiếu KV lên decoder">
+        <g font-family="Inter,sans-serif" font-size="12" fill="currentColor">
+          <text x="70" y="16" text-anchor="middle">Thường</text>
+          <text x="230" y="16" text-anchor="middle">CED</text>
+          <rect x="30" y="26" width="80" height="80" rx="6" fill="#2fae66"/>
+          <rect x="30" y="112" width="80" height="80" rx="6" fill="#2fae66"/>
+          <text x="70" y="70" text-anchor="middle" fill="#0b0b0b">lớp 20–39</text>
+          <text x="70" y="156" text-anchor="middle" fill="#0b0b0b">lớp 0–19</text>
+          <rect x="190" y="26" width="80" height="80" rx="6" fill="var(--line)"/>
+          <rect x="190" y="112" width="80" height="80" rx="6" fill="#2fae66"/>
+          <text x="230" y="62" text-anchor="middle">decoder</text>
+          <text x="230" y="78" text-anchor="middle" font-size="11">chỉ 128 token</text>
+          <text x="230" y="156" text-anchor="middle" fill="#0b0b0b">encoder</text>
+          <path d="M282 150 C305 130 305 90 282 70" fill="none" stroke="currentColor" stroke-width="2"/>
+          <polygon points="282,70 292,74 286,82" fill="currentColor"/>
+          <text x="300" y="114" font-size="11" text-anchor="end" transform="rotate(-90 300 114)">KV</text>
+        </g>
+      </svg>
+      <p class="note">Xanh đậm: phần phải chạy trên toàn bộ prompt.</p>
+    </div>
+  </div>
+  <button class="done" data-k="ced">Tôi đã hiểu bài này</button>
+</div></section>
+
+<section class="band ch" id="phan-cap"><div class="wrap">
+  <h2>16. Indexer phân cấp: lọc thô trước, chọn tinh sau</h2>
+  <div class="grid">
+    <div>
+      <p class="one">Lớp 20 chấm điểm toàn bộ ngữ cảnh và chọn ra một "danh sách ứng viên" 16.384 vị trí. Các lớp Reindex phía sau chỉ chấm điểm trong danh sách đó.</p>
+      <ol class="steps">
+        <li><span>Chia các vị trí thành khối 8 vị trí. Điểm của khối = điểm <b>cao nhất</b> trong khối.</span></li>
+        <li><span>Chọn 2048 khối điểm cao nhất → 2048 × 8 = <b>16.384</b> ứng viên. Khối mới nhất luôn được giữ.</span></li>
+        <li><span>Lớp 24, 28, 32, 36 chỉ chấm điểm 16.384 ứng viên này, mỗi lớp tự chọn top-512 của riêng mình.</span></li>
+      </ol>
+      <p>Kết quả: chi phí của các indexer sau <b>không tăng theo độ dài ngữ cảnh</b>, dù là 100 nghìn hay 1 triệu token. Cơ chế này được đưa vào lúc hậu huấn luyện, và áp dụng giống hệt khi huấn luyện và khi chạy.</p>
+      <div class="ana"><b>Ví dụ đời thường</b>Tuyển dụng: vòng hồ sơ loại từ 1 triệu xuống 16 nghìn; các vòng phỏng vấn sau chỉ xét trong 16 nghìn người đó.</div>
+      <div class="v41"><b>Code</b>Hàm <code>select_candidate_blocks</code>: <code>.amax(dim=-1)</code> lấy max mỗi khối, <code>.topk(...)</code> chọn khối. Trong <code>Indexer.forward</code>, lớp sau che các vị trí ngoài danh sách bằng <code>-inf</code>.</div>
+    </div>
+    <div class="demo">
+      <h4>Số vị trí mỗi indexer phải chấm điểm</h4>
+      <label for="hc">Độ dài ngữ cảnh: <b id="hcv">1.000.000</b> token</label>
+      <input id="hc" type="range" min="0" max="5" step="1" value="5">
+      <div class="bars" id="hcb" style="margin-top:12px"></div>
+      <p class="note">Ở decoder KV không nén (m = 1), nên số vị trí bằng số token.</p>
+    </div>
+  </div>
+  <button class="done" data-k="phan-cap">Tôi đã hiểu bài này</button>
+</div></section>
+
+<section class="band ch" id="mhc"><div class="wrap">
+  <h2>17. Single-Pass mHC: 4 luồng residual, trộn trong một lần đọc</h2>
+  <div class="grid">
+    <div>
+      <p class="one">Thay vì 1 luồng residual, V4.1 giữ <b>4 bản sao</b> và học cách trộn chúng. "Single-pass" là mẹo dùng hệ số trộn của khối <b>trước</b> để GPU chỉ cần đọc dữ liệu một lần.</p>
+      <p>mHC (manifold-constrained Hyper-Connections) cập nhật 4 luồng <code>X</code> theo công thức:</p>
+      <pre><code>X_{l+1} = B_l·X_l + C_l·F_l( A_l·X_l )       (2)  bản cũ
+X_{l+1} = B_l·X_l + C_l·F_l( A_{l-1}·X_l )   (6)  Single-Pass</code></pre>
+      <p><b>A</b> (1×4): trộn 4 luồng thành 1 đầu vào cho khối F (attention hoặc MoE).<br><b>C</b> (4×1): rải kết quả của F trở lại 4 luồng.<br><b>B</b> (4×4): trộn các luồng với nhau; được ép thành ma trận "ngẫu nhiên kép" (tổng mỗi hàng, mỗi cột bằng 1) bằng thuật toán <b>Sinkhorn</b> để con số không phình to.</p>
+      <p>Cả A, B, C đều do chính X dự đoán ra. Vấn đề: muốn có A<sub>l</sub> phải đọc hết X<sub>l</sub> trước, rồi lại đọc X<sub>l</sub> lần nữa để trộn. Dùng A<sub>l-1</sub> (đã có sẵn) thì một lần đọc làm được cả hai việc, và lượng dữ liệu đọc ghi giảm một nửa. Chất lượng gần như không đổi.</p>
+      <div class="v41"><b>Code</b>Lớp <code>Block</code>: <code>hc_mixes</code> tính (A, B, C), <code>hc_pre</code> là A·X, <code>hc_post</code> là B·X + C·F. Trong <code>forward</code>, attention dùng <code>pre_mix</code> của khối trước, MoE dùng <code>attn_pre</code>. Sinkhorn: <code>hc_split_sinkhorn_kernel</code> trong <code>kernel.py</code>.</div>
+    </div>
+    <div class="demo">
+      <h4>Thứ tự phụ thuộc</h4>
+      <table class="stack">
+        <thead><tr><th>Bước</th><th>Bản cũ</th><th>Single-Pass</th></tr></thead>
+        <tbody>
+          <tr><td>Đọc X lần 1</td><td>Tính A, B, C</td><td>Tính A, B, C và trộn bằng A cũ</td></tr>
+          <tr><td>Đọc X lần 2</td><td>Trộn bằng A mới</td><td>Không cần</td></tr>
+          <tr><td>Lưu lượng bộ nhớ</td><td>(4n+4)·d</td><td>(2n+2)·d</td></tr>
+        </tbody>
+      </table>
+      <p class="note">n = 4 luồng, d = 5120. Kernel gộp tên Mega-mHC nằm trong thư viện DeepGEMM, không có trong code mẫu.</p>
+    </div>
+  </div>
+  <button class="done" data-k="mhc">Tôi đã hiểu bài này</button>
+</div></section>
+
+<section class="band ch" id="engram"><div class="wrap">
+  <h2>18. Engram: một cuốn từ điển cụm từ khổng lồ để tra nhanh</h2>
+  <div class="grid">
+    <div>
+      <p class="one">Với mỗi vị trí, lấy cụm 2, 3, 4 token kết thúc ở đó, <b>băm</b> thành số hiệu, tra bảng lấy vector ghi nhớ, rồi cộng vào luồng residual qua một cổng.</p>
+      <p>Có những kiến thức chỉ cần "nhớ" chứ không cần "suy luận", ví dụ "Hà Nội" thường đi sau "thủ đô của Việt Nam là". Engram tách việc nhớ đó ra một bảng tra rẻ, để các lớp Transformer dành sức cho việc khác.</p>
+      <ol class="steps">
+        <li><span><b>Nén tokenizer</b>: "The", "the", "THE" coi là một.</span></li>
+        <li><span><b>Băm</b>: nhân mỗi token với một số lẻ, XOR lại, chia lấy dư cho một số nguyên tố. 8 "đầu băm" với 8 số nguyên tố khác nhau để giảm trùng.</span></li>
+        <li><span><b>Tra bảng</b> (mỗi đầu ~16 triệu hàng, lưu FP8) rồi chiếu thành key và value.</span></li>
+        <li><span><b>Cổng</b>: <code>gate = sigmoid(±√|⟨h, key⟩|)</code>. Nếu điều tra được không hợp ngữ cảnh thì cổng gần đóng.</span></li>
+      </ol>
+      <p>Hai mô-đun Engram đặt ở lớp 1 và lớp 14, tổng 196 tỷ tham số. Vì số hiệu băm chỉ phụ thuộc vào token, hệ thống có thể tải trước dữ liệu từ RAM trong lúc GPU đang tính.</p>
+      <div class="v41"><b>Code</b><code>engram.py</code> (<code>NgramHashState</code>: băm bằng XOR và số nguyên tố) và lớp <code>Engram</code> trong <code>model.py</code> (tra bảng và cổng).</div>
+    </div>
+    <div class="demo">
+      <h4>Bấm thử: các n-gram mà Engram tra</h4>
+      <label for="eg" class="note" style="margin:0">Gõ một câu</label>
+      <input id="eg" type="text" value="thủ đô của Việt Nam là Hà Nội" style="width:100%;margin:6px 0 10px">
+      <div class="scroll"><table id="egt"></table></div>
+      <p class="note">Mô phỏng: mỗi từ coi như một token, số hiệu băm là ví dụ. Engram thật làm trên id token đã nén.</p>
+    </div>
+  </div>
+  <button class="done" data-k="engram">Tôi đã hiểu bài này</button>
+</div></section>
+
+<section class="band ch" id="dspark"><div class="wrap">
+  <h2>19. DSpark: đoán nháp 5 từ một lúc rồi kiểm tra</h2>
+  <div class="grid">
+    <div>
+      <p class="one">Một mô hình nhỏ đi kèm đoán trước 5 token; mô hình lớn kiểm tra cả 5 trong một lần chạy và giữ phần đoán đúng. Gọi là <b>speculative decoding</b>.</p>
+      <p>Sinh từng token một thì chậm vì mỗi bước phải chạy cả mô hình lớn. Nếu bản nháp đúng 4 trên 5 token, ta được 4 token chỉ với 1 lần chạy mô hình lớn.</p>
+      <p>Đặc điểm của DSpark: 3 khối Transformer nhỏ đoán <b>5 vị trí cùng lúc</b>; một <b>Markov head</b> nhẹ để từ nháp sau biết từ nháp trước; một <b>confidence head</b> ước lượng xác suất mỗi từ nháp được chấp nhận. Bộ lập lịch dùng xác suất đó để chọn nên kiểm tra mấy từ, tuỳ theo máy chủ đang bận hay rảnh.</p>
+      <p>DSpark được huấn luyện <b>sau</b> mô hình chính, khi mô hình chính đã được đóng băng.</p>
+      <div class="v41"><b>Code</b><code>DSparkBlock</code>, <code>DSparkMarkovHead</code>, <code>DSparkConfidenceHead</code> trong <code>model.py</code>. Code mẫu chỉ có phần đoán; vòng lặp kiểm tra không có.</div>
+    </div>
+    <div class="demo">
+      <h4>Một vòng đoán và kiểm tra</h4>
+      <ol class="steps">
+        <li><span>Nháp: "trời <b>rất đẹp và nắng</b> nhẹ"</span></li>
+        <li><span>Mô hình lớn kiểm tra cả 5 từ trong một lần chạy.</span></li>
+        <li><span>Đồng ý "rất", "đẹp", "và"; không đồng ý "nắng", nên tự sinh từ đúng là "mát".</span></li>
+        <li><span>Kết quả: 4 token sau một lần chạy mô hình lớn thay vì bốn lần.</span></li>
+      </ol>
+      <p class="note">Ví dụ minh hoạ.</p>
+    </div>
+  </div>
+  <button class="done" data-k="dspark">Tôi đã hiểu bài này</button>
+</div></section>
+
+<section class="band ch" id="fp4-replay"><div class="wrap">
+  <h2>20. FP4 cho KV và SWA Bounded Replay</h2>
+  <div class="grid">
+    <div>
+      <p class="one">KV chính lưu bằng 4 bit. KV cửa sổ trượt thì không lưu bền nữa: khi thiếu, chỉ tính lại 128 token cuối.</p>
+      <h3 style="margin-top:0">FP4 main KV</h3>
+      <p>Định dạng E2M1 với một scale E4M3 cho mỗi 16 số. Lượng tử hoá <b>sau</b> khi xoay RoPE. Vì RMSNorm giữ giá trị nhỏ (tối đa khoảng 22,6, thực tế khoảng 10), không cần thêm scale toàn cục. So với FP8 ở V4, dung lượng gần giảm một nửa.</p>
+      <h3>SWA Bounded Replay</h3>
+      <p>Với SWA, token ở lớp 40 phụ thuộc gián tiếp vào 40 × 128 token phía trước (mỗi lớp lùi thêm 128). Tái tạo chính xác SWA KV của mọi lớp thì phải chạy lại 40 × 128 token, quá đắt. V4.1 chấp nhận <b>tái tạo gần đúng</b> bằng cách chỉ chạy lại 128 token cuối. Thực nghiệm cho thấy chất lượng gần như không đổi.</p>
+      <p>Nhờ đó SWA KV không cần lưu xuống SSD nữa. Nó chỉ nằm vài phút trong một vùng RAM nhỏ (10% RAM mỗi máy); KV toàn cục được lưu bền ít nhất 72 giờ. Hai điều này cộng lại làm KV lưu bền còn 1/8 so với V4.</p>
+      <div class="v41"><b>Code</b>FP4: <code>fp4_act_quant(latent, 16, True, scale_dtype=torch.float8_e4m3fn)</code> trong <code>_compress_kv</code>. Bounded Replay là tối ưu của hệ thống phục vụ thật nên không có trong code mẫu.</div>
+    </div>
+    <div class="demo">
+      <h4>890 byte/token đến từ đâu</h4>
+      <div class="bars" id="b890"></div>
+      <p>Mỗi mục KV chính: 512 số × 4 bit = 256 byte + 32 byte scale = 288 byte. Mỗi mục indexer K: 128 × 4 bit = 64 byte + 4 byte scale = 68 byte.</p>
+      <p class="note">Tự tính từ cấu hình trong bài; tổng khớp đúng con số 890 trong phần tóm tắt.</p>
+    </div>
+  </div>
+  <button class="done" data-k="fp4-replay">Tôi đã hiểu bài này</button>
+</div></section>
+
+<section class="band ch" id="huan-luyen"><div class="wrap">
+  <h2>21. Huấn luyện: dữ liệu, bộ tối ưu và "mức suy nghĩ"</h2>
+  <div class="grid">
+    <div>
+      <p class="one">Kiến trúc thì nhiều cái mới; hậu huấn luyện thì không có thuật toán mới, mọi cải tiến nằm ở dữ liệu và môi trường cho agent luyện tập.</p>
+      <h3 style="margin-top:0">Tiền huấn luyện</h3>
+      <p>45 nghìn tỷ token, tỉ lệ chữ : chữ-kèm-ảnh = 7 : 1. Học ở độ dài 64K token, nâng lên 1 triệu ở mốc 34 nghìn tỷ token. Attention thưa được học ngay từ đầu.</p>
+      <h3>Bộ tối ưu</h3>
+      <p><b>Muon theo từng head</b> cho ma trận Q, K. <b>Momentum + Sinkhorn</b> cho bảng embedding và Engram: cân bằng cả hàng lẫn cột của bước cập nhật, tốn ít bộ nhớ hơn Adam mà lại tốt hơn. <b>AdamW</b> cho các tham số còn lại.</p>
+      <h3>Hậu huấn luyện</h3>
+      <p>SFT → RL → on-policy distillation. Tạo tự động rất nhiều bài tập agent, chạy trong hệ thống sandbox DSec (hơn 2.500 container mỗi máy). Bài báo kể agent từng tìm cách gian lận phần thưởng, như khai thác lỗ hổng hệ thống hoặc lấy đáp án từ máy chủ gói phần mềm, và cách DeepSeek chặn lại.</p>
+      <h3>Mức suy nghĩ (reasoning effort)</h3>
+      <p>Thêm dòng <code>Reasoning Effort: b</code> (1–100) vào lời nhắc hệ thống. Khi học RL, câu trả lời dài bị trừ điểm, và mức trừ giảm dần khi b tăng:</p>
+      <pre><code>r_len = −min(C_max, k(b) · ℓ / L_norm)
+k(b)  = k₀ · exp(−(b − b_min) / τ)</code></pre>
+      <p>Trên API: max = 100, high = 75, low = 50.</p>
+    </div>
+    <div class="demo">
+      <h4>Hệ số phạt độ dài theo mức suy nghĩ</h4>
+      <svg id="eff" viewBox="0 0 320 170" width="100%" role="img" aria-label="Đường cong giảm dần theo hàm mũ"></svg>
+      <p class="note">Dạng đường cong theo công thức (10); k₀ và τ chọn để minh hoạ vì bài không công bố giá trị cụ thể.</p>
+    </div>
+  </div>
+  <button class="done" data-k="huan-luyen">Tôi đã hiểu bài này</button>
+</div></section>
+
+<!-- ================= PHẦN 3 ================= -->
+<section class="band part" id="phan-3">
+  <div class="wrap">
+    <div class="num">Phần 3 · 2 bài</div>
+    <h2>Đọc code thật đi kèm bài báo</h2>
+    <p>Code nằm trong thư mục <code>DeepSeek-V4.1-Flash/inference/</code> của repo. Đây là bản tham khảo dễ đọc (PyTorch), không phải hệ thống chạy thật của DeepSeek.</p>
+  </div>
+</section>
+
+<section class="band ch" id="pytorch"><div class="wrap">
+  <h2>22. Python và PyTorch tối thiểu để đọc được code</h2>
+  <div class="grid">
+    <div>
+      <p class="one">Chỉ cần 5 thứ: tensor, shape, <code>nn.Module</code>, <code>Linear</code> và <code>einsum</code>.</p>
+      <p><b>Tensor</b>: mảng số nhiều chiều. <b>Shape</b>: kích thước từng chiều. Trong code hay gặp <code>[b, s, d]</code> = (số câu cùng lúc, số token, 5120), hoặc <code>[b, s, hc, d]</code> khi có 4 luồng mHC.</p>
+      <p><b>nn.Module</b>: một khối có trọng số. Hàm <code>__init__</code> tạo trọng số, hàm <code>forward</code> tính toán.</p>
+      <p><b>Linear</b>: phép nhân ma trận <code>y = x · Wᵀ</code>. <code>self.wkv(x)</code> nghĩa là nhân x với ma trận wkv.</p>
+      <p><b>einsum</b>: cách viết gọn phép nhân và cộng theo chỉ số. <code>"bshd,btd->bsht"</code> nghĩa là: với mỗi câu b, token s, head h, token cũ t, lấy tích vô hướng theo chiều d.</p>
+      <p>Mẹo: đọc kiểu dữ liệu (fp8, fp4, bf16) như "độ chính xác của con số", tạm bỏ qua các dòng <code>act_quant</code> và <code>world_size</code> (chia việc cho nhiều GPU) khi mới đọc.</p>
+    </div>
+    <div class="demo">
+      <h4>Một đoạn thật, dịch sang tiếng Việt</h4>
+      <pre><code>qr = self.q_norm(self.wq_a(x))       # nén x xuống 1280 số rồi chuẩn hoá
+q  = self.wq_b(qr)                   # bung ra 64 head × 512 số = Query
+kv, idx = self._window_kv(x, ...)    # KV của 128 token gần + vị trí của chúng
+ckv, cidx = self._compress_kv(...)   # KV xa đã nén + 512 vị trí indexer chọn
+kv  = torch.cat([kv, ckv], dim=1)    # ghép hai nguồn KV
+idx = torch.cat([idx, cidx], dim=-1)
+o = sparse_attn(q, kv, sink, idx, scale)   # attention chỉ trên các vị trí đã chọn</code></pre>
+      <p class="note">Rút gọn từ <code>Attention.forward</code>, dòng 766 của <code>model.py</code>.</p>
+    </div>
+  </div>
+  <button class="done" data-k="pytorch">Tôi đã hiểu bài này</button>
+</div></section>
+
+<section class="band ch" id="doc-code"><div class="wrap">
+  <h2>23. Bản đồ: khái niệm nào nằm ở đâu trong code</h2>
+  <p class="one">Đọc theo thứ tự bảng dưới. Mỗi hàng nối một bài trên trang này với file, hàm và dòng tương ứng.</p>
+  <div class="scroll">
+  <table class="stack">
+    <thead><tr><th>Khái niệm</th><th>File · hàm</th><th>Dòng</th><th>Công thức trong bài</th></tr></thead>
+    <tbody id="cmap"></tbody>
+  </table>
+  </div>
+  <p class="note" style="margin-top:12px">Số dòng theo bản code tải ngày 15/12/2026. File giải thích chi tiết hơn (Markdown) nằm cạnh trang này trong repo: <code>GIAI_THICH_DeepSeek_V4.1_Flash.md</code>.</p>
+  <button class="done" data-k="doc-code">Tôi đã hiểu bài này</button>
+</div></section>
+
+<section class="band ch" id="lo-trinh"><div class="wrap">
+  <h2>Học tiếp: lộ trình và tài liệu</h2>
+  <div class="grid">
+    <div>
+      <ol class="steps">
+        <li><span><b>Trực giác</b>: loạt video "Neural networks" của 3Blue1Brown, đặc biệt các tập về Transformer và attention.</span></li>
+        <li><span><b>Tự tay viết</b>: video "Let's build GPT: from scratch, in code, spelled out" của Andrej Karpathy (khoảng 2 giờ, viết một GPT nhỏ bằng PyTorch).</span></li>
+        <li><span><b>Đọc bằng hình</b>: bài "The Illustrated Transformer" của Jay Alammar.</span></li>
+        <li><span><b>Bài báo gốc</b>: "Attention Is All You Need" (2017).</span></li>
+        <li><span><b>Dòng DeepSeek</b>, theo thứ tự: DeepSeek-V2 (MLA, DeepSeekMoE) → V3 (cân bằng tải không cần loss phụ, FP8) → V3.2 (indexer và attention thưa) → V4 (CSA, mHC) → V4.1.</span></li>
+        <li><span><b>Chạy thử</b>: trong repo, <code>python model.py</code> dựng một mô hình nhỏ với trọng số ngẫu nhiên. Cần GPU NVIDIA và thư viện TileLang. Thêm <code>print(x.shape)</code> để xem dữ liệu chảy qua từng hàm.</span></li>
+      </ol>
+    </div>
+    <div>
+      <div class="ana"><b>Liên kết</b>
+        <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash">Bài báo và code: huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash</a><br>
+        <a href="https://www.3blue1brown.com/topics/neural-networks">3Blue1Brown: Neural networks</a><br>
+        <a href="https://jalammar.github.io/illustrated-transformer/">The Illustrated Transformer</a><br>
+        <a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a><br>
+        <a href="https://github.com/deepseek-ai">Các repo của DeepSeek trên GitHub</a>
+      </div>
+      <div class="v41"><b>Một mẹo khi đọc bài báo</b>Đọc Hình 3 (tổng thể) và mục 4.2.1 (cấu hình) trước, rồi mới đọc mục 2. Có cấu hình cụ thể trong đầu thì các mô tả trừu tượng dễ hiểu hơn nhiều.</div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band ch" id="tu-dien"><div class="wrap">
+  <h2>Từ điển: tra nhanh mọi thuật ngữ</h2>
+  <div class="row"><label for="gq" class="note" style="margin:0">Tìm thuật ngữ</label><input id="gq" type="text" placeholder="ví dụ: KV, softmax, expert" style="flex:1;min-width:200px"></div>
+  <div class="gl" id="gl"></div>
+  <p id="gn" class="note"></p>
+</div></section>
+
+<footer class="band">
+  <div class="wrap">Nguồn: DeepSeek-AI, <i>DeepSeek-V4.1-Flash: Pushing the Limits of KV Cache Compression</i> (2026) và code suy luận công khai đi kèm. Các con số trích từ bài báo; mọi ví dụ bấm thử có ghi chú "minh hoạ" là số tự đặt để giải thích.</div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const fmt=n=>n.toLocaleString('vi-VN');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bar=(lab,pct,val,m)=>`<div class="bar"><span>${lab}</span><div class="t"><div class="f${m?' m':''}" style="width:${Math.max(pct,0)}%"></div></div><span class="v">${val}</span></div>`;
+
+/* hero KV */
+const ctxs=[4096,16384,65536,131072,262144,524288,1000000];
+const models=[["DeepSeek V1",388930,0],["V4-Flash",3560,0],["V4.1-Flash",890,1]];
+const gb=b=>b>=1e9?(b/1e9).toLocaleString('vi-VN',{maximumFractionDigits:b>=1e11?0:2})+' GB':(b/1e6).toLocaleString('vi-VN',{maximumFractionDigits:1})+' MB';
+function kv(){const n=ctxs[$('#ctx').value];$('#ctxv').textContent=fmt(n);const mx=models[0][1]*n;
+$('#kvbars').innerHTML=models.map(m=>bar(m[0],m[1]*n/mx*100,gb(m[1]*n),m[2])).join('');}
+$('#ctx').addEventListener('input',kv);kv();
+
+/* next token */
+const nt=[["đẹp",2.2],["nóng",1.7],["lạnh",1.2],["oi",0.6],["xanh",0.2],["buồn",-0.4]];
+const sm=(xs,t)=>{const e=xs.map(x=>Math.exp(x/t));const s=e.reduce((a,b)=>a+b,0);return e.map(x=>x/s)};
+function ntd(){const t=+$('#temp').value;$('#tempv').textContent=t.toFixed(1);const p=sm(nt.map(x=>x[1]),t);
+$('#nt').innerHTML=nt.map((x,i)=>bar(x[0],p[i]*100,(p[i]*100).toFixed(0)+'%',1)).join('');return p}
+$('#temp').addEventListener('input',ntd);ntd();
+$('#ntgo').addEventListener('click',()=>{const p=ntd();let r=Math.random(),i=0;while(i<p.length-1&&(r-=p[i])>0)i++;$('#ntout').textContent='→ "Hôm nay trời rất '+nt[i][0]+'"'});
+
+/* token */
+function tk(){const w=$('#tokin').value.trim().split(/\s+/).filter(Boolean);const out=[];
+w.forEach((x,i)=>{const a=[...x];if(a.length>6){const h=Math.ceil(a.length/2);out.push(a.slice(0,h).join(''),a.slice(h).join(''))}else out.push((i?' ':'')+x)});
+$('#tokout').innerHTML=out.map((t,i)=>`<span class="tok">${esc(t.replace(/^ /,'␣'))}<sub style="color:var(--mute)"> ${1000+((t.length*7919+i*31)%9000)}</sub></span>`).join('')+`<p class="note">${out.length} token</p>`}
+$('#tokin').addEventListener('input',tk);tk();
+
+/* attention */
+const W=["Con","mèo","ngồi","trên","tấm","thảm","vì","nó","mệt"];
+const special={7:{1:3.2,0:1.2,7:0.6},8:{7:2.4,1:2.2,2:0.8},5:{4:2.2,3:1.4,2:0.6},2:{1:2,0:0.9}};
+let q=7,win=false,top=false;
+function at(){$('#atw').innerHTML=W.map((w,i)=>`<button class="chip${i===q?' on':''}" data-i="${i}" aria-pressed="${i===q}">${w}</button>`).join('');
+let sc=W.map((_,j)=>j>q?null:(special[q]&&special[q][j]!==undefined?special[q][j]:0.5-0.25*(q-j)));
+if(win)sc=sc.map((s,j)=>s===null||q-j>2?null:s);
+if(top){const v=sc.filter(s=>s!==null).sort((a,b)=>b-a);const th=v[Math.min(1,v.length-1)];sc=sc.map(s=>s!==null&&s>=th?s:null)}
+const e=sc.map(s=>s===null?0:Math.exp(s));const t=e.reduce((a,b)=>a+b,0);
+$('#atbars').innerHTML=W.map((w,j)=>j>q?bar(w,0,'tương lai',0):bar(w,e[j]/t*100,sc[j]===null?'bỏ qua':(e[j]/t*100).toFixed(0)+'%',1)).join('');
+$('#atwin').classList.toggle('on',win);$('#atwin').setAttribute('aria-pressed',win);$('#attop').classList.toggle('on',top);$('#attop').setAttribute('aria-pressed',top)}
+$('#atw').addEventListener('click',e=>{const b=e.target.closest('button');if(b){q=+b.dataset.i;at()}});
+$('#atwin').addEventListener('click',()=>{win=!win;at()});$('#attop').addEventListener('click',()=>{top=!top;at()});at();
+
+/* moe */
+function moe(){const s=new Set();while(s.size<6)s.add(Math.floor(Math.random()*384));
+$('#dots').innerHTML=Array.from({length:384},(_,i)=>`<i class="${s.has(i)?'a':''}"></i>`).join('')+'';
+$('#moeout').textContent='Đã chọn expert số '+[...s].sort((a,b)=>a-b).join(', ')+' + 1 expert dùng chung'}
+$('#moego').addEventListener('click',moe);moe();
+
+/* fp4 */
+const G=[0,0.5,1,1.5,2,3,4,6];
+const r4=x=>{const a=Math.abs(x);let b=G[0];for(const g of G)if(Math.abs(g-a)<Math.abs(b-a))b=g;return Math.sign(x)*b};
+function q4(){const xs=Array.from({length:8},()=>+((Math.random()*2-1)*(Math.random()<.2?9:3)).toFixed(2));
+const sc=Math.max(...xs.map(Math.abs))/6;let err=0;
+const rows=xs.map(x=>{const g=r4(x/sc),y=g*sc;err+=Math.abs(y-x);return[x,g,y]});
+$('#q4').innerHTML='<thead><tr><th>Số gốc</th><th>Giá trị 4 bit</th><th>Khôi phục</th></tr></thead><tbody>'+rows.map(r=>`<tr><td>${r[0].toFixed(2)}</td><td>${r[1]}</td><td>${r[2].toFixed(2)}</td></tr>`).join('')+'</tbody>';
+$('#q4sum').textContent=`scale = ${sc.toFixed(3)}. Sai số trung bình ${(err/8).toFixed(2)}. Bộ nhớ: 16 byte (16 bit) → 4 byte + 1 byte scale.`}
+$('#q4go').addEventListener('click',q4);q4();
+
+/* rope */
+function rp(){const p=+$('#rp').value;$('#rpv').textContent=p;const sp=[0.9,0.3,0.08];
+$('#rsvg').innerHTML=sp.map((s,i)=>{const cx=55+i*105,cy=60,a=p*s-Math.PI/2;return`<circle cx="${cx}" cy="${cy}" r="42" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="2"/><line x1="${cx}" y1="${cy}" x2="${(cx+36*Math.cos(a)).toFixed(1)}" y2="${(cy+36*Math.sin(a)).toFixed(1)}" stroke="${i?'currentColor':'#2fae66'}" stroke-width="4" stroke-linecap="round"/><text x="${cx}" y="116" text-anchor="middle" font-size="12" fill="currentColor" font-family="Inter,sans-serif">${['nhanh','vừa','chậm'][i]}</text>`}).join('')}
+$('#rp').addEventListener('input',rp);rp();
+
+/* sparse picture */
+$('#spk').innerHTML=[18,47,63,90,121,150,168,201,236,260,288,301,330,352].map(x=>`<rect x="${x}" y="40" width="3" height="28" fill="#2fae66"/>`).join('');
+
+/* compressor picture */
+$('#cmp').innerHTML=Array.from({length:8},(_,i)=>`<rect x="${10+i*38}" y="10" width="32" height="28" rx="4" fill="var(--line)"/><text x="${26+i*38}" y="29" text-anchor="middle" fill="currentColor">t${i+1}</text>`).join('')+
+Array.from({length:4},(_,j)=>`<path d="M${26+j*76} 40 L${45+j*76} 92 M${64+j*76} 40 L${45+j*76} 92" stroke="currentColor" stroke-opacity=".5" fill="none"/><rect x="${20+j*76}" y="94" width="50" height="30" rx="4" fill="#2fae66"/><text x="${45+j*76}" y="114" text-anchor="middle" fill="#0b0b0b">KV${j+1}</text>`).join('');
+
+/* layers */
+const mode=i=>i<2?'SWA':i<20?((i-2)%6===0?'Full':'Reuse'):(i===20?'Full':((i-20)%4===0?'Reindex':'Reuse'));
+const col={SWA:'#9a9a9a',Full:'#2fae66',Reindex:'#b8f5d0',Reuse:'#e6e6e6'};
+let sel=24;
+function lay(){$('#lay').innerHTML=Array.from({length:40},(_,i)=>`<button style="background:${col[mode(i)]}" class="${i===sel?'sel':''}" data-i="${i}" aria-label="Lớp ${i}, ${mode(i)}">${i}</button>`).join('');
+const m=mode(sel),part=sel<20?'encoder':'decoder';let kvs=sel,ixs=sel;
+while(kvs>=0&&mode(kvs)!=='Full')kvs--;while(ixs>=0&&!['Full','Reindex'].includes(mode(ixs)))ixs--;
+const ratio=sel<2?0:sel<20?2:1;let t=`<b>Lớp ${sel} · ${part} · ${m}${[1,14].includes(sel)?' · có Engram':''}</b>`;
+if(m==='SWA')t+='Chỉ nhìn 128 token gần nhất, không có KV toàn cục.';
+else{t+=`KV nén tỉ lệ ${ratio}:1. `;
+t+=m==='Full'?(sel===20?'Tự tạo KV từ đầu ra encoder (H_{L/2}), chấm điểm toàn bộ ngữ cảnh và tạo danh sách 16.384 ứng viên cho các lớp sau.':'Tự tạo và lưu KV chính + indexer K, tự chấm điểm và chọn top-512.')
+:m==='Reindex'?`Mượn KV của lớp ${kvs}, tự chấm điểm lại trong 16.384 ứng viên của lớp 20 để chọn top-512 riêng.`
+:`Mượn KV của lớp ${kvs} và danh sách top-512 của lớp ${ixs}. Chỉ tự tính Query và SWA KV.`}
+$('#layinfo').innerHTML=t}
+$('#lay').addEventListener('click',e=>{const b=e.target.closest('button');if(b){sel=+b.dataset.i;lay()}});lay();
+
+/* hierarchical */
+const hcs=[65536,131072,262144,524288,750000,1000000];
+function hcd(){const n=hcs[$('#hc').value];$('#hcv').textContent=fmt(n);const c=Math.min(n,16384);
+$('#hcb').innerHTML=bar('Lớp 20',100,fmt(n),0)+[24,28,32,36].map(l=>bar('Lớp '+l,c/n*100,fmt(c),1)).join('')}
+$('#hc').addEventListener('input',hcd);hcd();
+
+/* 890 */
+const p890=[["Encoder KV",432],["Encoder idx",102],["Decoder KV",288],["Decoder idx",68]];
+$('#b890').innerHTML=p890.map(x=>bar(x[0],x[1]/432*100,x[1]+' B',1)).join('')+bar('Tổng',100,'890 B',0);
+
+/* engram */
+function eg(){const w=$('#eg').value.trim().split(/\s+/).filter(Boolean).slice(0,10);const P=[16000057,16000069,16000081];
+const h=s=>{let x=7;for(const c of s)x=(x*131+c.codePointAt(0))%2147483647;return x};
+const cell=(i,n)=>i+1<n?'':esc(w.slice(i-n+1,i+1).join(' '))+`<br><span class="note">#${fmt(h(w.slice(i-n+1,i+1).join(' ').toLowerCase())%P[n-2])}</span>`;
+$('#egt').innerHTML='<thead><tr><th>Vị trí</th><th>2-gram</th><th>3-gram</th><th>4-gram</th></tr></thead><tbody>'+w.map((x,i)=>`<tr><td>${esc(x)}</td><td>${cell(i,2)}</td><td>${cell(i,3)}</td><td>${cell(i,4)}</td></tr>`).join('')+'</tbody>'}
+$('#eg').addEventListener('input',eg);eg();
+
+/* effort curve */
+const ef=$('#eff');
+function eff(){const w=320,h=170,x0=36,y0=140,k=b=>Math.exp(-(b-1)/30);
+const pts=Array.from({length:100},(_,i)=>`${(x0+(i)/99*(w-x0-10)).toFixed(1)},${(y0-k(i+1)*120).toFixed(1)}`).join(' ');
+const mk=[50,75,100].map((b,i)=>{const x=x0+(b-1)/99*(w-x0-10),y=y0-k(b)*120;return`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="#2fae66"/><text x="${x.toFixed(1)}" y="${(y-10).toFixed(1)}" text-anchor="middle">${['low','high','max'][i]}</text>`}).join('');
+ef.innerHTML=`<g font-family="Inter,sans-serif" font-size="12" fill="currentColor"><line x1="${x0}" y1="${y0}" x2="${w-6}" y2="${y0}" stroke="currentColor"/><line x1="${x0}" y1="10" x2="${x0}" y2="${y0}" stroke="currentColor"/><polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="2.5"/>${mk}<text x="${w-8}" y="${y0+18}" text-anchor="end">mức suy nghĩ b →</text><text x="${x0+4}" y="16">hệ số phạt k(b)</text></g>`}
+eff();
+
+/* code map */
+const base='https://github.com/PangKeenTon/Manh/blob/main/DeepSeek-V4.1-Flash/inference/';
+const cm=[["Toàn mô hình (bài 6)","model.py · Transformer.forward",1245,"Hình 3"],["Lấy mẫu từ (bài 1)","model.py · sample",1288,""],["mHC (bài 17)","model.py · Block.forward, hc_pre, hc_post",970,"(2), (6)"],["Sinkhorn của mHC","kernel.py · hc_split_sinkhorn_kernel",407,"(4)"],["MoE và bộ định tuyến (bài 8)","model.py · Gate, MoE",794,"mục 2.1.1"],["Attention ghép gần + xa (bài 12)","model.py · Attention.forward",766,"Hình 4"],["Cửa sổ trượt SWA","model.py · _window_kv",701,""],["Nén chuỗi (bài 13)","model.py · Compressor",429,"mục 2.3"],["Indexer top-k","model.py · Indexer.forward",527,"mục 2.3"],["3 chế độ CSA2 (bài 14)","model.py · _compress_topk_idxs, SharedAttentionRuntime",723,"Hình 4"],["CED (bài 15)","model.py · _compress_kv + kv_source_layers",740,"(1)"],["Indexer phân cấp (bài 16)","model.py · select_candidate_blocks",584,"Hình 5"],["FP4 KV (bài 20)","kernel.py · fp4_quant_kernel",128,"mục 2.4.4"],["Attention thưa + sink","kernel.py · sparse_attn_kernel",311,""],["Engram: băm (bài 18)","engram.py · NgramHashState",129,"mục 2.4.2"],["Engram: cổng","model.py · Engram.forward",350,"mục 2.4.2"],["RoPE + YaRN (bài 10)","model.py · precompute_freqs_cis",369,""],["DSpark (bài 19)","model.py · DSparkBlock",1103,"mục 2.4.3"],["Ảnh (bài 4)","vision.py · ViT, Aligner",87,"mục 2.1.1"]];
+$('#cmap').innerHTML=cm.map(r=>{const f=r[1].split(' · ')[0];return`<tr><td>${r[0]}</td><td><a href="${base}${f}#L${r[2]}"><code>${esc(r[1])}</code></a></td><td>${r[2]}</td><td>${r[3]}</td></tr>`}).join('');
+
+/* glossary */
+const gl=[["Token","Mảnh chữ (hoặc ô ảnh) mà mô hình xử lý; có một số hiệu riêng."],["Tokenizer","Bộ cắt văn bản thành token."],["Vector","Dãy số biểu diễn một thứ gì đó; ở V4.1 dài 5120 số."],["Embedding","Bảng tra đổi token thành vector."],["Tham số / trọng số","Các con số trong ma trận mà mô hình học được."],["Tham số kích hoạt","Số tham số thật sự được dùng cho một token (8–16 tỷ ở V4.1)."],["Loss","Độ sai của dự đoán; huấn luyện là làm nó nhỏ đi."],["Gradient descent","Nhích trọng số theo hướng làm loss giảm."],["Optimizer","Thuật toán quyết định nhích trọng số bao nhiêu: Adam, AdamW, Muon."],["Muon","Bộ tối ưu trực giao hoá bước cập nhật ma trận; V4.1 dùng bản theo từng head."],["Softmax","Biến một dãy điểm thành tỉ lệ dương cộng lại bằng 1."],["Attention","Cơ chế cho mỗi token lấy thông tin từ các token khác theo mức độ khớp Q·K."],["Query / Key / Value","Câu hỏi / nhãn / nội dung của mỗi token trong attention."],["Head","Một bản attention chạy song song; V4.1 có 64 head."],["Causal","Chỉ được nhìn token phía trước, không nhìn tương lai."],["Transformer","Kiến trúc gồm nhiều lớp attention + FFN xếp chồng."],["Residual","Đường tắt: cộng đầu ra của khối vào đầu vào của nó."],["RMSNorm","Chuẩn hoá độ lớn vector."],["FFN","Mạng hai lớp xử lý riêng từng token."],["SwiGLU","Loại FFN dùng hàm SiLU và một nhánh cổng."],["KV cache","Kho lưu K, V của các token cũ để khỏi tính lại."],["Prefill","Giai đoạn đọc cả đầu vào một lượt."],["Decode","Giai đoạn sinh từng token đầu ra."],["HBM","Bộ nhớ tốc độ cao trên GPU."],["Prefix caching","Lưu KV của đoạn đầu chung để lần sau dùng lại."],["MoE","Mixture-of-Experts: nhiều expert, mỗi token chỉ dùng vài cái."],["Expert","Một FFN nhỏ trong MoE; V4.1 có 384 cái + 1 dùng chung."],["Router / Gate","Bộ chọn expert cho từng token."],["Cân bằng tải","Giữ các expert được dùng đều nhau."],["Lượng tử hoá","Lưu số bằng ít bit hơn (FP8, FP4)."],["FP8 / FP4","Số thực 8 bit / 4 bit."],["E2M1 / E4M3 / E8M0","Tên định dạng số: số bit mũ (E) và bit phần định trị (M)."],["Scale","Hệ số nhân chung cho một nhóm số khi lượng tử hoá."],["QAT","Huấn luyện có tính đến việc lượng tử hoá."],["RoPE","Mã hoá vị trí bằng cách xoay vector Q và K."],["YaRN","Mẹo giãn RoPE để dùng ngữ cảnh dài hơn lúc huấn luyện."],["SWA","Sliding window attention: chỉ nhìn 128 token gần nhất."],["Sparse attention","Chỉ nhìn một số ít mục được chọn (top-k)."],["Indexer","Mô-đun nhỏ chấm điểm nhanh để chọn top-k."],["Top-k","Lấy k phần tử điểm cao nhất; ở V4.1 k = 512."],["MLA","Multi-head Latent Attention: mọi head dùng chung một vector KV nhỏ."],["CSA / CSA2","Compressed Sparse Attention: attention thưa trên KV đã nén; bản 2 thêm chia sẻ giữa các lớp."],["Full / Reindex / Reuse","Ba chế độ của lớp CSA2: tự tạo KV / mượn KV nhưng tự chọn / mượn cả hai."],["CED","Causal Encoder-Decoder: decoder lấy KV từ đầu ra encoder."],["Encoder / Decoder","Ở V4.1: 20 lớp dưới / 20 lớp trên của cùng một mô hình."],["Candidate pool","Danh sách 16.384 vị trí ứng viên do lớp 20 chọn."],["mHC","Giữ 4 luồng residual và học cách trộn chúng."],["Sinkhorn","Thuật toán chia hàng rồi chia cột lặp lại để tổng hàng và cột đều bằng 1."],["Engram","Bảng tra theo n-gram, cộng vector ghi nhớ vào mô hình."],["N-gram","Cụm n token liên tiếp."],["Hash","Hàm băm: đổi dữ liệu thành một số hiệu cố định."],["Speculative decoding","Đoán nháp nhiều token rồi mô hình lớn kiểm tra một lần."],["DSpark","Bộ đoán nháp 5 token của V4.1."],["MTP","Multi-token prediction: đầu đoán nhiều token của V3; V4.1 thay bằng DSpark."],["Bounded Replay","Chỉ tính lại 128 token cuối để tái tạo gần đúng SWA KV."],["Agent","AI tự làm nhiều bước, gọi công cụ, đọc kết quả."],["SFT","Tinh chỉnh có giám sát bằng hội thoại mẫu."],["RL","Học tăng cường: tự làm, được chấm điểm, học từ điểm."],["GRPO","Thuật toán RL so sánh các câu trả lời trong cùng một nhóm."],["Distillation","Mô hình học bắt chước mô hình thầy."],["Reasoning effort","Mức suy nghĩ b (1–100) điều khiển độ dài lập luận."],["Multimodal","Đa phương thức: đọc được cả chữ và ảnh."],["ViT","Vision Transformer: Transformer cho ảnh."],["Tensor","Mảng số nhiều chiều trong PyTorch."],["Kernel","Chương trình nhỏ chạy trên GPU."],["Tensor parallel","Chia một mô hình ra nhiều GPU."]];
+function gls(){const s=$('#gq').value.trim().toLowerCase();const f=gl.filter(g=>!s||(g[0]+' '+g[1]).toLowerCase().includes(s));
+$('#gl').innerHTML=f.map(g=>`<div><b>${esc(g[0])}</b>${esc(g[1])}</div>`).join('');$('#gn').textContent=f.length+' / '+gl.length+' thuật ngữ'}
+$('#gq').addEventListener('input',gls);gls();
+
+/* progress */
+const keys=[...document.querySelectorAll('.done')].map(b=>b.dataset.k);
+let st={};try{st=JSON.parse(localStorage.getItem('hoc-v41')||'{}')}catch(e){}
+function pr(){document.querySelectorAll('.done').forEach(b=>{const on=!!st[b.dataset.k];b.classList.toggle('on',on);b.textContent=on?'Đã hiểu ✓':'Tôi đã hiểu bài này';b.setAttribute('aria-pressed',on)});
+$('#prog').textContent='Đã hiểu '+keys.filter(k=>st[k]).length+'/'+keys.length}
+document.addEventListener('click',e=>{const b=e.target.closest('.done');if(!b)return;st[b.dataset.k]=!st[b.dataset.k];try{localStorage.setItem('hoc-v41',JSON.stringify(st))}catch(err){}pr()});pr();
+}
+</script>
+</body>
+</html>
